@@ -463,16 +463,16 @@
   .im-foot button{width:100%;min-height:52px;border:none;border-radius:var(--r-btn);background:var(--brand);color:#fff;font:inherit;font-size:17px;font-weight:700;cursor:pointer}
   .im-foot button:disabled{opacity:.45;cursor:default}
   /* ===== 보험금 청구 ===== */
-  .claim-edge{position:fixed;left:0;top:46%;z-index:45;display:flex;flex-direction:column;align-items:center;gap:2px;width:34px;padding:12px 0 10px;border:none;border-radius:0 14px 14px 0;background:var(--brand);color:#fff;font:inherit;font-size:13px;font-weight:700;line-height:1.15;cursor:pointer;box-shadow:0 4px 12px rgba(16,24,40,.18)}
+  .claim-edge{position:fixed;left:0;top:46%;z-index:45;display:flex;flex-direction:column;align-items:center;gap:2px;width:34px;padding:12px 0 10px;border:none;border-radius:0 14px 14px 0;background:rgba(31,100,230,.42);color:#fff;text-shadow:0 1px 2px rgba(10,30,70,.45);font:inherit;font-size:13px;font-weight:700;line-height:1.15;cursor:pointer;box-shadow:0 2px 8px rgba(16,24,40,.12)}
   .claim-edge span{display:block;width:14px;text-align:center;word-break:break-all}
   .claim-edge svg{width:18px;height:18px;animation:nudge 1.6s ease-in-out infinite}
   @keyframes nudge{0%,100%{transform:translateX(-2px)}50%{transform:translateX(3px)}}
   @media (prefers-reduced-motion:reduce){.claim-edge svg{animation:none}}
-  .cl-head{display:flex;align-items:flex-start;gap:6px;margin:0 0 12px}
+  .cl-head{display:flex;align-items:center;gap:6px;margin:0}
   .cl-back{flex:0 0 44px;width:44px;height:44px;margin-left:-8px;border:none;border-radius:50%;background:transparent;color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer}
   .cl-back:active{background:var(--surface-2)}
   .cl-title{font-size:24px;font-weight:700;letter-spacing:-.03em;line-height:1.3}
-  .cl-sub{font-size:14px;color:var(--ink-2);line-height:1.5;margin-top:2px}
+  .cl-sub{font-size:14px;color:var(--ink-2);line-height:1.5;margin:2px 0 14px;white-space:nowrap;overflow:hidden;letter-spacing:-.02em}
   .cl-keybox{border:1.5px solid var(--brand-tint)}
   .cl-keyok{font-size:13px;color:var(--muted);margin:0 0 10px 2px;display:flex;align-items:center;gap:8px}
   .cl-link{border:none;background:none;padding:0;min-height:32px;color:var(--brand);font:inherit;font-size:13px;font-weight:600;cursor:pointer;text-decoration:underline}
@@ -487,7 +487,14 @@
   .cl-hint,.cl-note{margin-top:8px;font-size:13px;line-height:1.5;color:var(--muted)}
   .cl-drop{display:flex;align-items:center;gap:12px;min-height:64px;padding:12px 14px;border:1.5px dashed var(--line-2);border-radius:var(--r-btn);cursor:pointer;color:var(--ink-2);font-size:13px;line-height:1.45}
   .cl-drop b{color:var(--brand);font-size:15px}
-  .cl-drop svg{flex:0 0 28px;width:28px;height:28px;color:var(--brand)}
+  .cl-drop.cl-drop{display:grid;grid-template-columns:24px minmax(0,1fr);column-gap:10px;row-gap:4px;align-items:center}
+  .cl-dtx{display:contents}
+  .cl-dsub{grid-column:1/-1;display:block;min-width:0;white-space:nowrap;overflow:hidden;letter-spacing:-.02em}
+  .cl-fu-btn{width:100%;min-height:46px;font-size:15px;gap:8px}
+  .cl-fu-btn:disabled{opacity:.8;cursor:default}
+  .cl-fu .cl-list li{gap:6px}
+  .cl-retry.cl-pv{background:var(--brand-tint);color:var(--brand)}
+  .cl-drop svg{flex:0 0 24px;width:24px;height:24px;color:var(--brand)}
   .cl-drop:active{background:var(--surface-2)}
   .cl-list{list-style:none;margin:10px 0 0;padding:0}
   .cl-list li{display:flex;align-items:center;gap:8px;min-height:44px;border-bottom:1px solid var(--line);font-size:14px}
@@ -599,7 +606,8 @@
 
   <section class="view" id="v-claim">
     <div class="cl-head"><button type="button" class="cl-back" onclick="closeClaim()" aria-label="홈으로 돌아가기"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
-      <div><div class="cl-title">보험금 청구</div><div class="cl-sub">보장분석과 청구서류를 올리면 청구할 수 있는 담보를 찾아 보험사 청구서에 채워 드려요</div></div></div>
+      <div class="cl-title">보험금 청구</div></div>
+    <div class="cl-sub">보장분석과 청구서류를 올리면 청구할 수 있는 담보를 찾아 보험사 청구서에 채워 드려요</div>
     <div id="cl-body"></div>
   </section>
 
@@ -1961,10 +1969,10 @@ function koreanFont(){if(!_kfontP)_kfontP=fetch(KFONT_URL).then(function(r){if(!
 var CL=null;
 function clReset(){CL={cust:null,batches:[],seq:0,judge:null,picked:{},busy:false}}
 clReset();
-function openClaim(){go("claim");renderClaim();clKeyStatus()}
-function clKeyStatus(){server("apiClaimKeyStatus",getToken()).then(function(r){if(r&&r.ok){CL.key=r;renderClaim()}}).catch(function(){})}
+function openClaim(){go("claim");renderClaim();clKeyStatus();setTimeout(clFitAll,30)}
+function clKeyStatus(){server("apiClaimKeyStatus",getToken()).then(function(r){if(r&&r.ok){CL.key=r;if(r.forms)clApplyForms(r.forms);renderClaim()}}).catch(function(){})}
 function clKeyHTML(){var k=CL.key;if(!k)return "";
-  if(k.has&&!CL.keyEdit)return k.canSet?'<div class="cl-keyok">AI 분석 키 연결됨 · …'+esc(k.tail)+' <button type="button" class="cl-link" onclick="CL.keyEdit=1;renderClaim()">키 바꾸기</button></div>':"";
+  if(k.has&&!CL.keyEdit)return k.canSet?'<div class="cl-keyok">AI 분석 키 연결됨 · …'+esc(k.tail)+' <button type="button" class="cl-link" onclick="CL.keyEdit=1;renderClaim()">키 바꾸기</button></div>'+fuHTML():"";
   if(!k.canSet)return '<div class="cl-card cl-keybox"><b>AI 분석 키가 아직 없어요</b><div class="cl-hint">지사장님께 앱에서 AI 분석 키를 넣어 달라고 요청해 주세요.</div></div>';
   return '<div class="cl-card cl-keybox"><div class="cl-step"><b>AI 분석 키 넣기</b><span class="cl-opt">지사장만 보여요</span></div>'+
     '<div class="cl-hint" style="margin:0 0 8px">Claude 콘솔에서 만든 키(sk-ant-…)를 붙여 넣으세요. 서버에만 저장되고 화면에는 다시 보이지 않아요.</div>'+
@@ -1976,6 +1984,105 @@ function clSaveKey(){var el=$("#cl-key"),v=el?el.value.trim():"";if(!v){toast("�
   server("apiClaimSetKey",getToken(),v).then(function(r){if(el)el.value="";
     if(r&&r.ok){CL.key={has:true,canSet:true,tail:r.tail};CL.keyEdit=0;toast(r.warn||"AI 분석 키를 저장했어요")}else{toast((r&&r.msg)||"저장하지 못했어요")}
     renderClaim()}).catch(function(e){toast("저장하지 못했어요 · "+netErr(e));renderClaim()})}
+/* ===== 청구서 양식 최신화: 드라이브 '각종 보험금 청구서 양식' 폴더 → AI가 칸 위치 분석 → 앱에 저장 (지사장) ===== */
+var CLAIM_BASE=CLAIM_FORMS.slice(),_formBytes={};
+function clApplyForms(list){CLAIM_FORMS=CLAIM_BASE.slice();CL.forms=list||[];
+  CL.forms.forEach(function(o){if(!o||!o.id||!o.f)return;
+    var f={id:o.id,names:(o.names&&o.names.length)?o.names.slice():[o.id],label:o.label||o.id,bl:0,f:o.f,c:o.c||[],ck:o.ck||9,ov:true,upd:o.upd,src:o.src||{}},i=-1;
+    CLAIM_FORMS.forEach(function(x,j){if(x.id===o.id)i=j});
+    if(i>-1){CLAIM_FORMS[i].names.forEach(function(n){if(f.names.indexOf(n)<0)f.names.push(n)});CLAIM_FORMS[i]=f}else CLAIM_FORMS.push(f)});
+  _formBytes={}}
+function _b64ab(b){var s=atob(b),u=new Uint8Array(s.length);for(var i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u.buffer}
+function clFormBytes(form){
+  if(!form.ov)return fetch(form.file).then(function(r){if(!r.ok)throw new Error("form");return r.arrayBuffer()});
+  if(_formBytes[form.id])return Promise.resolve(_formBytes[form.id].slice(0));
+  return server("apiClaimFormFile",getToken(),form.id).then(function(r){if(!r||!r.ok)throw new Error((r&&r.msg)||"form");var ab=_b64ab(r.b64);_formBytes[form.id]=ab;return ab.slice(0)})}
+var PDFJS_URL="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js",PDFJS_WORKER="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js",_pjP=null;
+function ensurePdfJs(){if(window.pdfjsLib&&pdfjsLib.GlobalWorkerOptions.workerSrc)return Promise.resolve(pdfjsLib);
+  if(!_pjP)_pjP=loadScript(PDFJS_URL).then(function(){return fetch(PDFJS_WORKER)}).then(function(r){return r.text()}).then(function(t){
+    pdfjsLib.GlobalWorkerOptions.workerSrc=URL.createObjectURL(new Blob([t],{type:"text/javascript"}));return pdfjsLib}).catch(function(e){_pjP=null;throw e});
+  return _pjP}
+function pjRender(page,width,q){var v1=page.getViewport({scale:1}),s=width/v1.width,vp=page.getViewport({scale:s}),cv=document.createElement("canvas");
+  cv.width=Math.round(vp.width);cv.height=Math.round(vp.height);var ctx=cv.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,cv.width,cv.height);
+  return page.render({canvasContext:ctx,viewport:vp}).promise.then(function(){var d=cv.toDataURL("image/jpeg",q||.72).split(",")[1];cv.width=cv.height=1;return {b64:d,s:s,W:v1.width,H:v1.height}})}
+function pjTexts(page){var v1=page.getViewport({scale:1}),r=function(v){return Math.round(v*10)/10};
+  return page.getTextContent().then(function(tc){var out=[];tc.items.forEach(function(it){var t=String(it.str||"").trim();if(!t)return;
+    var p=v1.convertToViewportPoint(it.transform[4],it.transform[5]),h=Math.abs(it.transform[3])||it.height||8;out.push([t.slice(0,30),r(p[0]),r(p[1]-h),r(it.width||0),r(h)])});return out})}
+var FU_HARD=/위임|대행|치과|치아|펫|재물|휴대폰|가전|안경|여행|샘플|예시|작성요령|수익자지정|경위서/,FU_SOFT=/확인서|안내|동의서/;
+function fuInsurer(b){return b.replace(/[\s_\-()]*\d+$/,"").replace(/[_\s]*(사고)?(보험금|공제금)?\s*(청구서|청구양식|청구서류|신청서|청구|양식|서식).*$/,"").replace(/[_\s\-]+$/,"").trim()||b}
+function fuGroups(files){var g={};
+  (files||[]).forEach(function(f){var b=String(f.name).replace(/\.pdf$/i,"").trim();if(FU_HARD.test(b)||(FU_SOFT.test(b)&&!/청구/.test(b)))return;
+    var ins=fuInsurer(b),form=claimFormFor(ins)||claimFormFor(b),id=form?form.id:("n_"+_insNorm(ins)).slice(0,40),part=b.replace(/[\s_\-()]*\d+$/,"");
+    var e=g[id]=g[id]||{id:id,insurer:form?(form.label||"").replace(/ ?(사고)?(보험금|공제금).*$/,""):ins,names:form?null:[ins],label:form?form.label:ins+" 보험금 청구서",subs:{}};
+    (e.subs[part]=e.subs[part]||[]).push(f)});
+  return Object.keys(g).map(function(id){var e=g[id],best=null,bm=-1;
+    Object.keys(e.subs).forEach(function(k){var m=Math.max.apply(null,e.subs[k].map(function(x){return x.mod}));if(m>bm){bm=m;best=e.subs[k]}});
+    e.parts=best.sort(function(a,b){return a.name<b.name?-1:1});e.sig=e.parts.map(function(p){return p.id+":"+p.mod}).join("|");e.mod=bm;delete e.subs;return e})
+    .sort(function(a,b){return a.insurer<b.insurer?-1:1})}
+function fuConv(page,flds,chks,W){var k=W/595,r=function(v){return Math.round(v*10)/10},F=[],C=[],S=[];
+  flds.forEach(function(f){var size=Math.max(6*k,Math.min(10*k,f.h*.62)),date=/^(acc|w)\.(yyyy|yy|mm|dd)$/.test(f.k);
+    if(/desc$/.test(f.k)&&f.h>size*2.6)F.push([page,f.k,r(f.x+2*k),r(f.y+size+1.5*k),r(f.w-4*k),r(size),null,1]);
+    else{var e=[page,f.k,r(f.x+2*k),r(f.y+f.h/2+size*.36),r(Math.max(8*k,f.w-4*k)),r(size)];if(date)e.push("R");F.push(e)}});
+  chks.forEach(function(c){C.push([page,c.k,r(c.x),r(c.x+c.s),r(c.y),1]);S.push(c.s)});
+  return {f:F,c:C,s:S}}
+function fuLog(id,st,msg){var l=CL.fu.log.filter(function(x){return x.id===id})[0];if(l){l.st=st;l.msg=msg||""}renderClaim()}
+function fuRun(){if(CL.fu&&CL.fu.running)return;CL.fu={running:true,log:[],msg:"드라이브 폴더를 확인하는 중…",done:0,total:0};renderClaim();
+  server("apiClaimFormsScan",getToken()).then(function(r){if(!r||!r.ok)throw new Error((r&&r.msg)||"폴더를 읽지 못했어요");
+    clApplyForms(r.forms);var ov={};(r.forms||[]).forEach(function(o){ov[o.id]=o});
+    var groups=fuGroups(r.files),todo=[];
+    groups.forEach(function(g){var same=ov[g.id]&&ov[g.id].src&&ov[g.id].src.sig===g.sig;CL.fu.log.push({id:g.id,name:g.insurer,st:same?"same":"wait",msg:same?"이미 최신":""});if(!same)todo.push(g)});
+    CL.fu.total=todo.length;CL.fu.msg=groups.length?("보험사 "+groups.length+"곳 중 "+todo.length+"곳을 새 양식으로 바꿔요"):"폴더에 청구서 PDF가 없어요";renderClaim();
+    if(!todo.length)return;
+    return ensurePdfLib().then(ensurePdfJs).then(function(){var p=Promise.resolve();
+      todo.forEach(function(g){p=p.then(function(){fuLog(g.id,"run","내려받는 중…");return fuOne(g).then(function(){CL.fu.done++;fuLog(g.id,"ok","새 양식으로 바꿨어요")},function(e){CL.fu.done++;fuLog(g.id,"err",String(e&&e.message||e))})})});return p});
+  }).then(function(){CL.fu.running=false;var ok=CL.fu.log.filter(function(x){return x.st==="ok"}).length,bad=CL.fu.log.filter(function(x){return x.st==="err"}).length;
+    if(CL.fu.total)CL.fu.msg="끝났어요 · "+ok+"곳 바꿈"+(bad?" · "+bad+"곳 실패":"")+". 바뀐 양식은 미리보기로 확인해 주세요";renderClaim()})
+  .catch(function(e){CL.fu.running=false;CL.fu.msg="최신화하지 못했어요 · "+netErr(e);renderClaim()})}
+function fuOne(g){var bytes=[],step=Promise.resolve();
+  g.parts.forEach(function(p){step=step.then(function(){return server("apiClaimFormFile",getToken(),null,p.id).then(function(r){if(!r||!r.ok)throw new Error((r&&r.msg)||"파일을 받지 못했어요");bytes.push(_b64ab(r.b64))})})});
+  var src,doc,n,keep,fill,F=[],C=[],S=[],W0=595;
+  return step.then(function(){if(bytes.length===1)return bytes[0];
+      return PDFLib.PDFDocument.create().then(function(out){var q=Promise.resolve();bytes.forEach(function(b){q=q.then(function(){return PDFLib.PDFDocument.load(b,{ignoreEncryption:true}).then(function(d){return out.copyPages(d,d.getPageIndices())}).then(function(ps){ps.forEach(function(x){out.addPage(x)})})})});return q.then(function(){return out.save()})})})
+    .then(function(b){src=b;fuLog(g.id,"run","페이지를 살펴보는 중…");return pdfjsLib.getDocument({data:new Uint8Array(src.slice?src.slice(0):src)}).promise})
+    .then(function(d){doc=d;n=d.numPages;if(n===1){fill=[0];keep=[0];return}
+      var imgs=[],q=Promise.resolve();for(var i=0;i<Math.min(n,8);i++)(function(i){q=q.then(function(){return doc.getPage(i+1).then(function(pg){return pjRender(pg,420,.6)}).then(function(r){imgs.push(r.b64)})})})(i);
+      return q.then(function(){return server("apiClaimFormAI",getToken(),"pages",{imgs:imgs,total:n})}).then(function(r){var d2=(r&&r.ok&&r.data)||{};
+        var ok=function(a){return (a||[]).map(Number).filter(function(x){return x>=0&&x<n&&x===Math.floor(x)})};
+        fill=ok(d2.fill).slice(0,2);keep=ok(d2.keep);if(!fill.length)fill=[0];if(!keep.length){keep=[];for(var j=0;j<Math.min(n,4);j++)keep.push(j)}
+        fill.forEach(function(x){if(keep.indexOf(x)<0)keep.push(x)});keep.sort(function(a,b){return a-b})})})
+    .then(function(){var q=Promise.resolve();fill.forEach(function(pi,ix){q=q.then(function(){fuLog(g.id,"run","칸 위치를 찾는 중… ("+(ix+1)+"/"+fill.length+")");var pg;
+        return doc.getPage(pi+1).then(function(p){pg=p;return Promise.all([pjRender(p,1100,.75),pjTexts(p)])}).then(function(rr){var im=rr[0];W0=im.W;
+          return server("apiClaimFormAI",getToken(),"fields",{img:im.b64,s:im.s,W:Math.round(im.W*10)/10,H:Math.round(im.H*10)/10,texts:rr[1]}).then(function(r){
+            if(!r||!r.ok)throw new Error((r&&r.msg)||"칸 위치를 찾지 못했어요");var cv=fuConv(keep.indexOf(pi),r.data.fields||[],r.data.checks||[],im.W);F=F.concat(cv.f);C=C.concat(cv.c);S=S.concat(cv.s)})})})});return q})
+    .then(function(){if(F.length<4)throw new Error("칸을 충분히 찾지 못해 기존 양식을 그대로 둬요");fuLog(g.id,"run","저장하는 중…");
+      return PDFLib.PDFDocument.load(src,{ignoreEncryption:true}).then(function(sd){return PDFLib.PDFDocument.create().then(function(out){return out.copyPages(sd,keep).then(function(ps){ps.forEach(function(x){out.addPage(x)});return out.saveAsBase64()})})})})
+    .then(function(b64){S.sort(function(a,b){return a-b});var k=W0/595,ck=S.length?Math.max(6*k,Math.min(12*k,S[Math.floor(S.length/2)]*1.05)):9*k;
+      return server("apiClaimFormSave",getToken(),{id:g.id,names:g.names||[g.insurer],label:g.label,f:F,c:C,ck:Math.round(ck*10)/10,src:{sig:g.sig,files:g.parts.map(function(p){return p.name}),mod:g.mod},pdf:b64})})
+    .then(function(r){if(!r||!r.ok)throw new Error((r&&r.msg)||"저장하지 못했어요");var list=(CL.forms||[]).filter(function(o){return o.id!==r.form.id});list.push(r.form);clApplyForms(list);
+      if(doc)doc.destroy()})}
+var FU_SAMPLE={insurer:"",ins:{name:"홍길동",rrn:"800102-1234567",phone:"010-1234-5678",addr:"울산광역시 남구 삼산로 123",job:"회사원(사무직)"},samePh:true,
+  acc:{kind:"질병",date:"2026-11-20",place:"자택",desc:"복통으로 내원하여 급성 충수염 진단을 받고 복강경 충수절제술 후 3일간 입원 치료함",hospital:"○○병원(외과)",diagnosis:"급성 충수염(K35.8)"},
+  cats:["실손","입원","수술","진단"],bank:{name:"국민은행",no:"123456-01-234567",holder:"홍길동"}};
+function fuPreview(id){var form=CLAIM_FORMS.filter(function(x){return x.id===id})[0];if(!form)return;showLoader(true);$("#loader-text").textContent="미리보기를 만드는 중이에요…";
+  ensurePdfLib().then(function(){return Promise.all([koreanFont(),clFormBytes(form)])}).then(function(r){var v=JSON.parse(JSON.stringify(FU_SAMPLE));v.insurer=form.label;v.today=todayStr();return claimFillForm(PDFLib,fontkit,r[0],r[1],form,v)})
+    .then(function(b){showLoader(false);clShowPdf(b,form.label+"_미리보기.pdf",form.label+" 미리보기 (예시 고객)")}).catch(function(e){showLoader(false);toast("미리보기를 만들지 못했어요 · "+netErr(e))})}
+function fuUndo(id){if(!confirm("이 보험사 양식을 최신화 전으로 되돌릴까요?"))return;
+  server("apiClaimFormDelete",getToken(),id).then(function(r){if(!r||!r.ok){toast((r&&r.msg)||"되돌리지 못했어요");return}
+    clApplyForms((CL.forms||[]).filter(function(o){return o.id!==id}));if(CL.fu)CL.fu.log.forEach(function(l){if(l.id===id){l.st="undo";l.msg="되돌렸어요"}});toast("되돌렸어요");renderClaim()})
+    .catch(function(e){toast("되돌리지 못했어요 · "+netErr(e))})}
+function fuHTML(){var fu=CL.fu,n=(CL.forms||[]).length;
+  var h='<button type="button" class="cl-btn cl-fu-btn" onclick="fuRun()"'+(fu&&fu.running?' disabled':'')+'>'+(fu&&fu.running?'<span class="spin-s"></span>청구양식 최신화 중'+(fu.total?' · '+fu.done+'/'+fu.total:''):'청구양식 최신화')+'</button>';
+  if(!fu)return h+(n?'<div class="cl-hint" style="margin:6px 0 12px">드라이브 폴더 양식으로 바꾼 보험사 '+n+'곳 · <button type="button" class="cl-link" onclick="CL.fu={log:[],msg:\'\',list:1};renderClaim()">목록 보기</button></div>':'<div class="cl-hint" style="margin:6px 0 12px">드라이브 ‘각종 보험금 청구서 양식’ 폴더의 최신 PDF로 보험사 양식을 바꿔요</div>');
+  var log=fu.log;if(fu.list)log=(CL.forms||[]).map(function(o){return {id:o.id,name:(o.label||o.id).replace(/ ?(사고)?(보험금|공제금).*$/,""),st:"ok",msg:"드라이브 양식 · "+new Date(o.upd).toLocaleDateString("ko-KR")}});
+  h+='<div class="cl-card cl-fu">'+(fu.msg?'<div class="cl-hint" style="margin:0 0 6px">'+esc(fu.msg)+'</div>':'')+(fu.running?'<div class="cl-hint" style="margin:0 0 6px">한 곳에 30초~1분쯤 걸려요. 이 화면을 열어 둬 주세요.</div>':'');
+  if(log.length)h+='<ul class="cl-list">'+log.map(function(l){var st=l.st==="ok"?'<button type="button" class="cl-retry cl-pv" onclick="fuPreview(\''+l.id+'\')">미리보기</button><button type="button" class="cl-link" onclick="fuUndo(\''+l.id+'\')">되돌리기</button>':
+      l.st==="run"?'<span class="cl-run"><span class="spin-s"></span></span>':l.st==="same"?'<span class="cl-ok">최신</span>':l.st==="err"?'<span class="cl-run" style="color:var(--alert)">실패</span>':l.st==="undo"?'<span class="cl-run">되돌림</span>':'<span class="cl-run">대기</span>';
+    return '<li><span class="cl-lab">'+esc(l.name)+(l.msg?'<em style="color:'+(l.st==="err"?'var(--alert)':'var(--muted)')+'">'+esc(l.msg)+'</em>':'')+'</span>'+st+'</li>'}).join("")+'</ul>';
+  if(!fu.running)h+='<button type="button" class="cl-link" style="margin-top:6px" onclick="CL.fu=null;renderClaim()">닫기</button>';
+  return h+'</div>'}
+function clFit(el,max,min){if(!el)return;el.style.whiteSpace="nowrap";var s=max;el.style.fontSize=s+"px";while(s>min&&el.scrollWidth>el.clientWidth+.5){s-=.25;el.style.fontSize=s+"px"}}
+function clFitAll(){clFit($("#v-claim .cl-sub"),14,7);document.querySelectorAll("#cl-body .cl-dsub").forEach(function(e){clFit(e,13,7)})}
+window.addEventListener("resize",function(){if($("#v-claim.active"))clFitAll()});
 function closeClaim(){go("today")}
 /* 스와이프: 홈에서 오른쪽으로 → 청구, 청구 화면에서 왼쪽으로 → 홈 */
 (function(){var sx=0,sy=0,st=0,on=false;
@@ -2007,12 +2114,13 @@ function renderClaim(){
   $("#cl-cust").addEventListener("change",clPickCust);$("#cl-memo").addEventListener("input",function(){CL.memo=this.value});
   ["coverage","docs"].forEach(function(k){var f=$("#cl-file-"+k);if(f)f.addEventListener("change",function(){clAddFiles(k,this.files);this.value=""})});
   if(CL.judge)clBindResult();
+  clFitAll();
 }
 function clDropHTML(kind,no,title,sub){
   var bs=CL.batches.filter(function(b){return b.kind===kind});
   return '<div class="cl-card"><div class="cl-step"><span class="cl-no">'+no+'</span><b>'+title+'</b></div>'+
     '<label class="cl-drop" for="cl-file-'+kind+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>'+
-    '<span><b>파일 고르기</b><br>'+sub+' · 사진은 10장씩 나눠서 올려요</span></label>'+
+    '<span class="cl-dtx"><b>파일 고르기</b><span class="cl-dsub">'+sub+' · 사진은 10장씩 나눠서 올려요</span></span></label>'+
     '<input type="file" id="cl-file-'+kind+'" accept="application/pdf,image/*" multiple hidden>'+
     (bs.length?'<ul class="cl-list">'+bs.map(function(b){
       var s=b.st==="ok"?'<span class="cl-ok">읽음</span>':b.st==="err"?'<button type="button" class="cl-retry" onclick="clRetry('+b.id+')">다시 시도</button>':'<span class="cl-run"><span class="spin-s"></span>'+(b.st==="run"?"읽는 중":"대기")+'</span>';
@@ -2113,7 +2221,7 @@ function clMake(i){
     acc:{kind:g("clf-kind"),date:g("clf-date"),place:g("clf-place"),desc:g("clf-desc"),hospital:g("clf-hosp"),diagnosis:g("clf-diag")},
     cats:items.map(function(it){return CAT_MAP[it.category]||""}).filter(Boolean),bank:{name:g("clf-bank"),no:g("clf-acct"),holder:g("clf-holder")},today:todayStr()};
   var form=claimFormFor(s.insurer);showLoader(true);$("#loader-text").textContent="청구서를 만드는 중이에요…";
-  ensurePdfLib().then(function(){return Promise.all([koreanFont(),form?fetch(form.file).then(function(r){if(!r.ok)throw new Error("form");return r.arrayBuffer()}).catch(function(){return null}):null])}).then(function(r){
+  ensurePdfLib().then(function(){return Promise.all([koreanFont(),form?clFormBytes(form).catch(function(){return null}):null])}).then(function(r){
     if(form&&!r[1]){form=null;toast("보험사 양식을 불러오지 못해 표준 양식으로 만들어요")}
     return form?claimFillForm(PDFLib,fontkit,r[0],r[1],form,v):claimStdPdf(PDFLib,fontkit,r[0],v,items)}).then(function(bytes){
     showLoader(false);clShowPdf(bytes,(s.insurer||"보험사")+"_보험금청구서_"+(v.ins.name||"고객")+".pdf",form?form.label:(s.insurer||"")+" 표준 항목 청구서")}).catch(function(e){showLoader(false);toast("청구서를 만들지 못했어요 · "+netErr(e))});
