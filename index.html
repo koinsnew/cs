@@ -483,7 +483,24 @@
   .cl-in{width:100%;min-height:46px;border:1.5px solid transparent;background:var(--surface-2);border-radius:var(--r-btn);padding:10px 12px;font:inherit;font-size:16px;color:var(--ink);outline:none}
   .cl-in:focus{border-color:var(--brand);background:#fff}
   textarea.cl-in{resize:vertical;line-height:1.5}
-  .cl-cust{margin-top:8px;font-size:15px;font-weight:600;color:var(--brand)}
+  .cl-ac{position:relative}
+  .cl-sug{list-style:none;margin:6px 0 0;padding:4px;border:1px solid var(--line);border-radius:var(--r-btn);background:#fff;box-shadow:0 8px 24px rgba(16,24,40,.12);max-height:300px;overflow:auto}
+  .cl-sug li{display:flex;align-items:baseline;gap:8px;min-height:46px;padding:10px 12px;border-radius:10px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .cl-sug li b{font-size:16px;color:var(--ink)}
+  .cl-sug li span{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .cl-sug li:hover,.cl-sug li:active{background:var(--brand-tint)}
+  .cl-sug .cl-sug-none{color:var(--muted);font-size:14px;cursor:default}
+  .cl-sug .cl-sug-none:hover{background:none}
+  .cl-picked{display:flex;align-items:center;gap:10px;min-height:56px;padding:10px 10px 10px 12px;border-radius:var(--r-btn);background:var(--brand-tint);border:1.5px solid var(--brand)}
+  .cl-pk-ico{flex:0 0 28px;width:28px;height:28px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center}
+  .cl-pk-ico svg{width:16px;height:16px}
+  .cl-pk-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+  .cl-pk-tx b{font-size:17px;color:var(--ink)}
+  .cl-pk-tx span{font-size:13px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cl-pk-x{flex:0 0 auto;min-height:40px;padding:0 12px;border:none;border-radius:10px;background:#fff;color:var(--brand);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+  .cl-pop{animation:clpop .45s ease-out}
+  @keyframes clpop{0%{transform:scale(.97)}60%{transform:scale(1.015)}100%{transform:scale(1)}}
+  @media (prefers-reduced-motion:reduce){.cl-pop{animation:none}}
   .cl-hint,.cl-note{margin-top:8px;font-size:13px;line-height:1.5;color:var(--muted)}
   .cl-drop{display:flex;align-items:center;gap:12px;min-height:64px;padding:12px 14px;border:1.5px dashed var(--line-2);border-radius:var(--r-btn);cursor:pointer;color:var(--ink-2);font-size:13px;line-height:1.45}
   .cl-drop b{color:var(--brand);font-size:15px}
@@ -2012,10 +2029,12 @@ function closeClaim(){go("today")}
 function clCount(kind,st){return CL.batches.filter(function(b){return b.kind===kind&&(!st||b.st===st)}).length}
 function renderClaim(){
   var c=CL.cust,box=$("#cl-body");if(!box)return;
-  var html=clKeyHTML()+'<div class="cl-card"><div class="cl-step"><span class="cl-no">1</span><b>고객 고르기</b><span class="cl-opt">선택</span></div>'+
-    '<input class="search cl-in" id="cl-cust" list="cl-names" placeholder="고객 이름으로 찾기" autocomplete="off" value="'+esc(c?c.name:"")+'"><datalist id="cl-names">'+
-    customers.map(function(g){return '<option value="'+esc(g.name)+'">'}).join("")+'</datalist>'+
-    (c?'<div class="cl-cust">'+esc(c.name)+(c.birth?' · '+esc(c.birth):'')+(c.phone?' · '+esc(c.phone):'')+'</div>':'<div class="cl-hint">고르면 청구서에 이름·주민번호·연락처·주소가 채워져요</div>')+'</div>';
+  var html=clKeyHTML()+'<div class="cl-card"><div class="cl-step"><span class="cl-no">1</span><b>고객 선택</b><span class="cl-opt">생략 가능</span></div>'+
+    (c?'<div class="cl-picked" role="status"><span class="cl-pk-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>'+
+      '<span class="cl-pk-tx"><b>'+esc(c.name)+'</b><span>'+esc([c.birth,c.phone].filter(Boolean).join(' · ')||'선택됨')+'</span></span>'+
+      '<button type="button" class="cl-pk-x" onclick="clUnpick()">바꾸기</button></div><div class="cl-hint">청구서에 이름·주민번호·연락처·주소가 채워져요</div>':
+     '<div class="cl-ac"><input class="search cl-in" id="cl-cust" type="search" lang="ko" inputmode="text" enterkeyhint="search" placeholder="이름 또는 초성 (예: ㅎㄱㄷ)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="cl-sug" aria-autocomplete="list">'+
+     '<ul class="cl-sug" id="cl-sug" role="listbox" hidden></ul></div><div class="cl-hint">선택하면 청구서에 이름·주민번호·연락처·주소가 채워져요</div>')+'</div>';
   html+=clDropHTML("coverage","2","보장분석 올리기","보장분석 PDF나 사진");
   html+=clDropHTML("docs","3","청구서류 올리기","진단서·영수증·세부내역서·입퇴원확인서 등 PDF나 사진");
   var pend=CL.batches.some(function(b){return b.st==="wait"||b.st==="run"}),dn=clCount("docs","ok"),cv=clCount("coverage","ok");
@@ -2026,7 +2045,7 @@ function renderClaim(){
     '<div class="cl-note">올린 서류는 분석에만 쓰고 저장하지 않아요. 분석을 위해 Anthropic(Claude)으로 전송돼요.</div></div>';
   html+='<div id="cl-result">'+(CL.judge?clResultHTML():'')+'</div>';
   box.innerHTML=html;
-  $("#cl-cust").addEventListener("change",clPickCust);$("#cl-memo").addEventListener("input",function(){CL.memo=this.value});
+  clBindCust();$("#cl-memo").addEventListener("input",function(){CL.memo=this.value});
   ["coverage","docs"].forEach(function(k){var f=$("#cl-file-"+k);if(f)f.addEventListener("change",function(){clAddFiles(k,this.files);this.value=""})});
   if(CL.judge)clBindResult();
   clFitAll();
@@ -2035,14 +2054,44 @@ function clDropHTML(kind,no,title,sub){
   var bs=CL.batches.filter(function(b){return b.kind===kind});
   return '<div class="cl-card"><div class="cl-step"><span class="cl-no">'+no+'</span><b>'+title+'</b></div>'+
     '<label class="cl-drop" for="cl-file-'+kind+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>'+
-    '<span class="cl-dtx"><b>파일 고르기</b><span class="cl-dsub">'+sub+' · 사진은 10장씩 나눠서 올려요</span></span></label>'+
+    '<span class="cl-dtx"><b>파일 선택</b><span class="cl-dsub">'+sub+' · 사진은 10장씩 나눠서 올려요</span></span></label>'+
     '<input type="file" id="cl-file-'+kind+'" accept="application/pdf,image/*" multiple hidden>'+
     (bs.length?'<ul class="cl-list">'+bs.map(function(b){
       var s=b.st==="ok"?'<span class="cl-ok">읽음</span>':b.st==="err"?'<button type="button" class="cl-retry" onclick="clRetry('+b.id+')">다시 시도</button>':'<span class="cl-run"><span class="spin-s"></span>'+(b.st==="run"?"읽는 중":"대기")+'</span>';
       return '<li><span class="cl-lab">'+esc(b.label)+(b.err?'<em>'+esc(b.err)+'</em>':'')+'</span>'+s+'<button type="button" class="cl-del" onclick="clDel('+b.id+')" aria-label="'+esc(b.label)+' 빼기">'+CLOSE_SVG+'</button></li>'}).join("")+'</ul>':'')+'</div>';
 }
-function clPickCust(){var v=this.value.trim(),g=customers.filter(function(x){return x.name===v})[0]||null;CL.cust=g;
-  if(CL.fv)["clf-name","clf-rrn","clf-phone","clf-job","clf-addr","clf-holder"].forEach(function(k){delete CL.fv[k]});renderClaim()}
+/* 고객 선택: 이름 또는 초성으로 찾기 (입력해야만 목록이 뜸) */
+var _CHO="ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ";
+function _cho(ch){var c=ch.charCodeAt(0)-44032;return (c>=0&&c<11172)?_CHO.charAt(Math.floor(c/588)):ch}
+function _isCho(ch){return /[ㄱ-ㅎ]/.test(ch)}
+function _chMatch(q,n){if(_isCho(q))return _cho(n)===q;if(q===n)return true;
+  var qc=q.charCodeAt(0)-44032,nc=n.charCodeAt(0)-44032;   // 입력 중인 글자(받침 전)도 맞춰 줌
+  return qc>=0&&qc<11172&&nc>=0&&nc<11172&&qc%28===0&&Math.floor(qc/28)===Math.floor(nc/28)}
+function clCustMatch(q,name){q=q.replace(/\s/g,"");name=String(name||"").replace(/\s/g,"");if(!q)return -1;
+  for(var i=0;i+q.length<=name.length;i++){var ok=true;for(var j=0;j<q.length;j++){var last=j===q.length-1;
+      if(last?!_chMatch(q[j],name[i+j]):(q[j]!==name[i+j]&&!(_isCho(q[j])&&_cho(name[i+j])===q[j]))){ok=false;break}}
+    if(ok)return i}
+  return -1}
+function clSugRender(){var inp=$("#cl-cust"),ul=$("#cl-sug");if(!inp||!ul)return;var q=inp.value.trim();
+  if(!q){ul.hidden=true;ul.innerHTML="";inp.setAttribute("aria-expanded","false");return}
+  var seen={},list=[];customers.forEach(function(g){var p=clCustMatch(q,g.name);if(p>-1){var k=g.name+"|"+(g.phone||"");if(!seen[k]){seen[k]=1;list.push({g:g,p:p})}}});
+  list.sort(function(a,b){return a.p-b.p||a.g.name.length-b.g.name.length||(a.g.name<b.g.name?-1:1)});list=list.slice(0,8);CL.sug=list.map(function(x){return x.g});
+  ul.innerHTML=list.length?list.map(function(x,i){var g=x.g;return '<li role="option" id="cl-sug-'+i+'" data-i="'+i+'"><b>'+esc(g.name)+'</b><span>'+esc([g.birth,g.phone].filter(Boolean).join(' · '))+'</span></li>'}).join(""):'<li class="cl-sug-none">찾는 고객이 없어요</li>';
+  ul.hidden=false;inp.setAttribute("aria-expanded","true")}
+function clBindCust(){var inp=$("#cl-cust"),ul=$("#cl-sug");if(!inp)return;
+  inp.addEventListener("input",clSugRender);inp.addEventListener("compositionupdate",function(){setTimeout(clSugRender,0)});
+  inp.addEventListener("keydown",function(e){if(e.key==="Enter"&&CL.sug&&CL.sug.length&&!e.isComposing){e.preventDefault();clPickCust(CL.sug[0])}
+    if(e.key==="Escape"){inp.value="";clSugRender()}});
+  inp.addEventListener("blur",function(){setTimeout(function(){if(ul)ul.hidden=true},180)});
+  inp.addEventListener("focus",function(){if(inp.value.trim())clSugRender()});
+  ul.addEventListener("pointerdown",function(e){e.preventDefault()});   // 누르는 순간 입력창이 닫히며 목록이 사라지지 않게
+  ul.addEventListener("click",function(e){var li=e.target.closest("li[data-i]");if(!li)return;var g=(CL.sug||[])[+li.dataset.i];if(g)clPickCust(g)})}
+function clPickCust(g){CL.cust=g||null;CL.sug=null;
+  if(CL.fv)["clf-name","clf-rrn","clf-phone","clf-job","clf-addr","clf-holder"].forEach(function(k){delete CL.fv[k]});
+  if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+  try{if(g&&navigator.vibrate)navigator.vibrate(12)}catch(e){}
+  renderClaim();if(g){var p=$(".cl-picked");if(p){p.classList.add("cl-pop");setTimeout(function(){p.classList.remove("cl-pop")},500)}}}
+function clUnpick(){clPickCust(null);setTimeout(function(){var i=$("#cl-cust");if(i)i.focus()},30)}
 function fileB64(file){return new Promise(function(ok,no){var r=new FileReader();r.onload=function(){ok(String(r.result).split(",")[1])};r.onerror=function(){no(new Error("read"))};r.readAsDataURL(file)})}
 function clAddFiles(kind,list){
   var files=[].slice.call(list||[]);if(!files.length)return;
