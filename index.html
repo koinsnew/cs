@@ -144,6 +144,24 @@
   .od-next .ico{width:17px;height:17px}
   .stline.idle{color:var(--caution)}.stline.ok{color:var(--muted);font-weight:600}.stline.bday{color:var(--brand)}
   .b-bday{background:var(--brand-tint);color:var(--brand)}
+  .sig-sec{margin:22px 0 2px;font-size:16px;color:var(--ink)}
+  .sig-box{position:relative;display:flex;align-items:center;justify-content:center;min-height:96px;border:1.5px dashed var(--line-2);border-radius:var(--r-btn);background:#fff;color:var(--muted);font-size:14px;padding:8px}
+  .sig-box img{max-width:100%;max-height:90px}
+  .sig-acts{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+  .sig-acts button{flex:1 1 auto;min-height:44px;border:none;border-radius:var(--r-btn);background:var(--brand-tint);color:var(--brand);font:inherit;font-size:15px;font-weight:700;cursor:pointer;padding:0 12px}
+  .sig-acts .sig-del{flex:0 0 auto;background:var(--surface-2);color:var(--ink-2)}
+  .field .sig-ok{display:flex;gap:10px;align-items:flex-start;margin-top:10px;font-size:14px;font-weight:500;color:var(--ink-2);line-height:1.45;cursor:pointer}
+  .field .sig-ok input{flex:0 0 auto;width:22px;height:22px;min-height:22px;margin:0;padding:0;accent-color:var(--brand)}
+  .sig-pad{position:fixed;inset:0;z-index:200;background:rgba(15,20,30,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+  .sig-pad[hidden]{display:none}
+  .sig-card{width:100%;max-width:560px;background:#fff;border-radius:var(--r-card);padding:16px;box-shadow:var(--shadow-lg)}
+  .sig-card h3{margin:0 0 4px;font-size:17px;color:var(--ink)}
+  .sig-card p{margin:0 0 10px;font-size:14px;color:var(--muted)}
+  .sig-cv{display:block;width:100%;height:220px;border:1.5px solid var(--line-2);border-radius:var(--r-btn);background:#fff;touch-action:none;cursor:crosshair}
+  .sig-card .sig-acts .pri{background:var(--brand);color:#fff}
+  .kv .sig-img{height:44px;vertical-align:middle;background:#fff;border-radius:6px}
+  .cl-sig{display:flex;align-items:center;gap:10px}
+  .cl-sig img{height:34px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:2px 6px}
   .jm-show{min-height:36px;margin-left:8px;padding:0 12px;border:none;border-radius:var(--r-btn);background:var(--brand-tint);color:var(--brand);font:inherit;font-size:14px;font-weight:700;cursor:pointer;vertical-align:middle}
   .stline.done{color:var(--brand);font-weight:700;display:flex;align-items:center;gap:6px}
   .stline.done svg{width:16px;height:16px;flex:0 0 16px}
@@ -697,6 +715,15 @@
       </div>
       <div class="field"><label for="f-company">상호명</label><input id="f-company" placeholder="예: ○○물산 / ○○의원"></div>
       <div class="field"><label for="f-position">직급</label><input id="f-position" placeholder="예: 대표 / 과장 / 원장"></div>
+      <h3 class="grp-t sig-sec">보험금 청구용 <span class="hint" style="font-size:14px;font-weight:500;color:var(--muted)">· 청구서에 자동으로 들어가요</span></h3>
+      <div class="field"><label for="f-bank">은행</label><input id="f-bank" list="bank-list" autocomplete="off" placeholder="예: 국민은행"><datalist id="bank-list"><option>국민은행</option><option>신한은행</option><option>우리은행</option><option>하나은행</option><option>농협은행</option><option>지역농협</option><option>기업은행</option><option>SC제일은행</option><option>한국씨티은행</option><option>카카오뱅크</option><option>토스뱅크</option><option>케이뱅크</option><option>새마을금고</option><option>신협</option><option>우체국</option><option>수협은행</option><option>부산은행</option><option>iM뱅크(대구)</option><option>경남은행</option><option>광주은행</option><option>전북은행</option><option>제주은행</option><option>산업은행</option><option>저축은행</option></datalist></div>
+      <div class="field"><label for="f-acct">계좌번호 <span class="hint">· 본인 명의 계좌</span></label><input id="f-acct" inputmode="numeric" autocomplete="off" data-lpignore="true" data-1p-ignore="true" placeholder="숫자만 또는 - 포함"></div>
+      <div class="field" id="fld-sig"><label>고객 서명</label>
+        <div class="sig-box" id="sig-box">등록된 서명이 없어요</div>
+        <div class="sig-acts"><button type="button" onclick="sigOpen()">직접 서명받기</button><button type="button" onclick="$('#sig-file').click()">서명 사진 올리기</button><button type="button" class="sig-del" id="sig-del" onclick="sigSet('');formDirty=true" hidden>지우기</button></div>
+        <input type="file" id="sig-file" accept="image/*" hidden>
+        <label class="sig-ok" id="sig-ok-w" hidden><input type="checkbox" id="f-sigok"><span>고객 본인이 직접 서명했고, 이 서명을 보험금 청구서에 쓰는 것에 동의했어요</span></label>
+      </div>
       <div class="field" role="group" aria-label="가족관계"><label>가족관계 <span class="hint">· 여러 명 추가 가능</span></label>
         <div id="fam-list"></div>
         <button type="button" class="add-fam" onclick="addFamRow()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>가족 추가</button>
@@ -760,6 +787,9 @@
   <div class="hl-sub">접속 중…</div>
 </div>
 
+<div class="sig-pad" id="sig-pad" hidden role="dialog" aria-modal="true" aria-labelledby="sig-pad-t"><div class="sig-card"><h3 id="sig-pad-t">고객 서명</h3><p>고객이 직접 칸 안에 크게 서명해 주세요</p>
+<canvas class="sig-cv" id="sig-cv"></canvas>
+<div class="sig-acts"><button type="button" class="sig-del" onclick="sigPadClear()">다시 쓰기</button><button type="button" class="sig-del" onclick="sigClose()">취소</button><button type="button" class="pri" onclick="sigPadSave()">이 서명 쓰기</button></div></div></div>
 <script>
 var ME=null;
 var SVG_CALL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>';
@@ -829,7 +859,7 @@ function mapRow(raw){
     fee:val(raw,["월보험료","보험료"]),renew:val(raw,["상령일","갱신일","만기"]),status:normStatus(val(raw,["상태"])),
     family:val(raw,["가족관계","가족"]),last:val(raw,["최근접촉","최근"]),memo:ex("메모")||val(raw,["비고"]),
     workAddr:ex("직장주소"),company:ex("상호명")||val(raw,["상호","회사"]),position:ex("직급"),
-    rawPhone:String(ex("원본연락처")||""),entry:String(ex("정보입력")||""),jumin:String(ex("주민번호")||""),cdate:String(ex("계약일자")||"").slice(0,10),insurer:String(ex("보험사")||""),policyNo:String(ex("증권번호")||""),pkey:String(ex("상품키")||""),needName:ex("상품명확인")==="Y",payYears:String(ex("납입기간")||""),category:String(ex("생손보구분")||""),ctype:String(ex("계약자구분")||""),alias:String(ex("연결이름")||""),rawBirth:String(ex("원본생년월일")||""),
+    rawPhone:String(ex("원본연락처")||""),entry:String(ex("정보입력")||""),jumin:String(ex("주민번호")||""),bank:String(ex("은행")||""),acct:String(ex("계좌번호")||"").replace(/^'/,""),sig:String(ex("서명")||""),sigOk:String(ex("서명동의일")||"").slice(0,10),cdate:String(ex("계약일자")||"").slice(0,10),insurer:String(ex("보험사")||""),policyNo:String(ex("증권번호")||""),pkey:String(ex("상품키")||""),needName:ex("상품명확인")==="Y",payYears:String(ex("납입기간")||""),category:String(ex("생손보구분")||""),ctype:String(ex("계약자구분")||""),alias:String(ex("연결이름")||""),rawBirth:String(ex("원본생년월일")||""),
     lat:parseFloat(ex("위도"))||null,lng:parseFloat(ex("경도"))||null,
     workLat:parseFloat(ex("직장위도"))||null,workLng:parseFloat(ex("직장경도"))||null};
 }
@@ -859,7 +889,7 @@ function buildCustomers(rows){
     var _p=String(c.rawPhone).replace(/[^0-9]/g,""),_b=String(c.rawBirth).slice(0,10).replace(/[^0-9]/g,"");
     if(_p.length>=9)g._rp[_p]=1;if(_b.length>=6)g._rb[_b]=1;
     if(!g.phone&&c.phone)g.phone=c.phone;if(!g.addr&&c.addr)g.addr=c.addr;if(!g.birth&&c.birth)g.birth=c.birth;
-    if(!g.family&&c.family)g.family=c.family;if(!g.jumin&&c.jumin)g.jumin=c.jumin;if(!g.renew&&c.renew)g.renew=c.renew;
+    if(!g.family&&c.family)g.family=c.family;if(!g.jumin&&c.jumin)g.jumin=c.jumin;if(!g.bank&&c.bank)g.bank=c.bank;if(!g.acct&&c.acct)g.acct=c.acct;if(!g.sig&&c.sig){g.sig=c.sig;g.sigOk=c.sigOk}if(!g.renew&&c.renew)g.renew=c.renew;
     if(!g.memo&&c.memo)g.memo=c.memo;
     if(!g.workAddr&&c.workAddr)g.workAddr=c.workAddr;if(!g.company&&c.company)g.company=c.company;if(!g.position&&c.position)g.position=c.position;
     if(c.last){var _cl=new Date(c.last);if(!g.last||(!isNaN(_cl)&&_cl>new Date(g.last)))g.last=c.last;}
@@ -1217,7 +1247,7 @@ function openDetail(id){
     '<div class="grp"><h3 class="grp-t">상령 · 가족</h3>'+
     kvJumin(g)+kv("생년월일",g.birth)+
     kv("상령일",esc(g.renew||"-")+(note?' <b style="color:'+((d!==null&&d<=30)?'var(--alert)':'var(--ink-2)')+'">('+note+')</b>':""),true)+
-    kv("가족관계",g.family)+'</div>'+
+    kv("가족관계",g.family)+'</div>'+claimInfoHTML(g)+
     '<button type="button" class="btn-sec" onclick="editPerson('+g.id+')">고객 정보 수정</button>'+
     '<div class="grp"><h3 class="grp-t">계약 '+g.contracts.length+'건 · 월 합계 '+won(g.feeTotal)+'</h3>'+contractsHTML+
     '<button type="button" class="add-contract" onclick="addContract('+g.id+')">'+PLUS_ICO+'이 고객에게 계약 추가</button></div>'+
@@ -1639,7 +1669,7 @@ var formMode="new",formPerson=null;
 function showGroups(person,contract){$("#grp-person").style.display=person?"block":"none";$("#grp-contract").style.display=contract?"block":"none"}
 function setContractEditOnly(editOnly){var s=$("#fld-status");if(s)s.style.display=editOnly?"none":"block"}
 function resetFormNotes(){_scanSeq++;var _sm=$("#scan-msg");if(_sm){_sm.innerHTML="";_sm.className="scan-msg"}var _sb=$("#scan-btn");if(_sb)_sb.disabled=false;document.querySelectorAll("#form-scrim .field.scanned").forEach(function(f){f.classList.remove("scanned")});document.querySelectorAll("#form-scrim .dup-hint,#form-scrim .err").forEach(function(e){e.remove()});document.querySelectorAll("#form-scrim .field.invalid").forEach(function(f){clearFieldErr(f)})}
-function clearPersonFields(){$("#f-workaddr").value="";$("#f-company").value="";$("#f-position").value="";$("#f-memo").value="";}
+function clearPersonFields(){$("#f-workaddr").value="";$("#f-company").value="";$("#f-position").value="";$("#f-memo").value="";$("#f-bank").value="";$("#f-acct").value="";sigSet("",false)}
 function openNewForm(){formDirty=false;resetFormNotes();
   formMode="new";formPerson=null;
   $("#form-title").textContent="신규 고객 추가";$("#f-row").value="";
@@ -1658,7 +1688,7 @@ function openPersonForm(person){formDirty=false;resetFormNotes();
   $("#f-addr").value=person.addr||"";
   $("#f-workaddr").value=person.workAddr||"";
   $("#f-company").value=person.company||"";$("#f-position").value=person.position||"";
-  $("#f-memo").value=person.memo||"";
+  $("#f-memo").value=person.memo||"";$("#f-bank").value=person.bank||"";$("#f-acct").value=person.acct||"";sigSet(person.sig||"",!!person.sigOk,person.sigOk||"");
   setFamily(person.family||"");
   showGroups(true,false);$("#del-btn").style.display="none";ensurePostcode().catch(function(){});openSheet("#form-scrim");
 }
@@ -1685,6 +1715,50 @@ function juminBirth(v){var d=String(v||"").replace(/[^0-9]/g,"");if(d.length<7)r
   var c=(g===3||g===4||g===7||g===8)?2000:(g===1||g===2||g===5||g===6)?1900:(g===9||g===0)?1800:null;if(c==null)return "";return (c+yy)+"-"+d.slice(2,4)+"-"+d.slice(4,6)}
 function kvJumin(g){if(!g.jumin)return "";return '<div class="kv"><span class="k">주민번호</span><span class="v"><span class="num" id="jm-v" data-full="0">'+esc(maskJumin(g.jumin))+'</span><button type="button" class="jm-show" onclick="toggleJumin('+g.id+',this)" aria-pressed="false">보기</button></span></div>'}
 function toggleJumin(id,btn){var g=findPerson(id),el=$("#jm-v");if(!g||!el)return;var show=el.dataset.full!=="1";el.textContent=show?fmtJumin(g.jumin):maskJumin(g.jumin);el.dataset.full=show?"1":"0";btn.textContent=show?"가리기":"보기";btn.setAttribute("aria-pressed",show?"true":"false")}
+/* ===== 계좌·서명 (보험금 청구용) ===== */
+function maskAcct(v){var t=String(v||""),n=t.replace(/[^0-9]/g,"").length,k=0;return t.replace(/\d/g,function(d){k++;return k>n-4?d:"*"})}
+function claimInfoHTML(g){if(!g.bank&&!g.acct&&!g.sig)return "";
+  var acct=g.acct?'<div class="kv"><span class="k">계좌</span><span class="v">'+esc(g.bank||"")+' <span class="num" id="ac-v" data-full="0">'+esc(maskAcct(g.acct))+'</span><button type="button" class="jm-show" onclick="toggleAcct('+g.id+',this)" aria-label="계좌번호 전체 보기">보기</button></span></div>':(g.bank?kv("은행",g.bank):"");
+  var sig=g.sig?'<div class="kv"><span class="k">서명</span><span class="v"><img class="sig-img" src="'+esc(g.sig)+'" alt="등록된 고객 서명"> '+(g.sigOk?'<span style="color:var(--muted);font-size:13px">동의 '+esc(fmtCDate(g.sigOk))+'</span>':'')+'</span></div>':"";
+  return '<div class="grp"><h3 class="grp-t">보험금 청구용</h3>'+acct+sig+'</div>'}
+function toggleAcct(id,btn){var g=findPerson(id),el=$("#ac-v");if(!g||!el)return;var show=el.dataset.full!=="1";el.textContent=show?g.acct:maskAcct(g.acct);el.dataset.full=show?"1":"0";btn.textContent=show?"가리기":"보기";btn.setAttribute("aria-label",show?"계좌번호 가리기":"계좌번호 전체 보기")}
+var formSig="",formSigOkDate="";
+function sigSet(d,ok,date){formSig=d||"";formSigOkDate=date||"";var b=$("#sig-box");if(!b)return;
+  b.innerHTML=formSig?'<img src="'+formSig+'" alt="고객 서명">':"등록된 서명이 없어요";
+  $("#sig-del").hidden=!formSig;$("#sig-ok-w").hidden=!formSig;$("#f-sigok").checked=!!ok}
+function sigFields(o){
+  if(formSig&&!$("#f-sigok").checked){toast("서명 동의에 체크해 주세요");$("#f-sigok").focus();return false}
+  o["은행"]=$("#f-bank").value.trim();o["계좌번호"]=$("#f-acct").value.trim();o["서명"]=formSig;o["서명동의일"]=formSig?(formSigOkDate||todayStr()):"";return true}
+/* 서명 이미지 → 테두리 자르고, 흰 배경은 투명, 잉크는 진한 색으로 (작게 저장) */
+function sigClean(src,isPhoto){var W=src.width,H=src.height,c=src.getContext("2d"),im=c.getImageData(0,0,W,H),d=im.data,x0=W,y0=H,x1=-1,y1=-1;
+  var lum=new Float32Array(W*H),sum=0;for(var i=0;i<W*H;i++){var a=d[i*4+3]/255;var L=(0.299*d[i*4]+0.587*d[i*4+1]+0.114*d[i*4+2])*a+255*(1-a);lum[i]=L;sum+=L}
+  var th=isPhoto?Math.min(150,sum/(W*H)-45):200;
+  for(var y=0;y<H;y++)for(var x=0;x<W;x++){if(lum[y*W+x]<th){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}}
+  if(x1<0)return "";var pad=6;x0=Math.max(0,x0-pad);y0=Math.max(0,y0-pad);x1=Math.min(W-1,x1+pad);y1=Math.min(H-1,y1+pad);
+  var w=x1-x0+1,h=y1-y0+1,sc=Math.min(1,420/w,140/h),ow=Math.max(1,Math.round(w*sc)),oh=Math.max(1,Math.round(h*sc));
+  var o=document.createElement("canvas");o.width=ow;o.height=oh;var oc=o.getContext("2d"),tmp=document.createElement("canvas");tmp.width=w;tmp.height=h;
+  var tc=tmp.getContext("2d"),ti=tc.createImageData(w,h),td=ti.data;
+  for(var yy=0;yy<h;yy++)for(var xx=0;xx<w;xx++){var L2=lum[(yy+y0)*W+(xx+x0)],k=(yy*w+xx)*4,al=L2>=th?0:Math.min(255,Math.round((th-L2)/th*255*2.2));td[k]=20;td[k+1]=24;td[k+2]=40;td[k+3]=al}
+  tc.putImageData(ti,0,0);oc.imageSmoothingQuality="high";oc.drawImage(tmp,0,0,ow,oh);
+  var out=o.toDataURL("image/png");if(out.length>45000){var o2=document.createElement("canvas");o2.width=Math.round(ow*.7);o2.height=Math.round(oh*.7);o2.getContext("2d").drawImage(o,0,0,o2.width,o2.height);out=o2.toDataURL("image/png")}
+  return out.length>48000?"":out}
+var _sigDraw=null;
+function sigOpen(){var pad=$("#sig-pad"),cv=$("#sig-cv");pad.hidden=false;var r=cv.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1);
+  cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);var c=cv.getContext("2d");c.setTransform(dpr,0,0,dpr,0,0);c.lineCap="round";c.lineJoin="round";c.strokeStyle="#111";c.lineWidth=3.2;
+  _sigDraw={c:c,on:false,n:0};}
+function sigPadClear(){var cv=$("#sig-cv"),c=cv.getContext("2d");c.save();c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height);c.restore();if(_sigDraw)_sigDraw.n=0}
+function sigClose(){$("#sig-pad").hidden=true;sigPadClear();_sigDraw=null}
+function sigPadSave(){if(!_sigDraw||_sigDraw.n<3){toast("칸 안에 서명해 주세요");return}var d=sigClean($("#sig-cv"),false);if(!d){toast("서명을 읽지 못했어요 · 다시 써 주세요");return}sigSet(d);formDirty=true;sigClose()}
+(function(){var cv=document.getElementById("sig-cv");if(!cv)return;var last=null;
+  function pt(e){var r=cv.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top}}
+  cv.addEventListener("pointerdown",function(e){if(!_sigDraw)return;e.preventDefault();cv.setPointerCapture(e.pointerId);_sigDraw.on=true;last=pt(e);_sigDraw.c.beginPath();_sigDraw.c.arc(last.x,last.y,1.4,0,7);_sigDraw.c.fillStyle="#111";_sigDraw.c.fill();_sigDraw.n++});
+  cv.addEventListener("pointermove",function(e){if(!_sigDraw||!_sigDraw.on)return;e.preventDefault();var p=pt(e),c=_sigDraw.c;c.beginPath();c.moveTo(last.x,last.y);c.lineTo(p.x,p.y);c.stroke();last=p;_sigDraw.n++});
+  ["pointerup","pointercancel","pointerleave"].forEach(function(t){cv.addEventListener(t,function(){if(_sigDraw)_sigDraw.on=false})});
+  document.getElementById("sig-file").addEventListener("change",function(){var f=this.files&&this.files[0];this.value="";if(!f)return;
+    var img=new Image(),u=URL.createObjectURL(f);img.onload=function(){var sc=Math.min(1,1400/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);
+      var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);
+      var d=sigClean(c,true);if(!d){toast("서명을 찾지 못했어요 · 흰 종이에 쓴 서명을 가까이 찍어 주세요");return}sigSet(d);formDirty=true};
+    img.onerror=function(){URL.revokeObjectURL(u);toast("사진을 열지 못했어요")};img.src=u})})();
 function fmtCDate(s){var m=String(s||"").match(/(\d{4})\D?(\d{1,2})\D?(\d{1,2})/);return m?m[1]+"."+("0"+m[2]).slice(-2)+"."+("0"+m[3]).slice(-2):String(s||"")}
 function fmtFee(v){var d=String(v==null?"":v).replace(/[^0-9]/g,"");return d?Number(d).toLocaleString("ko-KR"):""}
 function syncSangryeong(){var b=$("#f-birth").value;$("#f-renew").value=b?clientSangryeong(b):""}
@@ -1717,6 +1791,7 @@ function saveForm(){
     var pwork=$("#f-workaddr").value.trim();
     var p={"이름":pn,"연락처":$("#f-phone").value.trim(),"생년월일":$("#f-birth").value.trim(),"주소":paddr,"가족관계":getFamily(),"상령일":$("#f-renew").value,"최근접촉일":$("#f-lastcontact").value,
       "주민번호":$("#f-jumin").value.trim(),"직장주소":pwork,"상호명":$("#f-company").value.trim(),"직급":$("#f-position").value.trim(),"메모":$("#f-memo").value};
+    if(!sigFields(p))return;
     showLoader(true);
     server("apiUpdatePerson",getToken(),formPerson.name,p).then(function(res){
       if(res&&res.ok){closeForm();toast("고객 정보를 수정했어요");loadCustomers()}else{showLoader(false);toast("수정 실패"+(res&&res.msg?": "+res.msg:"")+" · 다시 시도해 주세요")}
@@ -1733,6 +1808,7 @@ function saveForm(){
     var nwork=$("#f-workaddr").value.trim();
     obj={"이름":name,"연락처":phone,"생년월일":$("#f-birth").value.trim(),"주소":addr,"가족관계":getFamily(),"상령일":$("#f-renew").value,
       "주민번호":$("#f-jumin").value.trim(),"직장주소":nwork,"상호명":$("#f-company").value.trim(),"직급":$("#f-position").value.trim(),"메모":$("#f-memo").value};
+    if(!sigFields(obj))return;
   }else{
     var g=formPerson;
     obj={"이름":g.name,"연락처":g.phone||"","생년월일":g.birth||"","주소":g.addr||"","가족관계":g.family||"","상령일":g.renew||"","최근접촉일":g.last||"",
@@ -1933,6 +2009,11 @@ async function claimFillForm(PDFLib,fontkit,fontBytes,formBytes,form,v){
       lines.slice(0,2).forEach(function(l,i){pg.drawText(l,{x:f[2],y:H-f[3]-bl-(i*(s+1.5))+(lines.length>1&&!f[7]?3:0),size:s,font:font,color:ink})});return}
     if(f[6]==="S"){var sl=f[7]||maxW/t.length;t.split("").forEach(function(ch,i){var cw=font.widthOfTextAtSize(ch,size);pg.drawText(ch,{x:f[2]+sl*(i+.5)-cw/2,y:H-f[3]-bl,size:size,font:font,color:ink})});return}
     var sz=_fitSize(font,t,size,maxW),x=f[6]==="R"?f[2]+maxW-font.widthOfTextAtSize(t,sz):f[6]==="C"?f[2]+(maxW-font.widthOfTextAtSize(t,sz))/2:f[2];pg.drawText(t,{x:x,y:H-f[3]-bl,size:sz,font:font,color:ink})});
+  if(v.sig){try{var sigImg=await doc.embedPng(v.sig),sar=sigImg.width/sigImg.height;
+    form.f.forEach(function(f){if(!/^sign\./.test(f[1]))return;var pg=pages[f[0]],H=pg.getHeight(),W=pg.getWidth(),size=f[5]||9,t=String(val.o[f[1]]||""),sz=_fitSize(font,t,size,f[4]);
+      var tw=t?font.widthOfTextAtSize(t,sz):0,x0=f[6]==="R"?f[2]+f[4]:f[6]==="C"?f[2]+(f[4]+tw)/2:f[2]+tw;
+      var h=Math.max(16,Math.min(26,size*2.6)),w=h*sar;if(w>90){w=90;h=w/sar}
+      var x=Math.min(x0+2,W-8-w),yb=H-f[3]-bl;pg.drawImage(sigImg,{x:x,y:yb+sz*.35-h/2,width:w,height:h})})}catch(e){}}
   var ck=form.ck||9;form.c.forEach(function(c){if(!val.k[c[1]])return;var pg=pages[c[0]],H=pg.getHeight(),cx=(c[2]+c[3])/2,w=font.widthOfTextAtSize("V",ck);
     var y=c[5]?(H-c[4]-(c[3]-c[2])/2-ck*.36):(H-c[4]-bl);pg.drawText("V",{x:cx-w/2,y:y,size:ck,font:font,color:PDFLib.rgb(.8,.05,.05)})});
   return await doc.save();
@@ -1971,6 +2052,7 @@ async function claimStdPdf(PDFLib,fontkit,fontBytes,v,items){
   y-=14;["본인은 보험금 청구를 위한 개인(신용)정보의 수집·이용·조회·제공 및 민감정보·고유식별정보 처리에 관한","보험사 동의서 내용을 확인하였습니다. (보험사 동의서는 별도로 작성해 주세요)"].forEach(function(t){pg.drawText(t,{x:L,y:y,size:8.5,font:font,color:ink});y-=13});
   y-=18;var wd=o["w.yyyy"]?o["w.yyyy"]+"년 "+o["w.mm"]+"월 "+o["w.dd"]+"일":"";pg.drawText("작성일  "+wd,{x:L,y:y,size:10,font:font,color:ink});
   pg.drawText("피보험자(청구인)  "+(o["ins.name"]||"")+"                (서명)",{x:R-260,y:y,size:10,font:font,color:ink});
+  if(v.sig){try{var si=await doc.embedPng(v.sig),sh=26,sw=Math.min(100,sh*si.width/si.height);sh=sw*si.height/si.width;pg.drawImage(si,{x:R-260+font.widthOfTextAtSize("피보험자(청구인)  "+(o["ins.name"]||"")+" ",10)+8,y:y+3-sh/2,width:sw,height:sh})}catch(e){}}
   y-=30;pg.drawText("※ 보험사기(고의사고, 허위사고, 피해과장, 허위입원·진단 등)는 범죄이며 보험사기방지특별법에 의해 처벌될 수 있습니다.",{x:L,y:y,size:7.5,font:font,color:mute});
   return await doc.save();
 }
@@ -2087,7 +2169,7 @@ function clBindCust(){var inp=$("#cl-cust"),ul=$("#cl-sug");if(!inp)return;
   ul.addEventListener("pointerdown",function(e){e.preventDefault()});   // 누르는 순간 입력창이 닫히며 목록이 사라지지 않게
   ul.addEventListener("click",function(e){var li=e.target.closest("li[data-i]");if(!li)return;var g=(CL.sug||[])[+li.dataset.i];if(g)clPickCust(g)})}
 function clPickCust(g){CL.cust=g||null;CL.sug=null;
-  if(CL.fv)["clf-name","clf-rrn","clf-phone","clf-job","clf-addr","clf-holder"].forEach(function(k){delete CL.fv[k]});
+  if(CL.fv)["clf-name","clf-rrn","clf-phone","clf-job","clf-addr","clf-holder","clf-bank","clf-acct","clf-sig"].forEach(function(k){delete CL.fv[k]});
   if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
   try{if(g&&navigator.vibrate)navigator.vibrate(12)}catch(e){}
   renderClaim();if(g){var p=$(".cl-picked");if(p){p.classList.add("cl-pop");setTimeout(function(){p.classList.remove("cl-pop")},500)}}}
@@ -2134,10 +2216,17 @@ function clJudge(){
   server("apiClaimJudge",getToken(),{customer:c?{name:c.name,birth:c.birth||""}:{},coverage:cov,docs:docs,memo:CL.memo||""}).then(function(res){
     CL.busy=false;if(!res||!res.ok){toast((res&&res.msg)||"찾지 못했어요");renderClaim();return}
     CL.judge=res.data||{};CL.picked={};CL.fv={};(CL.judge.insurers||[]).forEach(function(ins,i){(ins.items||[]).forEach(function(it,j){CL.picked[i+"-"+j]=it.confidence!=="낮음"})});
-    var a=CL.judge.accident||{};CL.acc={kind:/교통/.test(a.kind)?"교통상해":/상해|재해/.test(a.kind)?"상해":"질병",date:a.date||"",place:a.place||"",desc:a.desc||"",hospital:a.hospital||"",diagnosis:a.diagnosis||""};
+    var a=CL.judge.accident||{};CL.acc={kind:/교통/.test(a.kind)?"교통상해":/상해|재해/.test(a.kind)?"상해":"질병",date:clFirstVisit(docs)||a.date||"",place:a.place||"",desc:a.desc||"",hospital:a.hospital||"",diagnosis:a.diagnosis||""};
     renderClaim();setTimeout(function(){var r=$("#cl-result");if(r)r.scrollIntoView({behavior:"smooth",block:"start"})},60);
   }).catch(function(e){CL.busy=false;toast("찾지 못했어요 · "+netErr(e));renderClaim()});
 }
+/* 사고(발병)일 = 서류에 나온 날짜 중 병원에 처음 간 날 (입·통원 시작일, 진료일 → 없으면 진단일) */
+function clDate(s){var m=String(s||"").match(/(\d{4})\D{0,3}(\d{1,2})\D{0,3}(\d{1,2})/);if(!m)return "";var y=+m[1],mo=+m[2],d=+m[3];if(y<1990||mo<1||mo>12||d<1||d>31)return "";
+  var t=m[1]+"-"+("0"+mo).slice(-2)+"-"+("0"+d).slice(-2);return t>todayStr()?"":t}
+function clFirstVisit(docs){var vis=[],dg=[];(docs||[]).forEach(function(d){
+    (d.visits||[]).forEach(function(v){var t=clDate(v&&v[1]);if(t)vis.push(t)});(d.fees||[]).forEach(function(f){var t=clDate(f&&f[0]);if(t)vis.push(t)});
+    (d.surg||[]).forEach(function(x){var t=clDate(x&&x[2]);if(t)vis.push(t)});(d.diag||[]).forEach(function(x){var t=clDate(x&&x[2]);if(t)dg.push(t)})});
+  var l=vis.length?vis:dg;return l.length?l.sort()[0]:""}
 function clV(id,v){return (CL.fv&&CL.fv[id]!=null)?CL.fv[id]:(v||"")}
 function clFv(id,v){return '<input class="cl-in" id="'+id+'" value="'+esc(clV(id,v))+'">'}
 function clResultHTML(){
@@ -2156,22 +2245,28 @@ function clResultHTML(){
   h+='</div>';
   h+='<div class="cl-card"><div class="cl-step"><span class="cl-no">6</span><b>청구서에 들어갈 내용</b></div><div class="cl-grid">'+
     '<label>사고 유형<select class="cl-in" id="clf-kind">'+["질병","상해","교통상해"].map(function(k){return '<option'+(clV("clf-kind",a.kind)===k?' selected':'')+'>'+k+'</option>'}).join("")+'</select></label>'+
-    '<label>사고(발병)일<input class="cl-in" id="clf-date" type="date" value="'+esc(clV("clf-date",a.date))+'"></label>'+
+    '<label>사고(발병)일 <span style="font-weight:500;color:var(--muted);font-size:12px">· 첫 병원 방문일</span><input class="cl-in" id="clf-date" type="date" value="'+esc(clV("clf-date",a.date))+'"></label>'+
     '<label class="w2">병원(진료과)'+clFv("clf-hosp",a.hospital)+'</label><label class="w2">진단명'+clFv("clf-diag",a.diagnosis)+'</label>'+
     '<label class="w2">사고 장소'+clFv("clf-place",a.place)+'</label>'+
     '<label class="w2">사고 경위<textarea class="cl-in" id="clf-desc" rows="2">'+esc(clV("clf-desc",a.desc))+'</textarea></label>'+
     '<label>피보험자'+clFv("clf-name",c.name)+'</label><label>주민번호'+clFv("clf-rrn",c.jumin?fmtJumin(c.jumin):"")+'</label>'+
     '<label>연락처'+clFv("clf-phone",c.phone)+'</label><label>직업'+clFv("clf-job",[c.company,c.position].filter(Boolean).join(" "))+'</label>'+
     '<label class="w2">주소'+clFv("clf-addr",c.addr)+'</label>'+
-    '<label>은행'+clFv("clf-bank","")+'</label><label>계좌번호<input class="cl-in" id="clf-acct" inputmode="numeric" autocomplete="off" value="'+esc(clV("clf-acct",""))+'"></label>'+
+    '<label>은행'+clFv("clf-bank",c.bank)+'</label><label>계좌번호<input class="cl-in" id="clf-acct" inputmode="numeric" autocomplete="off" value="'+esc(clV("clf-acct",c.acct))+'"></label>'+
     '<label>예금주'+clFv("clf-holder",c.name)+'</label>'+
-    '<label class="cl-chk"><input type="checkbox" id="clf-same" checked>계약자도 같은 분이에요</label></div>'+
-    '<div class="cl-note">계좌번호는 청구서를 만들 때만 쓰고 저장하지 않아요. 서명은 고객이 직접 해야 해요.</div></div>';
+    '<label class="cl-chk"><input type="checkbox" id="clf-same" checked>계약자도 같은 분이에요</label>'+
+    (c.sig&&c.sigOk?'<label class="cl-chk w2 cl-sig"><input type="checkbox" id="clf-sig"'+(clV("clf-sig","1")==="1"?' checked':'')+'>등록된 고객 서명 넣기<img src="'+esc(c.sig)+'" alt="등록된 고객 서명"></label>':'')+'</div>'+
+    '<div class="cl-note">'+(c.acct||c.sig?'계좌·서명은 고객 정보에서 불러왔어요. 여기서 고친 값은 이번 청구서에만 쓰여요. ':'계좌·서명을 고객 정보에 등록해 두면 자동으로 채워져요. ')+(c.sig&&c.sigOk?'':'서명은 고객이 직접 해 주세요.')+'</div></div>';
   return h;
 }
 function clBindResult(){document.querySelectorAll("#cl-result .cl-item input").forEach(function(ck){ck.addEventListener("change",function(){CL.picked[ck.dataset.k]=ck.checked})});
   CL.fv=CL.fv||{};document.querySelectorAll("#cl-result .cl-in").forEach(function(el){el.addEventListener("input",function(){CL.fv[el.id]=el.value});el.addEventListener("change",function(){CL.fv[el.id]=el.value})});
   /* 주민번호는 화면에서 뒷자리를 가리고, 누르면 고칠 수 있게 보여 줌 */
+  var sg=$("#clf-sig");if(sg)sg.addEventListener("change",function(){CL.fv["clf-sig"]=sg.checked?"1":"0"});
+  var ac=$("#clf-acct");if(ac){var ma=function(s){var t=String(s),n=t.replace(/[^0-9]/g,"").length,k=0;return n>4?t.replace(/\d/g,function(d){k++;return k>n-4?d:"*"}):t};
+    ac.dataset.real=ac.value;ac.value=ma(ac.value);
+    ac.addEventListener("focus",function(){ac.value=ac.dataset.real});ac.addEventListener("input",function(){ac.dataset.real=ac.value;CL.fv["clf-acct"]=ac.value});
+    ac.addEventListener("blur",function(){ac.dataset.real=ac.value;ac.value=ma(ac.value)})}
   var rr=$("#clf-rrn");if(rr){var mk=function(s){var d=String(s).replace(/[^0-9]/g,"");return d.length>7?d.slice(0,6)+"-"+d.charAt(6)+"******":s};
     rr.dataset.real=rr.value;rr.value=mk(rr.value);rr.setAttribute("inputmode","numeric");
     rr.addEventListener("focus",function(){rr.value=rr.dataset.real});rr.addEventListener("input",function(){rr.dataset.real=rr.value});
@@ -2183,7 +2278,8 @@ function clMake(i){
   var g=function(id){var e=$("#"+id);return e?e.value.trim():""};
   var v={insurer:s.insurer,ins:{name:g("clf-name"),rrn:($("#clf-rrn").dataset.real!=null?$("#clf-rrn").dataset.real:g("clf-rrn")),phone:g("clf-phone"),addr:g("clf-addr"),job:g("clf-job")},samePh:$("#clf-same").checked,
     acc:{kind:g("clf-kind"),date:g("clf-date"),place:g("clf-place"),desc:g("clf-desc"),hospital:g("clf-hosp"),diagnosis:g("clf-diag")},
-    cats:items.map(function(it){return CAT_MAP[it.category]||""}).filter(Boolean),bank:{name:g("clf-bank"),no:g("clf-acct"),holder:g("clf-holder")},today:todayStr()};
+    cats:items.map(function(it){return CAT_MAP[it.category]||""}).filter(Boolean),bank:{name:g("clf-bank"),no:($("#clf-acct").dataset.real!=null?$("#clf-acct").dataset.real.trim():g("clf-acct")),holder:g("clf-holder")},today:todayStr(),
+    sig:($("#clf-sig")&&$("#clf-sig").checked&&CL.cust&&CL.cust.sig)?CL.cust.sig:""};
   var form=claimFormFor(s.insurer);showLoader(true);$("#loader-text").textContent="청구서를 만드는 중이에요…";
   ensurePdfLib().then(function(){return Promise.all([koreanFont(),form?clFormBytes(form).catch(function(){return null}):null])}).then(function(r){
     if(form&&!r[1]){form=null;toast("보험사 양식을 불러오지 못해 표준 양식으로 만들어요")}
