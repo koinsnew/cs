@@ -142,7 +142,9 @@
   .card.row .rw-call svg{width:22px;height:22px}
   .od-next{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:44px;margin-top:10px;border:1.5px solid var(--alert);background:#fff;color:var(--alert);font-weight:700;font-size:15px;border-radius:10px;font-family:inherit;cursor:pointer}
   .od-next .ico{width:17px;height:17px}
-  .stline.idle{color:var(--caution)}.stline.ok{color:var(--muted);font-weight:600}
+  .stline.idle{color:var(--caution)}.stline.ok{color:var(--muted);font-weight:600}.stline.bday{color:var(--brand)}
+  .b-bday{background:var(--brand-tint);color:var(--brand)}
+  .jm-show{min-height:36px;margin-left:8px;padding:0 12px;border:none;border-radius:var(--r-btn);background:var(--brand-tint);color:var(--brand);font:inherit;font-size:14px;font-weight:700;cursor:pointer;vertical-align:middle}
   .stline.done{color:var(--brand);font-weight:700;display:flex;align-items:center;gap:6px}
   .stline.done svg{width:16px;height:16px;flex:0 0 16px}
   .card.done{background:var(--surface-2);box-shadow:none;padding-bottom:12px}
@@ -226,7 +228,7 @@
   .sheet-close{flex:0 0 44px;width:44px;height:44px;border-radius:50%;background:var(--surface-2);border:1.5px solid var(--line);color:var(--ink-2);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
   .sheet h2{margin:0;font-size:22px;font-weight:800;letter-spacing:-.03em;line-height:1.3}
   .dstat{margin-top:6px;font-size:16px;font-weight:800;color:var(--alert)}
-  .dstat.idle{color:var(--caution)}.dstat.ok{color:var(--muted);font-weight:600}
+  .dstat.idle{color:var(--caution)}.dstat.ok{color:var(--muted);font-weight:600}.dstat.bday{color:var(--brand)}
   .sheet-head .actions{margin-top:10px}
   .grp{margin-top:20px}
   .grp-t{font-size:14px;font-weight:800;color:var(--muted);margin:0 0 2px;letter-spacing:0}
@@ -460,6 +462,68 @@
   .im-foot{position:sticky;bottom:0;z-index:3;background:#fff;margin:12px -18px -28px;padding:10px 18px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
   .im-foot button{width:100%;min-height:52px;border:none;border-radius:var(--r-btn);background:var(--brand);color:#fff;font:inherit;font-size:17px;font-weight:700;cursor:pointer}
   .im-foot button:disabled{opacity:.45;cursor:default}
+  /* ===== 보험금 청구 ===== */
+  .claim-edge{position:fixed;left:0;top:46%;z-index:45;display:flex;flex-direction:column;align-items:center;gap:2px;width:34px;padding:12px 0 10px;border:none;border-radius:0 14px 14px 0;background:var(--brand);color:#fff;font:inherit;font-size:13px;font-weight:700;line-height:1.15;cursor:pointer;box-shadow:0 4px 12px rgba(16,24,40,.18)}
+  .claim-edge span{display:block;width:14px;text-align:center;word-break:break-all}
+  .claim-edge svg{width:18px;height:18px;animation:nudge 1.6s ease-in-out infinite}
+  @keyframes nudge{0%,100%{transform:translateX(-2px)}50%{transform:translateX(3px)}}
+  @media (prefers-reduced-motion:reduce){.claim-edge svg{animation:none}}
+  .cl-head{display:flex;align-items:flex-start;gap:6px;margin:0 0 12px}
+  .cl-back{flex:0 0 44px;width:44px;height:44px;margin-left:-8px;border:none;border-radius:50%;background:transparent;color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer}
+  .cl-back:active{background:var(--surface-2)}
+  .cl-title{font-size:24px;font-weight:700;letter-spacing:-.03em;line-height:1.3}
+  .cl-sub{font-size:14px;color:var(--ink-2);line-height:1.5;margin-top:2px}
+  .cl-card{background:#fff;border-radius:var(--r-card);padding:16px;margin-bottom:12px}
+  .cl-step{display:flex;align-items:center;gap:8px;font-size:16px;margin-bottom:10px}
+  .cl-no{flex:0 0 24px;width:24px;height:24px;border-radius:50%;background:var(--brand-tint);color:var(--brand);font-size:13px;font-weight:700;display:grid;place-items:center}
+  .cl-opt{margin-left:auto;font-size:13px;color:var(--muted)}
+  .cl-in{width:100%;min-height:46px;border:1.5px solid transparent;background:var(--surface-2);border-radius:var(--r-btn);padding:10px 12px;font:inherit;font-size:16px;color:var(--ink);outline:none}
+  .cl-in:focus{border-color:var(--brand);background:#fff}
+  textarea.cl-in{resize:vertical;line-height:1.5}
+  .cl-cust{margin-top:8px;font-size:15px;font-weight:600;color:var(--brand)}
+  .cl-hint,.cl-note{margin-top:8px;font-size:13px;line-height:1.5;color:var(--muted)}
+  .cl-drop{display:flex;align-items:center;gap:12px;min-height:64px;padding:12px 14px;border:1.5px dashed var(--line-2);border-radius:var(--r-btn);cursor:pointer;color:var(--ink-2);font-size:13px;line-height:1.45}
+  .cl-drop b{color:var(--brand);font-size:15px}
+  .cl-drop svg{flex:0 0 28px;width:28px;height:28px;color:var(--brand)}
+  .cl-drop:active{background:var(--surface-2)}
+  .cl-list{list-style:none;margin:10px 0 0;padding:0}
+  .cl-list li{display:flex;align-items:center;gap:8px;min-height:44px;border-bottom:1px solid var(--line);font-size:14px}
+  .cl-lab{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .cl-lab em{display:block;font-style:normal;color:var(--alert);font-size:13px}
+  .cl-ok{color:var(--brand);font-weight:700;font-size:13px}
+  .cl-run{color:var(--muted);font-size:13px;display:flex;align-items:center;gap:6px}
+  .cl-retry{min-height:36px;padding:0 10px;border:none;border-radius:10px;background:var(--alert-bg);color:var(--alert);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+  .cl-del{flex:0 0 36px;width:36px;height:36px;border:none;background:none;color:var(--muted);display:grid;place-items:center;cursor:pointer}
+  .cl-memo{margin-bottom:10px}
+  .cl-go,.cl-make{width:100%;min-height:52px;border:none;border-radius:var(--r-btn);background:var(--brand);color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+  .cl-go:disabled{background:var(--surface-2);color:var(--muted);cursor:default}
+  .cl-make{margin-top:10px;min-height:48px;font-size:15px}
+  .cl-ins{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+  .cl-ins:first-of-type{border-top:none;padding-top:0;margin-top:0}
+  .cl-ins-h{display:flex;align-items:center;gap:8px;font-size:17px;margin-bottom:4px}
+  .cl-tag{font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--brand-tint);color:var(--brand)}
+  .cl-tag.gray{background:var(--surface-2);color:var(--muted)}
+  .cl-item{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+  .cl-item input{appearance:none;-webkit-appearance:none;flex:0 0 22px;width:22px;height:22px;margin:2px 0 0;border:2px solid var(--line-2);border-radius:7px;background:#fff;display:grid;place-items:center}
+  .cl-item input::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg);opacity:0}
+  .cl-item input:checked{background:var(--brand);border-color:var(--brand)}.cl-item input:checked::after{opacity:1}
+  .cl-item>span{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .cl-item b{font-size:15px}
+  .cl-amt{font-size:14px;color:var(--brand);font-weight:600}
+  .cl-basis{font-size:13px;color:var(--muted);line-height:1.45}
+  .cl-need{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--surface-2);font-size:13px;line-height:1.5;color:var(--ink-2)}
+  .cl-need b{display:block;color:var(--ink);margin-bottom:2px}
+  .cl-need.warn{background:var(--caution-bg);color:var(--caution)}.cl-need.warn b{color:var(--caution)}
+  .cl-empty{padding:12px 0;color:var(--ink-2);font-size:15px}
+  .cl-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .cl-grid label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--ink-2);font-weight:600;min-width:0}
+  .cl-grid label.w2{grid-column:1/-1}
+  .cl-grid .cl-chk{flex-direction:row;align-items:center;gap:8px;grid-column:1/-1;font-size:14px;min-height:44px}
+  .cl-grid .cl-chk input{width:20px;height:20px;accent-color:var(--brand)}
+  .cl-pdf{display:flex;flex-direction:column;gap:10px;padding:12px 0 8px}
+  .cl-btn{min-height:50px;border:none;border-radius:var(--r-btn);background:var(--brand-tint);color:var(--brand);font:inherit;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}
+  .cl-btn.pri{background:var(--brand);color:#fff}
+  .cl-frame{width:100%;height:60vh;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
   /* 같은 고객 합치기 */
   .merge-note{display:flex;align-items:center;gap:12px;margin:12px 0 0;padding:12px 12px 12px 16px;border-radius:16px;background:var(--brand-tint);color:var(--ink-2);font-size:14px;line-height:1.5}
   .merge-note b{display:block;color:var(--ink);font-size:15px;font-weight:700}
@@ -527,6 +591,13 @@
     <div class="sum-card" id="today-sum"></div>
     <h2 class="section-title"><span id="today-title">오늘 챙길 고객</span><button type="button" class="more" id="to-list">전체 고객 <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></h2>
     <div id="today-list"></div>
+    <button type="button" class="claim-edge" id="claim-edge" onclick="openClaim()" aria-label="보험금 청구 열기 (홈에서 오른쪽으로 밀어도 열려요)"><span>청구</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+  </section>
+
+  <section class="view" id="v-claim">
+    <div class="cl-head"><button type="button" class="cl-back" onclick="closeClaim()" aria-label="홈으로 돌아가기"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <div><div class="cl-title">보험금 청구</div><div class="cl-sub">보장분석과 청구서류를 올리면 청구할 수 있는 담보를 찾아 보험사 청구서에 채워 드려요</div></div></div>
+    <div id="cl-body"></div>
   </section>
 
   <section class="view" id="v-list">
@@ -589,6 +660,7 @@
     <div id="grp-person">
       <div class="scan"><button type="button" class="scan-btn" id="scan-btn" onclick="scanPick()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2.5h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg>명함 사진으로 채우기</button><input type="file" id="scan-file" accept="image/*" hidden><div class="scan-msg" id="scan-msg" role="status" aria-live="polite"></div></div>
       <div class="field"><label for="f-name">이름 *</label><input id="f-name" placeholder="홍길동"></div>
+      <div class="field"><label for="f-jumin">주민번호 <span class="hint">· 입력하면 생년월일 자동</span></label><input id="f-jumin" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="900101-1234567" data-lpignore="true" data-1p-ignore="true"></div>
       <div class="field"><label for="f-phone">연락처 *</label><input id="f-phone" placeholder="010-0000-0000" inputmode="tel"></div>
       <div class="field"><label for="f-birth">생년월일</label><input id="f-birth" type="date"></div>
       <div class="field"><label for="f-renew">상령일 <span class="hint">· 생일 +6개월 자동 계산, 수정 불가</span></label><input id="f-renew" class="locked" readonly placeholder="생년월일 입력 시 자동"></div>
@@ -690,10 +762,10 @@ function _jsonp(fn,args,ms){
 }
 function server(fn){
   var args=[].slice.call(arguments,1);
-  var _rd=/^apiGet|^apiMe$/.test(fn),_sc=fn==="apiScanCard";   // 명함 읽기는 사진이 커서 POST만, 넉넉히 기다림   // 읽기 요청은 빨리 포기하고 저장된 목록을 보여 줌 (쓰기는 중복 저장을 피하려 넉넉히 기다림)
+  var _rd=/^apiGet|^apiMe$/.test(fn),_cl=/^apiClaim/.test(fn),_sc=fn==="apiScanCard"||_cl;   // 명함 읽기는 사진이 커서 POST만, 넉넉히 기다림   // 읽기 요청은 빨리 포기하고 저장된 목록을 보여 줌 (쓰기는 중복 저장을 피하려 넉넉히 기다림)
   if(typeof fetch==="function"){
     var ctrl=(typeof AbortController!=="undefined")?new AbortController():null;
-    var t=ctrl?setTimeout(function(){try{ctrl.abort()}catch(e){}},_sc?45000:_rd?12000:25000):null;
+    var t=ctrl?setTimeout(function(){try{ctrl.abort()}catch(e){}},_cl?100000:_sc?45000:_rd?12000:25000):null;
     // POST 본문으로 보내 URL 길이 제한 없이 안전하게 저장 (긴 메모도 OK). text/plain 이라 CORS 사전요청 없음.
     return fetch(API_URL,{method:"POST",redirect:"follow",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:fn,args:args}),signal:ctrl?ctrl.signal:undefined})
       .then(function(r){if(t)clearTimeout(t);if(!r.ok)throw new Error("HTTP "+r.status);return r.text();})
@@ -733,7 +805,7 @@ function mapRow(raw){
     fee:val(raw,["월보험료","보험료"]),renew:val(raw,["상령일","갱신일","만기"]),status:normStatus(val(raw,["상태"])),
     family:val(raw,["가족관계","가족"]),last:val(raw,["최근접촉","최근"]),memo:ex("메모")||val(raw,["비고"]),
     workAddr:ex("직장주소"),company:ex("상호명")||val(raw,["상호","회사"]),position:ex("직급"),
-    rawPhone:String(ex("원본연락처")||""),entry:String(ex("정보입력")||""),cdate:String(ex("계약일자")||"").slice(0,10),insurer:String(ex("보험사")||""),policyNo:String(ex("증권번호")||""),pkey:String(ex("상품키")||""),needName:ex("상품명확인")==="Y",payYears:String(ex("납입기간")||""),category:String(ex("생손보구분")||""),ctype:String(ex("계약자구분")||""),alias:String(ex("연결이름")||""),rawBirth:String(ex("원본생년월일")||""),
+    rawPhone:String(ex("원본연락처")||""),entry:String(ex("정보입력")||""),jumin:String(ex("주민번호")||""),cdate:String(ex("계약일자")||"").slice(0,10),insurer:String(ex("보험사")||""),policyNo:String(ex("증권번호")||""),pkey:String(ex("상품키")||""),needName:ex("상품명확인")==="Y",payYears:String(ex("납입기간")||""),category:String(ex("생손보구분")||""),ctype:String(ex("계약자구분")||""),alias:String(ex("연결이름")||""),rawBirth:String(ex("원본생년월일")||""),
     lat:parseFloat(ex("위도"))||null,lng:parseFloat(ex("경도"))||null,
     workLat:parseFloat(ex("직장위도"))||null,workLng:parseFloat(ex("직장경도"))||null};
 }
@@ -763,7 +835,7 @@ function buildCustomers(rows){
     var _p=String(c.rawPhone).replace(/[^0-9]/g,""),_b=String(c.rawBirth).slice(0,10).replace(/[^0-9]/g,"");
     if(_p.length>=9)g._rp[_p]=1;if(_b.length>=6)g._rb[_b]=1;
     if(!g.phone&&c.phone)g.phone=c.phone;if(!g.addr&&c.addr)g.addr=c.addr;if(!g.birth&&c.birth)g.birth=c.birth;
-    if(!g.family&&c.family)g.family=c.family;if(!g.renew&&c.renew)g.renew=c.renew;
+    if(!g.family&&c.family)g.family=c.family;if(!g.jumin&&c.jumin)g.jumin=c.jumin;if(!g.renew&&c.renew)g.renew=c.renew;
     if(!g.memo&&c.memo)g.memo=c.memo;
     if(!g.workAddr&&c.workAddr)g.workAddr=c.workAddr;if(!g.company&&c.company)g.company=c.company;if(!g.position&&c.position)g.position=c.position;
     if(c.last){var _cl=new Date(c.last);if(!g.last||(!isNaN(_cl)&&_cl>new Date(g.last)))g.last=c.last;}
@@ -838,18 +910,22 @@ var odInfo={};  // 정규화한 계약자 이름 → {n:건수, sum:예상환수
 var odStat={open:0,rec:0};
 function phoneTail(g){var d=String(g.phone||"").replace(/[^0-9]/g,"");return d.length>=4?"…"+d.slice(-4):""}
 function isToday(g){return !!(g.last&&daysTo(g.last)===0)}
+/* 오늘이 생일인 고객 (2월 29일생은 평년엔 2월 28일) */
+function bdayToday(g){var m=String(g.birth||"").match(/(\d{4})\D*(\d{1,2})\D*(\d{1,2})/);if(!m)return false;
+  var t=new Date(),y=t.getFullYear(),mo=+m[2],d=+m[3];if(mo===2&&d===29&&!((y%4===0&&y%100!==0)||y%400===0))d=28;return t.getMonth()+1===mo&&t.getDate()===d}
+function ageOf(g){var m=String(g.birth||"").match(/(\d{4})/);return m?new Date().getFullYear()-(+m[1]):null}
 function odKey(g){var k=(g.sameName&&/\(.*?\)/.test(g.name))?"":nName(g.name);if(odMap[k]||!g.aliases||!g.aliases.length)return k;for(var i=0;i<g.aliases.length;i++){var a=nName(g.aliases[i]);if(odMap[a])return a}return k}   // ‘김민수(대구)’처럼 구분을 붙인 사람은 연체표의 ‘김민수’와 다른 사람으로 봄
 function odFlag(g){return odMap[odKey(g)]||""}
-function urgRank(g){var f=odFlag(g);if(f==="실효")return 0;if(f==="연체")return 1;if(g.status==="상령임박")return 2;if(g.status==="장기미접촉")return 3;return 4}
+function urgRank(g){var f=odFlag(g);if(f==="실효")return 0;if(f==="연체")return 1;if(bdayToday(g))return 2;if(g.status==="상령임박")return 3;if(g.status==="장기미접촉")return 4;return 5}
 function renewKey(g){var d=g.renewD;return d==null?99999:(d<0?50000-d:d)}
 function cmpUrgent(a,b){var ra=urgRank(a),rb=urgRank(b);if(ra!==rb)return ra-rb;
-  if(ra===2){var x=renewKey(a)-renewKey(b);if(x)return x}
+  if(ra===3){var x=renewKey(a)-renewKey(b);if(x)return x}
   var ia=a.idleM==null?999:a.idleM,ib=b.idleM==null?999:b.idleM;if(ia!==ib)return ib-ia;return a.name.localeCompare(b.name,"ko")}
 function showAll(){setFilter("전체");query="";$("#search").value="";go("list")}
 /* 오늘 목록에 올랐던 고객 기억: 연락하고 나면 상태가 바뀌어 목록에서 빠지므로, 오늘 하루는 ‘연락함’으로 남겨 둠 */
 var seenToday=(function(){try{var d=JSON.parse(localStorage.getItem("gk_seen")||"null");if(d&&d.d===todayStr())return d.n||{}}catch(e){}return {}})();
 function saveSeen(){try{localStorage.setItem("gk_seen",JSON.stringify({d:todayStr(),n:seenToday}))}catch(e){}}
-function isUrgent(c){return c.status==="상령임박"||c.status==="장기미접촉"||!!odFlag(c)}
+function isUrgent(c){return c.status==="상령임박"||c.status==="장기미접촉"||!!odFlag(c)||bdayToday(c)}
 function renderToday(){
   var _ch=false;customers.forEach(function(c){if(isUrgent(c)&&!isToday(c)){var k=nName(c.name);if(!seenToday[k]){seenToday[k]=1;_ch=true}}});if(_ch)saveSeen();
   var all=customers.filter(function(c){return isUrgent(c)||(isToday(c)&&seenToday[nName(c.name)])}).sort(cmpUrgent);
@@ -867,7 +943,7 @@ function renderToday(){
   renderSum();
   var box=$("#today-list");
   if(!customers.length){box.innerHTML=net.custFail?loadFailHTML():'<div class="empty"><b>아직 등록된 고객이 없어요</b>아래 ‘추가’ 탭에서 첫 고객을 등록해 보세요.</div>';return}
-  if(!todo.length){box.innerHTML='<div class="empty"><b>오늘 급히 챙길 고객이 없어요</b>상령일이 다가오거나 오래 연락하지 못한 고객이 생기면 여기에 나타나요.<br><button type="button" class="btn-sec" onclick="showAll()">전체 고객 보기</button></div>';return}
+  if(!todo.length){box.innerHTML='<div class="empty"><b>오늘 급히 챙길 고객이 없어요</b>생일인 고객, 상령일이 다가오거나 오래 연락하지 못한 고객이 생기면 여기에 나타나요.<br><button type="button" class="btn-sec" onclick="showAll()">전체 고객 보기</button></div>';return}
   box.innerHTML=todo.map(function(c){return cardHTML(c,true)}).join("");
   bindCards(box);
 }
@@ -883,6 +959,7 @@ function showRenew(){query="";$("#search").value="";sortKey="renew";setFilter("�
 function loadFailHTML(){return '<div class="empty"><b>고객 목록을 불러오지 못했어요</b>저장된 목록도 아직 없어요. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.<br><button type="button" class="btn-sec retry" onclick="retryAll()">다시 시도</button></div>'}
 function stLine(g){
   var f=odFlag(g);if(f){var i=odInfo[odKey(g)]||{n:1,sum:0};return {c:"",t:f+(i.n>1?" "+i.n+"건":"")+" · 환수 예정 "+wonS(i.sum)}}
+  if(bdayToday(g)){var ag=ageOf(g);return {c:"bday",t:"오늘 생일"+(ag!=null?" · 만 "+ag+"세":"")}}
   if(g.status==="상령임박")return {c:"",t:"상령일 "+(g.renewD===0?"오늘":"D-"+g.renewD)+" · "+g.renew};
   if(g.status==="장기미접촉")return {c:"idle",t:"마지막 연락 "+Math.floor(g.idleM)+"개월 전"};
   if(g.last){var dd=-daysTo(g.last);return {c:"ok",t:"마지막 연락 "+(dd<=0?"오늘":dd+"일 전")}}
@@ -890,7 +967,7 @@ function stLine(g){
 }
 function avHTML(g,done){
   if(done)return '<span class="av ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>';
-  var c=odFlag(g)||g.status==="상령임박"?"red":g.status==="장기미접촉"?"amber":g.status==="신규가망"?"blue":"";
+  var c=odFlag(g)||g.status==="상령임박"?"red":g.status==="장기미접촉"?"amber":(g.status==="신규가망"||bdayToday(g))?"blue":"";
   return '<span class="av '+c+'" aria-hidden="true">'+esc(String(g.name||"?").trim().charAt(0))+'</span>';
 }
 function flagBadge(g){var f=odFlag(g);return f?'<span class="badge '+(f==="실효"?"b-lapse":"b-late")+'">'+f+'</span>':""}
@@ -901,7 +978,7 @@ function fillMark(g){return g.filled?'<span class="fi" role="img" aria-label="�
 function badgesHTML(g,withCc){
   var tail=g.sameName&&phoneTail(g)?'<span class="tail">'+phoneTail(g)+'</span>':'';
   var stB=g.status==="신규가망"?'<span class="badge b-outline">신규가망</span>':'';
-  var dupB=g.dup?'<span class="badge b-amber">동명이인 확인</span>':'';
+  var dupB=(g.dup?'<span class="badge b-amber">동명이인 확인</span>':'')+((odFlag(g)&&bdayToday(g))?'<span class="badge b-bday">오늘 생일</span>':'');
   var cc=(withCc&&!g.dup&&g.contracts.length>1)?'<span class="cc">계약 '+g.contracts.length+'</span>':'';
   return fillMark(g)+tail+flagBadge(g)+stB+dupB+cc;
 }
@@ -1114,7 +1191,7 @@ function openDetail(id){
     kv("마지막 연락",lastTxt,true)+kv("연락처",g.phone)+kv("자택",g.addr)+kv("직장",g.workAddr)+
     ((g.company||g.position)?kv("상호·직급",[g.company,g.position].filter(Boolean).join(" / ")):"")+'</div>'+
     '<div class="grp"><h3 class="grp-t">상령 · 가족</h3>'+
-    kv("생년월일",g.birth)+
+    kvJumin(g)+kv("생년월일",g.birth)+
     kv("상령일",esc(g.renew||"-")+(note?' <b style="color:'+((d!==null&&d<=30)?'var(--alert)':'var(--ink-2)')+'">('+note+')</b>':""),true)+
     kv("가족관계",g.family)+'</div>'+
     '<button type="button" class="btn-sec" onclick="editPerson('+g.id+')">고객 정보 수정</button>'+
@@ -1542,7 +1619,7 @@ function clearPersonFields(){$("#f-workaddr").value="";$("#f-company").value="";
 function openNewForm(){formDirty=false;resetFormNotes();
   formMode="new";formPerson=null;
   $("#form-title").textContent="신규 고객 추가";$("#f-row").value="";
-  $("#f-name").value="";$("#f-phone").value="";$("#f-birth").value="";$("#f-renew").value="";
+  $("#f-name").value="";$("#f-phone").value="";$("#f-jumin").value="";$("#f-birth").value="";$("#f-renew").value="";
   $("#f-lastcontact").value=todayStr();
   $("#f-addr").value="";clearPersonFields();setFamily("");
   $("#f-product").value="";$("#f-fee").value="";$("#f-status").value="신규가망";
@@ -1551,7 +1628,7 @@ function openNewForm(){formDirty=false;resetFormNotes();
 function openPersonForm(person){formDirty=false;resetFormNotes();
   formMode="person";formPerson=person;
   $("#form-title").textContent="고객 정보 수정";$("#f-row").value="";
-  $("#f-name").value=person.name||"";$("#f-phone").value=person.phone||"";
+  $("#f-name").value=person.name||"";$("#f-phone").value=person.phone||"";$("#f-jumin").value=fmtJumin(person.jumin||"");
   $("#f-birth").value=person.birth?String(person.birth).slice(0,10):"";syncSangryeong();
   $("#f-lastcontact").value=person.last?String(person.last).slice(0,10):"";
   $("#f-addr").value=person.addr||"";
@@ -1577,6 +1654,13 @@ function openContractForm(person,contract){formDirty=false;resetFormNotes();
   showGroups(false,true);$("#del-btn").style.display=(contract&&contract._row)?"block":"none";openSheet("#form-scrim");
 }
 function payTxt(v){v=String(v||"").trim();return /^\d+$/.test(v)?v+"년납":(/년$/.test(v)?v+"납":v)}
+function fmtJumin(v){var d=String(v||"").replace(/[^0-9]/g,"").slice(0,13);return d.length>6?d.slice(0,6)+"-"+d.slice(6):d}
+function maskJumin(v){var d=String(v||"").replace(/[^0-9]/g,"");return d.length>=7?d.slice(0,6)+"-"+d.charAt(6)+"******":fmtJumin(d)}
+function juminOk(){var d=$("#f-jumin").value.replace(/[^0-9]/g,"");return !d||d.length===13}
+function juminBirth(v){var d=String(v||"").replace(/[^0-9]/g,"");if(d.length<7)return "";var g=+d.charAt(6),yy=+d.slice(0,2),mo=+d.slice(2,4),dd=+d.slice(4,6);if(mo<1||mo>12||dd<1||dd>31)return "";
+  var c=(g===3||g===4||g===7||g===8)?2000:(g===1||g===2||g===5||g===6)?1900:(g===9||g===0)?1800:null;if(c==null)return "";return (c+yy)+"-"+d.slice(2,4)+"-"+d.slice(4,6)}
+function kvJumin(g){if(!g.jumin)return "";return '<div class="kv"><span class="k">주민번호</span><span class="v"><span class="num" id="jm-v" data-full="0">'+esc(maskJumin(g.jumin))+'</span><button type="button" class="jm-show" onclick="toggleJumin('+g.id+',this)" aria-pressed="false">보기</button></span></div>'}
+function toggleJumin(id,btn){var g=findPerson(id),el=$("#jm-v");if(!g||!el)return;var show=el.dataset.full!=="1";el.textContent=show?fmtJumin(g.jumin):maskJumin(g.jumin);el.dataset.full=show?"1":"0";btn.textContent=show?"가리기":"보기";btn.setAttribute("aria-pressed",show?"true":"false")}
 function fmtCDate(s){var m=String(s||"").match(/(\d{4})\D?(\d{1,2})\D?(\d{1,2})/);return m?m[1]+"."+("0"+m[2]).slice(-2)+"."+("0"+m[3]).slice(-2):String(s||"")}
 function fmtFee(v){var d=String(v==null?"":v).replace(/[^0-9]/g,"");return d?Number(d).toLocaleString("ko-KR"):""}
 function syncSangryeong(){var b=$("#f-birth").value;$("#f-renew").value=b?clientSangryeong(b):""}
@@ -1604,10 +1688,11 @@ function editPerson(id){var g=findPerson(id);if(!g)return;closeDetail();openPers
 function saveForm(){
   if(formMode==="person"){
     var pn=$("#f-name").value.trim();if(!pn){fieldErr("f-name","이름을 적어 주세요");return}
+    if(!juminOk()){fieldErr("f-jumin","주민번호 13자리를 모두 적어 주세요");return}
     var paddr=$("#f-addr").value.trim();
     var pwork=$("#f-workaddr").value.trim();
     var p={"이름":pn,"연락처":$("#f-phone").value.trim(),"생년월일":$("#f-birth").value.trim(),"주소":paddr,"가족관계":getFamily(),"상령일":$("#f-renew").value,"최근접촉일":$("#f-lastcontact").value,
-      "직장주소":pwork,"상호명":$("#f-company").value.trim(),"직급":$("#f-position").value.trim(),"메모":$("#f-memo").value};
+      "주민번호":$("#f-jumin").value.trim(),"직장주소":pwork,"상호명":$("#f-company").value.trim(),"직급":$("#f-position").value.trim(),"메모":$("#f-memo").value};
     showLoader(true);
     server("apiUpdatePerson",getToken(),formPerson.name,p).then(function(res){
       if(res&&res.ok){closeForm();toast("고객 정보를 수정했어요");loadCustomers()}else{showLoader(false);toast("수정 실패"+(res&&res.msg?": "+res.msg:"")+" · 다시 시도해 주세요")}
@@ -1618,15 +1703,16 @@ function saveForm(){
   if(formMode==="new"){
     var name=$("#f-name").value.trim(),phone=$("#f-phone").value.trim();
     if(!name){fieldErr("f-name","이름을 적어 주세요");return}
+    if(!juminOk()){fieldErr("f-jumin","주민번호 13자리를 모두 적어 주세요");return}
     if(String(phone).replace(/[^0-9]/g,"").length<9){fieldErr("f-phone","연락처를 끝까지 적어 주세요 (예: 010-1234-5678)");return}
     var addr=$("#f-addr").value.trim();
     var nwork=$("#f-workaddr").value.trim();
     obj={"이름":name,"연락처":phone,"생년월일":$("#f-birth").value.trim(),"주소":addr,"가족관계":getFamily(),"상령일":$("#f-renew").value,
-      "직장주소":nwork,"상호명":$("#f-company").value.trim(),"직급":$("#f-position").value.trim(),"메모":$("#f-memo").value};
+      "주민번호":$("#f-jumin").value.trim(),"직장주소":nwork,"상호명":$("#f-company").value.trim(),"직급":$("#f-position").value.trim(),"메모":$("#f-memo").value};
   }else{
     var g=formPerson;
     obj={"이름":g.name,"연락처":g.phone||"","생년월일":g.birth||"","주소":g.addr||"","가족관계":g.family||"","상령일":g.renew||"","최근접촉일":g.last||"",
-      "직장주소":g.workAddr||"","상호명":g.company||"","직급":g.position||"","메모":g.memo||"",
+      "주민번호":g.jumin||"","직장주소":g.workAddr||"","상호명":g.company||"","직급":g.position||"","메모":g.memo||"",
       "위도":g.lat||"","경도":g.lng||"","직장위도":g.workLat||"","직장경도":g.workLng||""};
   }
   obj["가입상품"]=$("#f-product").value.trim();obj["월보험료"]=$("#f-fee").value.replace(/[^0-9]/g,"");obj["상태"]=$("#f-status").value;
@@ -1735,6 +1821,9 @@ $("#near-btn").addEventListener("click",showNear);
 $("#all-btn").addEventListener("click",fitAll);
 $("#loc-btn").addEventListener("click",myLocation);
 $("#f-birth").addEventListener("change",syncSangryeong);
+var _jmAuto="";
+$("#f-jumin").addEventListener("input",function(){var v=fmtJumin(this.value);if(this.value!==v)this.value=v;var b=juminBirth(v),fb=$("#f-birth");
+  if(b&&(!fb.value||fb.value===_jmAuto)){fb.value=b;_jmAuto=b;syncSangryeong()}});
 $("#f-phone").addEventListener("input",function(){var d=this.value.replace(/[^0-9]/g,"").slice(0,11),v=d;if(d.length>=4&&d.length<8)v=d.slice(0,3)+"-"+d.slice(3);else if(d.length>=8)v=d.slice(0,3)+"-"+d.slice(3,7)+"-"+d.slice(7);this.value=v;});
 $("#save-btn").addEventListener("click",saveForm);
 $("#del-btn").addEventListener("click",delCustomer);
@@ -1747,6 +1836,284 @@ $("#form-scrim").addEventListener("input",function(e){formDirty=true;var f=e.isT
 $("#scan-file").addEventListener("change",function(){scanCard(this.files&&this.files[0])});$("#form-scrim").addEventListener("change",function(){formDirty=true});
 
 try{if(localStorage.getItem("gk_remember")==="0")$("#in-remember").checked=false}catch(e){}
+/* ===== 보험금 청구서 채우기 (pdf-lib) — 보험사별 실제 양식 + 표준 양식 ===== */
+var CLAIM_FORMS=[
+ {id:"samsungfire",names:["삼성화재"],file:"form-samsungfire.pdf",label:"삼성화재 보험금 청구서",bl:7.6,
+  f:[[0,"ins.name",120,171.6,90],[0,"ins.rrn1",268,171.6,60],[0,"ins.rrn2",345,171.6,55],[0,"ins.job",471,171.6,76],
+     [0,"ph.name",120,191.4,90],[0,"ph.rrn1",268,191.4,60],[0,"ph.rrn2",345,191.4,55],
+     [0,"rcv.name",182,211.3,90],[0,"rcv.phone",305,211.3,90],
+     [0,"acc.yy",143,329.8,20],[0,"acc.mm",186,329.8,16],[0,"acc.dd",222,329.8,16],[0,"acc.place",322,329.8,220],
+     [0,"acc.desc",120,349.6,420],[0,"acc.hosp",120,369.5,165],[0,"acc.diag",338,369.5,205],
+     [0,"bank.name",185,499.7,78],[0,"bank.no",305,499.7,130],[0,"bank.holder",470,499.7,75],
+     [0,"w.yyyy",76,659.5,30],[0,"w.mm",118,659.5,14],[0,"w.dd",145,659.5,14],[0,"sign.ins",440,659.5,80],[0,"sign.ben",440,687.5,80]],
+  c:[[0,"notify.sms",195,202,242.4],[0,"kind.injury",151,158,309.9],[0,"kind.disease",188,195,309.9],[0,"kind.traffic",239,246,309.9],[0,"claim.first",409,416,309.9],
+     [0,"cat.실손",94,101,441.8],[0,"cat.입원",141,148,441.8],[0,"cat.진단",182,188,441.8],[0,"cat.수술",223,229,441.8],[0,"cat.사망",257,264,441.8],[0,"cat.후유장해",305,311,441.8]]},
+ {id:"chubb",names:["처브","에이스손해","에이스손보","처브손해","처브손보"],file:"form-chubb.pdf",label:"처브(에이스손해보험) 보험금 청구서",bl:7.8,
+  f:[[0,"ph.name",140,183.4,140],[0,"ph.rrn1",345,183.4,95],[0,"ph.rrn2",460,183.4,90],
+     [0,"ins.name",140,202.6,140],[0,"ins.rrn1",345,202.6,95],[0,"ins.rrn2",460,202.6,90],
+     [0,"ins.addr",140,226.2,145,8],[0,"ins.job",338,226.6,62,7.5],[0,"ins.phone",478,248.4,75,8],
+     [0,"acc.yy",146,440.1,20],[0,"acc.mm",184,440.1,16],[0,"acc.dd",220,440.1,16],[0,"acc.place",370,440.1,175],
+     [0,"acc.desc",120,461.5,430],[0,"acc.hosp",120,540.1,200],[0,"acc.diag",382,540.1,166],
+     [0,"bank.name",153,666.6,127],[0,"bank.no",335,666.6,210],[0,"bank.holder",137,684.7,140]],
+  c:[[0,"rcv.ins",158,167,248.4],[0,"notify.sms",142,151,288.3],[0,"kind.injury",122,131,418.5],[0,"kind.disease",165,174,418.5],[0,"claim.first",386,395,418.5]]},
+ {id:"cardif",names:["카디프","카디프생명","BNP파리바카디프","비엔피파리바카디프"],file:"form-cardif.pdf",label:"카디프생명 보험금 청구서",bl:7.4,
+  f:[[0,"ins.name",85,131.7,95],[0,"ins.rrn",245,131.7,130],[0,"ins.phone",426,131.7,132],
+     [0,"ben.name",85,181.9,95],[0,"ben.rrn",245,181.9,130],[0,"ben.phone",426,181.9,132],
+     [0,"ben.addr",85,211.6,280,8],[0,"rel",430,211.6,60],
+     [0,"bank.name",85,241.4,100],[0,"bank.no",244,241.4,130],[0,"bank.holder",426,241.4,124],
+     [0,"inj.yyyy",124,464.2,30],[0,"inj.mm",182,464.2,18],[0,"inj.dd",230,464.2,18],[0,"inj.place",100,486.9,440],[0,"inj.desc",40,522,520],
+     [0,"w.yyyy",150,695.7,36],[0,"w.mm",226,695.7,20],[0,"w.dd",285,695.7,20],[0,"sign.ins",440,695.7,100]],
+  c:[[0,"kind.disease",95.2,101.8,331.2,1],[0,"kind.accident",292.5,299.1,331.2,1],
+     [0,"cat.입원",95.2,101.8,365.9,1],[0,"cat.수술",154.1,160.7,365.9,1],[0,"cat.진단",213.0,219.6,365.9,1],[0,"cat.후유장해",271.9,278.5,365.9,1],[0,"cat.사망",330.8,337.3,365.9,1],[0,"cat.골절",389.6,396.2,365.9,1],
+     [0,"all.contracts",95.2,101.8,387.9,1],[0,"inj.traffic",92.3,98.9,441.3,1],[0,"notify.sms",38.5,45.1,606.8,1]]}
+];
+/* 드라이브 보험청구서 폴더의 회사별 청구서 (자동 인식 + 화면 확인으로 칸 위치 맞춤) */
+CLAIM_FORMS=CLAIM_FORMS.concat([{"id":"abl","names":["ABL생명","에이비엘생명","ABL"],"file":"form-abl.pdf","label":"ABL생명 사고보험금 청구서","bl":0,"f":[[0,"ins.name",134.2,103.7,76.8,9],[0,"ins.name",134.2,153.9,76.8,9],[0,"ins.rrn",282.5,103.7,111.2,9],[0,"ins.rrn",282.5,153.9,111.2,9],[0,"ins.phone",466.5,103.7,87.8,9],[0,"ins.phone",466.5,120.4,87.8,9],[0,"ins.phone",466.5,153.9,87.8,9],[0,"ins.phone",466.5,170.5,87.8,9],[0,"ins.addr",134.5,187.2,419.8,9],[0,"ins.job",134.2,120.4,76.8,9],[0,"bank.name",182.4,236.9,62.6,9],[0,"bank.no",395.7,236.9,95.6,9],[0,"bank.holder",275.8,236.9,80.1,9],[0,"sign.ins",339.0,616.0,80,9],[1,"acc.yyyy",143.3,518.8,28,9,"R"],[1,"acc.mm",182.6,518.8,39.5,9,"R"],[1,"acc.dd",233.5,518.8,39.5,9,"R"],[1,"acc.place",112.5,540.5,442.5,9],[1,"acc.diag",323.8,200.7,231.2,9],[1,"acc.desc",140,569,430,8.5]],"c":[[1,"kind.disease",121,132,213.4,1],[1,"kind.injury",121,132,234.2,1],[1,"kind.traffic",121,132,253.4,1],[1,"cat.입원",121,132,283,1],[1,"cat.실손",121,132,332.6,1],[1,"cat.수술",121,132,382.2,1],[1,"cat.진단",121,132,412.6,1],[1,"cat.골절",121,132,431,1],[1,"cat.사망",121,132,451,1],[1,"cat.후유장해",121,132,471.8,1]]},{"id":"aia","names":["AIA생명","에이아이에이생명","AIA"],"file":"form-aia.pdf","label":"AIA생명 보험금 청구서","bl":0,"f":[[0,"ins.name",55.8,110.7,78.2,9],[0,"ins.name",61.5,204.0,197.2,9],[0,"ins.addr",55.8,148.7,516.4,9],[0,"acc.place",414.4,525.0,157.9,9],[0,"bank.name",46.5,347.0,76.2,9],[0,"w.mm",140.7,720.6,49.3,9,"R"],[0,"w.dd",201.9,720.6,53.0,9,"R"],[0,"sign.ins",423.7,720.6,80,9],[2,"w.yy",241.2,667.0,32.1,9,"R"],[2,"w.mm",286.8,667.0,27.9,9,"R"],[2,"w.dd",328.3,667.0,27.9,9,"R"],[2,"sign.ins",117.9,694.0,75.5,9],[2,"sign.ins",117.9,719.7,75.5,9],[2,"sign.ins",392.5,739.0,75.5,9],[2,"sign.ins",117.9,745.5,75.5,9],[2,"sign.ins",392.5,700.4,75.5,9],[0,"acc.yy",186.8,528.8,29.5,9,"S"],[0,"acc.mm",232.3,528.8,29.2,9,"S"],[0,"acc.dd",277.5,528.8,29,9,"S"],[0,"acc.desc",190,549,195,8],[0,"ins.rrn1",198.5,111,108.2,9,"S"],[0,"ins.rrn2",315,111,129.7,9,"S"],[0,"ins.ph1",55.5,131,50.2,9,"S"],[0,"ins.ph2",115.7,131,67.8,9,"S"],[0,"ins.ph3",193.2,131,67.8,9,"S"],[0,"ins.rrn1",326.3,205,94,9,"S"],[0,"ins.rrn2",427.7,205,112.8,9,"S"],[0,"ins.ph1",326.3,220,43.7,9,"S"],[0,"ins.ph2",378.5,220,59.2,9,"S"],[0,"ins.ph3",446,220,59.2,9,"S"],[0,"bank.nod",165.5,347.6,294,9,"S",14],[0,"bank.holder",503,347.6,70,9],[0,"w.yy",87.8,720.6,33.9,9,"S"]],"c":[[0,"notify.sms",90.7,96.7,385.7,1],[0,"cat.실손",480.0,490.0,448.0,1],[0,"kind.disease",83.0,88.3,489.3,1],[0,"kind.injury",250.7,256.3,489.2,1],[0,"cat.사망",83.0,88.3,506.3,1],[0,"cat.진단",120.0,125.3,506.3,1],[0,"cat.후유장해",202.0,207.3,506.3,1],[0,"cat.입원",239.0,244.3,506.3,1],[0,"cat.수술",276.0,281.3,506.3,1],[0,"cat.골절",313.0,318.3,506.3,1]]},{"id":"aig","names":["AIG손해","AIG손보","AIG"],"file":"form-aig.pdf","label":"AIG손해보험 보험금 신청서","bl":0,"f":[[0,"ins.name",112,129.0,160,9],[0,"ins.rrn1",355,129.0,92,9,"R"],[0,"ins.rrn2",465,129.0,95,9],[0,"ins.phone",95,148.0,180,9],[0,"ins.job",356,148.0,85,8],[0,"ben.name",117,190.5,80,9],[0,"ins.rrn1",293,190.5,70,9,"R"],[0,"ins.rrn2",372,190.5,65,9],[0,"rel",507,190.5,55,9],[0,"acc.yyyy",151.8,348.7,42,9,"R"],[0,"acc.mm",211.8,349.0,22,9,"R"],[0,"acc.dd",252.5,349.0,22,9,"R"],[0,"acc.place",440,370.5,125,8.5],[0,"acc.desc",103,367.5,325,8],[0,"acc.diag",440,404.5,125,8.5],[0,"acc.hosp",110,411.5,185,9],[0,"bank.name",110,519.5,90,9],[0,"bank.holder",245,519.5,70,9],[0,"bank.no",395,519.5,170,9],[0,"ins.addr",110,539.5,215,8],[0,"ins.phone",395,539.5,170,9],[0,"w.yyyy",90.5,807.4,42,9,"R"],[0,"w.mm",140,802.5,24,9,"R"],[0,"w.dd",182,802.5,24,9,"R"],[0,"sign.ins",430,802.5,80,9,"C"]],"c":[[0,"kind.disease",107.7,114.3,284.0,1],[0,"kind.injury",268.0,274.7,284.0,1],[0,"cat.입원",107.7,114.3,322.7,1],[0,"cat.실손",147.0,153.7,322.7,1],[0,"cat.수술",186.0,192.7,322.7,1],[0,"cat.진단",224.7,231.7,322.5,1],[0,"cat.사망",263.3,270.0,322.7,1],[0,"cat.후유장해",301.7,308.7,322.5,1]]},{"id":"dblife","names":["DB생명","동부생명"],"file":"form-dblife.pdf","label":"DB생명 보험금 청구서","bl":0,"f":[[0,"ins.name",117.4,170.9,71.0,9],[0,"ins.name",117.4,203.0,71.0,9],[0,"ins.rrn",228.4,170.9,109.9,9],[0,"ins.rrn",228.4,203.0,109.9,9],[0,"ins.phone",378.3,170.9,110.1,9],[0,"ins.phone",378.3,202.9,110.1,9],[0,"ins.addr",117.4,232.9,294.9,9],[0,"ins.job",527.7,170.9,51.3,9],[0,"acc.date",562.5,366.1,257.0,9],[0,"acc.place",387.2,410.5,191.8,9],[0,"acc.diag",400.6,428.0,178.4,9],[0,"bank.no",245.2,272.9,148.8,9],[0,"bank.holder",437.2,272.9,74.3,9],[0,"w.yyyy",117.9,720.0,30.5,9,"R"],[0,"w.mm",160.1,720.0,36.5,9,"R"],[0,"w.dd",208.4,720.0,33.3,9,"R"],[0,"sign.ins",450.2,704.0,80,9],[0,"sign.ins",450.2,726.1,80,9],[2,"w.yyyy",375.6,680.1,30.5,9,"R"],[2,"w.mm",417.8,680.1,62.2,9,"R"],[2,"w.dd",491.7,680.1,59.0,9,"R"],[2,"sign.ins",121.6,716.3,80,9],[2,"sign.ins",334.7,717.3,58.3,9],[2,"sign.ins",466.7,717.3,58.3,9],[2,"sign.ins",121.6,739.8,80,9],[2,"sign.ins",446.4,740.8,80,9],[0,"acc.desc",100,440,240,8.5],[0,"bank.name",124,274.1,58,9],[0,"sign.ins",430,704,95,9]],"c":[]},{"id":"dbins","names":["DB손해","DB손보","동부화재"],"file":"form-dbins.pdf","label":"DB손해보험 보험금 청구서","bl":0,"f":[[0,"ins.name",148.2,177.7,98.5,9],[0,"ins.rrn",298.8,177.7,119.8,9],[0,"ins.addr",148.2,224.5,424.1,9],[0,"ins.job",470.8,201.9,101.4,9],[0,"acc.yyyy",108.6,376.2,28,9,"R"],[0,"acc.mm",147.9,376.2,17.7,9,"R"],[0,"acc.dd",175.8,376.2,17.7,9,"R"],[0,"acc.place",102.8,397.0,159.8,9],[0,"acc.desc",102.8,418.0,469.4,9],[0,"acc.hosp",346.2,397.0,226.1,9],[0,"bank.name",370.3,505.0,64.2,9],[0,"bank.no",170.2,505.0,164.1,9],[0,"bank.holder",470.5,505.0,101.8,9],[0,"w.yyyy",86.3,726.8,30.5,9,"R"],[0,"w.mm",129.5,726.8,41.9,9,"R"],[0,"w.dd",183.5,726.8,45.9,9,"R"],[0,"sign.ins",461.3,726.8,80,9]],"c":[[0,"claim.first",448.6,459.6,152.5,1],[0,"kind.injury",102.5,112.5,353.9,1],[0,"kind.disease",143.2,153.2,353.9,1],[0,"kind.traffic",183.9,193.9,353.9,1]]},{"id":"dgb","names":["DGB생명","IM라이프","아이엠라이프","우리아비바생명"],"file":"form-dgb.pdf","label":"DGB생명 보험금 청구서","bl":0,"f":[[0,"ins.name",101.8,321.0,85.5,9],[0,"ins.name",102.2,382.2,198.8,9],[0,"ins.rrn1",243.8,322.9,46.0,9,"R"],[0,"ins.rrn2",298.4,322.9,79.3,9],[0,"ins.ph1",448.5,321.1,28.3,8.5,"R"],[0,"ins.ph2",482.3,321.1,31.1,8.5,"C"],[0,"ins.ph3",518.9,321.1,54.1,8.5],[0,"ins.addr",101.8,338.5,275.8,9],[0,"ins.job",448.5,338.5,123.5,9],[0,"acc.yyyy",172.2,162.3,28,9,"R"],[0,"acc.mm",209.5,162.3,23.8,9,"R"],[0,"acc.dd",242.7,162.3,20.0,9,"R"],[0,"acc.place",462.8,162.2,109.2,9],[0,"acc.diag",168.8,209.0,113.0,9],[0,"bank.no",285.2,445.5,140.8,9],[0,"bank.holder",488.2,445.5,62.2,9],[0,"w.yy",237.0,729.5,30.0,9,"R"],[0,"w.mm",276.0,729.5,36.9,9,"R"],[0,"w.dd",322.0,729.5,37.0,9,"R"],[0,"sign.ins",86.4,705.7,63.5,9],[2,"w.yy",232.7,545.7,36.0,9,"R"],[2,"w.mm",281.3,545.7,36.0,9,"R"],[2,"w.dd",329.9,545.7,36.0,9,"R"],[2,"sign.ins",101.3,589.8,34.0,9],[2,"sign.ins",451.7,614.4,80,9],[0,"bank.name",186,446.2,40,9],[0,"ins.rrn1",380,382.1,82,9,"R"],[0,"ins.rrn2",470,382.1,90,9],[0,"ins.ph1",405,400,36,8.5,"R"],[0,"ins.ph2",445,400,42,8.5,"C"],[0,"ins.ph3",491,400,40,8.5],[0,"acc.desc",170,178,400,8,null,1,[167.5,167.2,405,18.4,0.76,0.875,0.647]],[0,"ins.rrn",316,704,80,8]],"c":[[0,"cat.사망",103.3,109.7,131.0,1],[0,"cat.후유장해",138.0,144.3,131.0,1],[0,"cat.진단",173.0,179.0,131.2,1],[0,"cat.입원",207.7,214.0,131.0,1],[0,"cat.수술",242.3,248.7,131.0,1],[0,"cat.실손",277.3,283.3,131.2,1]]},{"id":"ibk","names":["IBK연금","아이비케이연금"],"file":"form-ibk.pdf","label":"IBK연금보험 사망보험금 신청서","bl":0,"f":[[0,"bank.name",62,247,70,9,"C"],[0,"bank.no",140,247,285,9,"C"],[0,"bank.holder",432,247,95,9,"C"],[0,"bank.holder",368,328,75,9],[0,"sign.ins",398,382,48,9],[0,"ins.phone",368,400,120,9],[0,"w.yyyy",398,433,40,9,"R"],[0,"w.mm",452,433,22,9,"R"],[0,"w.dd",486,433,22,9,"R"]],"c":[]},{"id":"kblife","names":["KB생명","KB라이프","케이비생명"],"file":"form-kblife.pdf","label":"KB생명 사고보험금 청구서","bl":0,"f":[[0,"ins.name",83.5,135.4,115.5,9],[0,"ins.name",82.5,213.0,80.8,9],[0,"ins.phone",499.5,156.7,84.1,9],[0,"ins.phone",499.5,234.5,50.3,9],[0,"ins.addr",82.5,256.9,501.1,9],[0,"ins.job",83.5,156.7,115.5,9],[0,"acc.date",182.4,452.7,165.3,9],[0,"acc.place",214.2,470.7,117.8,9],[0,"acc.hosp",412.8,470.7,167.5,9],[0,"acc.diag",412.8,452.7,167.5,9],[0,"bank.name",110.2,279.2,84.8,9],[0,"bank.no",235.7,279.2,138.3,9],[0,"bank.holder",416.5,279.2,64.5,9],[0,"w.yyyy",431.9,740.1,30.5,9,"R"],[0,"w.mm",472.3,740.1,47.3,9,"R"],[0,"w.dd",529.5,740.1,44.4,9,"R"],[2,"w.yy",467.5,805.5,31.6,9,"R"],[2,"w.mm",508.4,805.5,29.1,9,"R"],[2,"w.dd",546.9,805.5,29.3,9,"R"],[2,"sign.ins",78.7,770.5,67.5,9],[2,"sign.ins",211.7,770.5,80,9],[2,"sign.ins",79.7,743.3,66.4,9],[2,"sign.ins",211.7,743.3,80,9],[0,"ins.rrn1",262,135.4,55,9,"R"],[0,"ins.rrn2",328,135.4,50,9],[0,"ins.rrn1",262,213,55,9,"R"],[0,"ins.rrn2",328,213,42,9],[0,"acc.desc",214,512,180,8.5],[0,"sign.ins",465,764.5,72,9,"C"]],"c":[[0,"cat.실손",129.7,139.0,399.3,1],[0,"kind.disease",419.7,429.3,399.2,1],[0,"kind.injury",461.0,470.3,399.3,1],[0,"cat.사망",88.0,97.3,420.0,1],[0,"cat.후유장해",129.3,138.7,420.0,1],[0,"cat.진단",170.7,180.3,419.8,1],[0,"cat.수술",212.0,221.7,419.8,1],[0,"cat.입원",253.7,263.0,420.0,1],[0,"cat.골절",334.7,344.0,420.0,1]]},{"id":"kbins","names":["KB손해","KB손보","LIG손해"],"file":"form-kbins.pdf","label":"KB손해보험 보험금 청구서","bl":0,"f":[[0,"ins.name",112,132,90,9],[0,"ins.rrn1",209,132,152,9,"S"],[0,"ins.rrn2",379,132,181,9,"S"],[0,"ins.ph1",134,162,76,9,"S"],[0,"ins.ph2",222.5,162,103,9,"S"],[0,"ins.ph3",337.5,162,102.5,9,"S"],[0,"ins.job",502,160,65,8],[0,"ins.addr",105,191,345,8.5],[0,"ph.name",112,227.5,90,9],[0,"ph.rrn1",209,227.5,152,9,"S"],[0,"ph.rrn2",379,227.5,181,9,"S"],[0,"ins.ph1",134,278.5,76,9,"S"],[0,"ins.ph2",222.5,278.5,103,9,"S"],[0,"ins.ph3",337.5,278.5,102.5,9,"S"],[0,"acc.yyyy",87.5,448.5,102.5,9,"S"],[0,"acc.mm",207.5,448.5,50,9,"S"],[0,"acc.dd",275,448.5,50,9,"S"],[0,"acc.place",402,448.5,165,9],[0,"acc.hosp",402,477.5,95,8.5],[0,"acc.desc",82,472,262,8],[0,"acc.diag",402,503.5,165,9],[0,"bank.name",118,682.5,48,9],[0,"bank.no",240,682.5,200,9],[0,"bank.holder",495,682.5,70,9],[0,"w.yyyy",87.5,752.5,102.5,9,"S"],[0,"w.mm",207.5,752.5,50,9,"S"],[0,"w.dd",275,752.5,50,9,"S"],[0,"sign.ins",422,752.5,52,9,"C"]],"c":[[0,"rcv.ins",202.5,226,245.8,1],[0,"kind.injury",110,132.5,412.5,1],[0,"kind.disease",192.5,216,412.5,1],[0,"kind.traffic",275,298.5,412.5,1],[0,"cat.입원",84,107.5,589.3,1],[0,"cat.실손",137.5,161,589.3,1],[0,"cat.수술",190,213.5,589.3,1],[0,"cat.진단",242.5,266,589.3,1],[0,"cat.사망",295,318.5,589.3,1],[0,"cat.후유장해",347.5,371,589.3,1]]},{"id":"kdb","names":["KDB생명","산업은행생명"],"file":"form-kdb.pdf","label":"KDB생명 보험금 청구서","bl":0,"f":[[0,"ins.name",103,154,80,9],[0,"ins.rrn",272,154,108,9],[0,"ins.phone",472,154,95,9],[0,"ins.addr",103,177,278,8],[0,"ins.job",103,198.5,80,8.5],[0,"ins.job",272,198.5,108,8],[0,"ben.name",103,238,80,9],[0,"ben.rrn",272,238,108,9],[0,"ben.phone",472,238,95,9],[0,"ben.addr",103,259,278,8],[0,"bank.name",155,289,60,9],[0,"bank.holder",260,289,55,9],[0,"bank.no",372,289,190,9],[0,"acc.yy",190.8,586.4,17,9,"R"],[0,"acc.mm",212.1,586.4,24,9,"R"],[0,"acc.dd",245.5,587.0,19,9,"R"],[0,"acc.place",428,586.5,138,8.5],[0,"acc.diag",180,601,380,9],[0,"acc.desc",105,632,460,8.5],[1,"sign.ins",432,244.5,95,9,"C"],[1,"ben.name",102,307.5,46,9],[1,"ben.rrn",272,307.5,110,9]],"c":[[0,"kind.disease",105.0,115.3,515.3,1],[0,"kind.injury",105.0,115.3,530.8,1],[0,"cat.사망",105.0,115.3,562.5,1],[0,"cat.후유장해",143.3,153.7,562.5,1],[0,"cat.진단",183.3,193.3,562.7,1],[0,"cat.수술",225.7,235.7,562.7,1],[0,"cat.입원",262.7,272.7,562.7,1],[0,"cat.실손",467.0,477.0,562.7,1]]},{"id":"mgins","names":["MG손해","MG손보","예별손해"],"file":"form-mgins.pdf","label":"MG손해보험 보험금 청구서","bl":0,"f":[[0,"ins.name",143.8,106.4,67.2,9],[0,"ins.name",143.8,161.5,67.2,9],[0,"ins.rrn1",267.2,105.8,87.8,9,"R"],[0,"ins.rrn2",366.3,105.8,88.1,9],[0,"ins.rrn1",267.2,161.1,87.8,9,"R"],[0,"ins.rrn2",366.3,161.1,88.1,9],[0,"ins.ph1",143.8,125.6,61.0,8.5,"R"],[0,"ins.ph2",213.1,125.6,78.8,8.5,"C"],[0,"ins.ph3",300.3,125.6,56.0,8.5],[0,"ins.phone",143.8,201.2,153.2,9],[0,"acc.yyyy",152.5,371.8,28,9,"R"],[0,"acc.mm",190.4,371.8,24.9,9,"R"],[0,"acc.dd",225.2,371.8,24.9,9,"R"],[0,"acc.place",378.2,372.5,175.8,9],[0,"acc.desc",135.2,390.0,418.8,9],[0,"bank.name",96.8,613.5,105.2,9],[0,"bank.no",266.5,613.5,160.2,9],[0,"bank.holder",474.2,613.5,79.8,9],[0,"w.yy",132.8,724.4,24.9,9,"R"],[0,"w.mm",167.5,724.4,30.9,9,"R"],[0,"w.dd",208.3,724.4,30.9,9,"R"],[2,"w.yy",417.0,760.5,30.9,9,"R"],[2,"w.mm",459.6,760.5,38.2,9,"R"],[2,"w.dd",509.4,760.5,38.2,9,"R"],[2,"sign.ins",369.3,784.1,80,9],[0,"sign.ins",385,750,70,9,"C"]],"c":[[0,"kind.disease",65.3,73.0,297.2,1],[0,"kind.injury",298.0,305.7,297.2,1],[0,"cat.실손",90.0,97.0,313.2,1],[0,"cat.사망",309.0,316.0,313.2,1],[0,"cat.수술",89.7,97.3,328.5,1],[0,"cat.후유장해",308.7,316.3,328.5,1],[0,"cat.진단",90.0,97.0,344.5,1]]},{"id":"mgcoop","names":["새마을금고","MG새마을금고","MG공제"],"file":"form-mgcoop.pdf","label":"새마을금고공제 사고공제금 청구서","bl":0,"f":[[0,"acc.mm",169.2,265.2,13.0,9,"R"],[0,"acc.dd",194.1,265.2,13.1,9,"R"],[0,"acc.place",471.8,264.9,73.8,9],[0,"acc.desc",127.2,287.4,418.5,9],[0,"bank.name",127.2,566.0,97.2,9],[0,"bank.no",286.8,566.0,125.2,9],[0,"bank.holder",468.8,566.0,76.8,9],[0,"w.yy",271.1,641.8,19.9,9,"R"],[0,"w.mm",304.0,641.8,25.3,9,"R"],[0,"w.dd",342.3,641.8,30.9,9,"R"],[0,"sign.ins",214.8,661.8,80,9],[0,"ins.name",118,172,64,9,"C"],[0,"ins.rrn",184,172,90,8,"C"],[0,"ins.job",366,172,98,8,"C"],[0,"ins.phone",467,172,82,8,"C"],[0,"acc.yy",144.2,265.2,13,9,"R"],[0,"acc.hosp",127.2,309.4,100,8.5],[0,"acc.diag",330,309,68,8],[0,"ins.rrn",415,661.8,130,9],[0,"ins.phone",160,730,150,9],[0,"rel",470,730,55,9,"C"],[0,"ins.addr",160,749,250,8]],"c":[]},{"id":"kyobolp","names":["교보라이프플래닛","라이프플래닛"],"file":"form-kyobolp.pdf","label":"교보라이프플래닛 사고보험금 신청서","bl":0,"f":[[0,"ins.name",179.5,115.2,65.8,9],[0,"ins.rrn1",316.5,114.6,38.3,9,"R"],[0,"ins.rrn2",364.5,114.6,47.2,9],[0,"ins.phone",467.2,115.2,105.2,9],[0,"ins.phone",179.5,170.4,65.8,9],[0,"ins.addr",179.5,151.9,232.2,9],[0,"ins.job",467.2,170.4,105.2,9],[0,"acc.place",166.4,446.3,405.9,9],[0,"bank.name",179.5,188.9,65.8,9],[0,"bank.no",316.5,188.9,95.2,9],[0,"bank.holder",467.2,188.9,105.2,9],[0,"sign.ins",451.8,715.1,80,9],[1,"ins.name",194.8,226.2,56.6,9],[1,"ins.name",151.8,360.4,156.2,9],[1,"ins.name",152.2,458.2,392.5,9],[1,"ins.phone",472.9,226.2,71.8,9],[1,"ins.addr",145.9,261.7,41.8,9],[1,"sign.ins",338.5,683.5,80,9],[1,"sign.ins",326.9,701.6,49.8,9],[1,"sign.ins",326.9,719.6,49.8,9],[0,"rel",470,730.7,60,9],[0,"acc.yyyy",181.4,430.0,33,9,"R"],[0,"acc.mm",221.6,430.0,21,9,"R"],[0,"acc.dd",249,430,20,9,"R"],[0,"acc.desc",166,461.3,400,8],[0,"w.yyyy",431.0,688.7,37,9,"R"],[0,"w.mm",475.5,688.7,33,9,"R"],[0,"w.dd",515,688.7,34,9,"R"]],"c":[[0,"cat.사망",122.3,129.3,387.2,1],[0,"cat.후유장해",155.7,162.3,387.3,1],[0,"cat.입원",270.0,277.0,387.2,1],[0,"cat.수술",303.3,310.3,387.2,1],[0,"kind.disease",122.3,129.3,404.8,1],[0,"kind.injury",274.7,281.3,405.0,1]]},{"id":"kyobo","names":["교보생명"],"file":"form-kyobo.pdf","label":"교보생명 보험금 청구서","bl":0,"f":[[0,"ins.rrn1",359.2,123.5,93.7,9,"R"],[0,"ins.rrn2",462.9,123.5,94.1,9],[0,"ins.ph1",152.2,138.5,28.8,8.5,"R"],[0,"ins.ph2",188.0,138.5,32.9,8.5,"C"],[0,"ins.ph3",227.8,138.5,37.8,8.5],[0,"ins.ph1",74.2,400.3,33.5,8.5,"R"],[0,"ins.ph2",114.6,400.3,37.6,8.5,"C"],[0,"ins.ph3",159.2,400.3,56.0,8.5],[0,"ins.addr",401.5,367.2,155.5,9],[0,"acc.yyyy",140.1,222.2,28,9,"R"],[0,"acc.mm",177.3,222.2,28.9,9,"R"],[0,"acc.dd",215.4,222.2,28.9,9,"R"],[0,"acc.place",383.2,223.6,173.8,9],[0,"acc.diag",120.0,290.4,196.3,9],[0,"bank.name",315.7,417.9,70.0,9],[0,"bank.no",424.5,417.9,132.5,9],[0,"w.yyyy",457.3,763.0,30.5,9,"R"],[0,"w.mm",496.4,763.0,14.8,9,"R"],[0,"w.dd",519.8,763.0,14.8,9,"R"],[0,"sign.ins",416.8,670.1,56.7,9],[0,"sign.ins",444.4,443.6,43.6,9],[2,"w.yy",236.9,702.3,25.3,9,"R"],[2,"w.mm",274.1,702.3,37.0,9,"R"],[2,"w.dd",323.0,702.3,37.0,9,"R"],[2,"sign.ins",221.1,736.1,47.3,9],[2,"sign.ins",422.4,736.1,47.3,9],[2,"sign.ins",221.1,753.1,47.3,9],[2,"sign.ins",422.4,753.1,47.3,9],[0,"acc.desc",201,233.7,355,8],[0,"ins.name",95,123.9,60,9],[0,"ins.rrn",190,367.2,150,9]],"c":[[0,"cat.입원",93.6,100.8,167.9,1],[0,"cat.수술",145.3,152.5,167.9,1],[0,"cat.진단",196.2,203.4,167.9,1],[0,"cat.후유장해",247.2,254.3,167.9,1],[0,"cat.사망",298.1,305.3,167.9,1],[0,"cat.실손",346.6,353.8,167.9,1],[0,"kind.disease",93.7,100.9,186.4,1],[0,"kind.traffic",209.9,217.1,186.4,1],[0,"notify.sms",257.4,264.1,505.7,1]]},{"id":"nhlife","names":["NH농협생명","농협생명"],"file":"form-nhlife.pdf","label":"NH농협생명 보험금 청구서","bl":0,"f":[[0,"ins.name",66.2,93.5,70.2,9],[0,"ins.name",76.8,314.9,81.5,9],[0,"ins.rrn1",180.2,93.3,43.2,9,"R"],[0,"ins.rrn2",234.5,93.3,44.1,9],[0,"ins.rrn1",204.5,314.4,44.6,9,"R"],[0,"ins.rrn2",260.3,314.4,45.3,9],[0,"ins.phone",322.2,93.5,90.8,9],[0,"ins.phone",351.8,314.9,84.2,9],[0,"ins.addr",76.8,334.7,359.2,9],[0,"ins.job",491.8,133.9,80.4,9],[0,"acc.yyyy",159.7,169.7,28,9,"R"],[0,"acc.mm",197.3,169.7,22.3,9,"R"],[0,"acc.dd",229.3,169.7,19.5,9,"R"],[0,"acc.place",410.0,173.4,162.3,9],[0,"acc.diag",97.2,204.7,232.6,9],[0,"bank.name",204.5,358.4,101.2,9],[0,"bank.no",351.8,358.4,213.5,9],[0,"bank.holder",76.8,358.4,81.5,9],[0,"w.yyyy",144.2,712.4,30.5,9,"R"],[0,"w.mm",184.3,712.4,28.2,9,"R"],[0,"w.dd",222.2,712.4,28.2,9,"R"],[0,"sign.ins",444.9,712.4,80,9],[2,"w.yy",281.3,685.8,31.5,9,"R"],[2,"w.mm",323.3,685.8,25.4,9,"R"],[2,"w.dd",359.3,685.8,25.4,9,"R"],[2,"sign.ins",86.9,724.2,80,9],[2,"sign.ins",273.8,724.2,73.9,9],[2,"sign.ins",448.5,717.1,80.0,9],[2,"sign.ins",448.5,731.3,80.0,9],[0,"acc.desc",148.4,186,215,7]],"c":[[0,"kind.disease",100.7,113.3,124.5,1],[0,"kind.injury",254.7,267.7,124.3,1],[0,"cat.사망",100.7,113.3,142.8,1],[0,"cat.진단",177.7,190.7,142.7,1],[0,"cat.수술",216.0,229.0,142.7,1],[0,"cat.입원",254.7,267.3,142.8,1],[0,"cat.실손",331.7,344.3,142.8,1]]},{"id":"nhins","names":["NH농협손해","농협손해","농협손보"],"file":"form-nhins.pdf","label":"NH농협손해보험 보험금 청구서","bl":0,"f":[[0,"ins.name",152.2,151.2,119.2,9],[0,"ins.name",152.5,179.5,118.8,9],[0,"ins.name",152.5,265.0,118.8,9],[0,"ins.job",152.2,208.0,119.2,9],[0,"acc.yyyy",154.6,462.8,28,9,"R"],[0,"acc.mm",194.2,462.8,39.2,9,"R"],[0,"acc.dd",244.9,462.8,39.2,9,"R"],[0,"acc.desc",99.8,487.9,195.2,9],[0,"acc.hosp",459.2,516.2,86.1,9],[0,"acc.diag",99.8,516.2,195.2,9],[0,"bank.name",99.5,590.4,52.8,9],[0,"w.yyyy",103.7,712.1,30.5,9,"R"],[0,"w.mm",145.9,712.1,23.3,9,"R"],[0,"w.dd",180.7,712.1,20.2,9,"R"],[1,"acc.yyyy",253.7,606.8,28,9,"R"],[1,"acc.mm",293.2,606.8,42.4,9,"R"],[1,"acc.dd",347.2,606.8,45.5,9,"R"],[1,"acc.place",161.1,631.9,29.3,9],[1,"acc.desc",197.2,652.7,375.3,9],[0,"ins.rrn1",350.8,151.5,93.6,9,"S"],[0,"ins.rrn2",452.8,151.5,109.2,9,"S"],[0,"ins.rrn1",350.8,180,93.6,9,"S"],[0,"ins.rrn2",452.8,180,109.2,9,"S"],[0,"ins.ph1",350.8,266,45.3,9,"S"],[0,"ins.ph2",410,266,62,9,"S"],[0,"ins.ph3",485.2,266,60.8,9,"S"],[0,"bank.nod",114.8,613,300,9,"S",17.6],[0,"bank.holder",212,589.5,56,9],[0,"rel",526,589.5,30,8],[0,"sign.ins",483,711.3,40,8.5]],"c":[[0,"kind.disease",116.7,131.0,423.3,1],[0,"kind.injury",184.0,198.3,423.3,1]]},{"id":"thek","names":["더케이손해","더케이손보","THE-K","THEK","하나손해"],"file":"form-thek.pdf","label":"더케이손해보험 보험금 청구서","bl":0,"f":[[0,"ins.name",144.8,156.0,134.8,9],[0,"ins.name",144.8,206.9,134.8,9],[0,"ins.rrn",357.2,156.0,214.3,9],[0,"ins.phone",357.2,206.9,214.3,9],[0,"ins.job",144.8,173.0,134.8,9],[0,"acc.date",102.8,338.0,181.5,9],[0,"acc.place",343.8,338.0,227.7,9],[0,"acc.desc",102.8,355.0,468.7,9],[0,"acc.hosp",102.8,372.0,162.8,9],[0,"acc.diag",343.8,372.0,227.7,9],[0,"bank.name",326.3,479.0,140.6,9],[0,"bank.no",162.1,479.0,126.4,9],[0,"bank.holder",504.4,479.0,67.1,9],[0,"w.yy",90.0,723.4,27.9,9,"R"],[0,"w.mm",130.2,723.4,31.8,9,"R"],[0,"w.dd",174.4,723.4,28.1,9,"R"],[0,"sign.ins",440.3,720.5,80,9],[2,"w.yyyy",103.9,750.8,30.5,9,"R"],[2,"w.mm",147.2,750.8,38.6,9,"R"],[2,"w.dd",198.2,750.8,34.7,9,"R"],[2,"sign.ins",426.1,750.8,80,9]],"c":[[0,"kind.injury",257.3,266.4,310.9,1],[0,"kind.disease",314.0,323.0,310.9,1],[0,"kind.traffic",370.6,379.6,310.9,1],[0,"cat.입원",30.9,39.9,430.9,1],[0,"cat.진단",101.6,110.7,430.9,1],[0,"cat.수술",172.4,181.5,430.9,1],[0,"cat.사망",243.2,252.2,430.9,1],[0,"cat.후유장해",314.0,323.0,430.9,1],[0,"cat.실손",509.3,518.4,430.9,1]]},{"id":"tongyang","names":["동양생명"],"file":"form-tongyang.pdf","label":"동양생명 보험금 청구서","bl":0,"f":[[0,"ins.name",95,149.5,85,9],[0,"ins.rrn1",258,149.5,57,9,"R"],[0,"ins.rrn2a",323.5,149.5,8,9],[0,"ins.phone",440,149.5,95,9],[0,"ins.job",95,167,85,8.5],[0,"ins.job",245,167,110,8.5],[0,"ben.name",128,209,60,9],[0,"ins.rrn1",268,209,57,9,"R"],[0,"ins.rrn2a",334,209,9,9],[0,"rel",436,209,40,9],[0,"ins.phone",135,223.5,85,9],[0,"ins.addr",135,242,400,8.5],[0,"bank.name",193,259,60,9],[0,"bank.holder",295,259,50,9],[0,"bank.no",397,259,165,9],[0,"acc.yyyy",188.1,466.4,37,9,"R"],[0,"acc.mm",234.1,463.4,22,9,"R"],[0,"acc.dd",265.1,466.4,22,9,"R"],[0,"acc.place",397,466.5,165,8.5],[0,"acc.desc",187,477,118,6.5],[0,"acc.diag",409,477,150,8],[0,"w.yy",157.5,620.4,20,9,"R"],[0,"w.mm",187.1,620.4,18,9,"R"],[0,"w.dd",213.5,620.4,20,9,"R"],[0,"sign.ins",405,619.5,58,9,"C"]],"c":[[0,"kind.disease",128.3,134.0,417.2,1],[0,"kind.injury",255.0,260.7,417.2,1],[0,"kind.traffic",397.0,402.7,417.2,1],[0,"cat.입원",128.7,134.0,431.7,1],[0,"cat.수술",163.3,169.0,431.5,1],[0,"cat.진단",198.7,204.0,431.7,1],[0,"cat.후유장해",233.3,239.0,431.5,1],[0,"cat.사망",268.7,274.0,431.7,1],[0,"cat.골절",303.3,309.0,431.5,1],[0,"cat.실손",373.7,379.0,431.7,1]]},{"id":"lina","names":["라이나생명","라이나","시그나생명"],"file":"form-lina.pdf","label":"라이나생명 보험금 청구서","bl":0,"f":[[0,"ins.name",114.5,214.9,80.5,9],[0,"ins.name",114.8,249.9,80.5,9],[0,"ins.rrn1",269.8,214.6,44.9,9,"R"],[0,"ins.rrn2",324.4,214.6,46.3,9],[0,"ins.rrn1",270.5,249.5,44.3,9,"R"],[0,"ins.rrn2",324.5,249.5,46.5,9],[0,"ins.phone",446.5,214.9,125.5,9],[0,"ins.phone",446.5,249.9,125.5,9],[0,"ins.addr",114.8,285.1,255.8,9],[0,"acc.yyyy",193.2,559.9,28,9,"R"],[0,"acc.mm",231.2,559.9,34.1,9,"R"],[0,"acc.dd",275.3,559.9,38.0,9,"R"],[0,"bank.name",183.5,320.2,79.5,9],[0,"bank.no",338.8,320.2,118.0,9],[0,"w.yyyy",437.2,747.9,30.5,9,"R"],[0,"w.mm",479.8,747.9,21.6,9,"R"],[0,"w.dd",513.4,747.9,27.9,9,"R"],[0,"sign.ins",137.3,791.1,80,9],[0,"sign.ins",137.3,772.8,80,9],[2,"w.yyyy",229.2,731.5,30.5,9,"R"],[2,"w.mm",272.7,731.5,42.9,9,"R"],[2,"w.dd",328.7,731.5,40.2,9,"R"],[2,"sign.ins",177.8,781.5,80,9],[2,"sign.ins",417.3,781.5,80,9],[2,"sign.ins",177.8,756.0,80,9],[2,"sign.ins",417.3,756.0,80,9],[0,"acc.desc",165,586.8,405,8],[0,"bank.holder",492,319.7,50,9],[0,"rel",450,289.8,100,9]],"c":[[0,"notify.sms",200.7,207.0,364.0,1],[0,"kind.disease",122.0,128.0,510.8,1],[0,"kind.injury",265.0,270.7,511.0,1],[0,"cat.사망",122.0,128.0,525.3,1],[0,"cat.후유장해",158.3,164.3,525.3,1],[0,"cat.진단",194.7,200.7,525.3,1],[0,"cat.수술",291.3,297.3,525.3,1],[0,"cat.입원",327.7,333.7,525.3,1],[0,"cat.실손",365.7,371.7,525.3,1]]},{"id":"lotte","names":["롯데손해","롯데손보"],"file":"form-lotte.pdf","label":"롯데손해보험 보험금 청구서","bl":0,"f":[[0,"ins.name",125.5,111.2,81.2,9],[0,"ins.name",125.5,144.7,81.2,9],[0,"ins.name",125.5,161.7,81.2,9],[0,"ins.rrn1",272.5,110.2,49.2,9,"R"],[0,"ins.rrn2",331.5,110.2,50.8,9],[0,"ins.rrn1",272.5,144.2,49.2,9,"R"],[0,"ins.rrn2",331.5,144.2,50.8,9],[0,"ins.phone",272.5,161.7,109.8,9],[0,"ins.addr",125.5,178.7,435.2,9],[0,"ins.job",125.5,127.7,81.2,9],[0,"acc.yyyy",132.0,288.8,28,9,"R"],[0,"acc.mm",170.7,288.8,40.3,9,"R"],[0,"acc.dd",221.7,288.8,40.3,9,"R"],[0,"bank.name",91.5,471.2,72.2,9],[0,"bank.no",227.5,471.2,134.8,9],[0,"bank.holder",425.8,471.2,134.8,9],[0,"w.yy",114.2,717.5,22.4,9,"R"],[0,"w.mm",147.4,717.5,22.6,9,"R"],[0,"w.dd",180.7,717.5,22.6,9,"R"],[0,"sign.ins",456.4,717.5,80,9],[0,"sign.ins",390.9,696.5,80,9],[0,"acc.place",124,305.8,290,9],[0,"acc.diag",484,305.8,76,8],[0,"rel",474,144.2,88,9],[0,"acc.desc",124,322,250,8,null,1,[112,311.5,262,33,1,1,1]]],"c":[[0,"kind.disease",85.3,92.3,213.8,1],[0,"cat.입원",440.0,447.0,213.8,1],[0,"cat.사망",509.0,515.7,214.0,1],[0,"kind.injury",85.3,92.3,230.8,1],[0,"cat.실손",440.0,447.0,230.8,1],[0,"cat.후유장해",509.0,515.7,231.0,1],[0,"cat.수술",440.0,447.0,247.8,1],[0,"cat.진단",440.0,447.0,264.8,1]]},{"id":"meritz","names":["메리츠화재","메리츠"],"file":"form-meritz.pdf","label":"메리츠화재 보험금 청구서","bl":0,"f":[[0,"ins.name",98.5,138.0,80.5,9],[0,"ins.name",98.5,165.0,80.5,9],[0,"ins.name",98.5,246.0,80.5,9],[0,"ins.job",438.5,187.0,133.5,9],[0,"acc.yyyy",142.8,425.5,28,9,"R"],[0,"acc.mm",180.8,425.5,53.0,9,"R"],[0,"acc.dd",243.8,425.5,53.0,9,"R"],[0,"acc.place",360.5,454.0,211.5,9],[0,"acc.desc",63.5,459.2,245.5,9],[0,"acc.hosp",459.0,484.2,95.0,9],[0,"acc.diag",63.5,484.2,245.5,9],[0,"bank.name",69.5,616.7,75.5,9],[0,"w.yyyy",138.2,741.0,30.5,9,"R"],[0,"w.mm",178.6,741.0,22.3,9,"R"],[0,"w.dd",210.9,741.0,19.3,9,"R"],[0,"ins.rrn1",231.5,140,141,9,"S"],[0,"ins.rrn2",389,140,164.5,9,"S"],[0,"ins.rrn1",231.5,167,141,9,"S"],[0,"ins.rrn2",389,167,164.5,9,"S"],[0,"ins.ph1",231.5,247.5,71,9,"S"],[0,"ins.ph2",320,247.5,95,9,"S"],[0,"ins.ph3",427.5,247.5,95,9,"S"],[0,"bank.nod",81,639.5,380,9,"S",23.8],[0,"bank.holder",192,616,75,9],[0,"rel",510,616,55,9],[0,"sign.ins",360,739,80,9,"C"]],"c":[[0,"kind.injury",26.3,32.7,350.3,1],[0,"cat.입원",77.0,85.0,395.0,1],[0,"cat.실손",126.0,134.3,394.8,1],[0,"cat.수술",175.3,183.3,395.0,1],[0,"cat.진단",224.3,232.7,394.8,1],[0,"cat.사망",273.7,282.0,394.8,1],[0,"cat.후유장해",322.7,331.0,394.8,1],[0,"kind.disease",75,97.5,371.8,1],[0,"kind.injury",210,232.5,371.8,1]]},{"id":"metlife","names":["메트라이프","METLIFE"],"file":"form-metlife.pdf","label":"메트라이프생명 보험금 청구서","bl":0,"f":[[0,"ins.rrn1",272.1,304.3,55.7,9,"R"],[0,"ins.rrn2",336.9,304.3,51.1,9],[0,"ins.ph1",437.2,304.3,33.1,8.5,"R"],[0,"ins.ph2",476.3,304.3,28.2,8.5,"C"],[0,"ins.ph3",510.5,304.3,56.0,8.5],[0,"ins.addr",122.5,327.0,265.5,9],[0,"ins.job",146.2,353.2,196.2,9],[0,"bank.name",122.5,433.2,103.8,9],[0,"bank.holder",277.2,433.2,65.2,9],[2,"w.yyyy",211.4,737.5,30.5,9,"R"],[2,"w.mm",253.7,737.5,32.8,9,"R"],[2,"w.dd",298.3,737.5,30.3,9,"R"],[2,"sign.ins",446.1,702.9,80,9],[2,"sign.ins",183.6,602.3,80,9],[2,"sign.ins",183.6,621.6,80,9],[2,"sign.ins",183.6,640.9,80,9],[2,"sign.ins",183.6,660.3,80,9],[2,"sign.ins",183.6,679.6,80,9],[0,"ins.name",115,268,90,9],[0,"ins.rrn1",275,268,55,9,"R"],[0,"ins.rrn2",340,268,50,9],[0,"ins.ph1",430,268,40,8.5,"R"],[0,"ins.ph2",476,268,29,8.5,"C"],[0,"ins.ph3",511,268,40,8.5],[0,"ins.name",123,304.3,100,9],[0,"acc.yyyy",262,193,34,9,"R"],[0,"acc.mm",299,193,16,8.5,"R"],[0,"acc.dd",321,193,17,8.5,"R"],[0,"acc.place",432,193,135,9],[0,"acc.desc",176,211,200,7.5],[0,"bank.no",392,433.2,180,9],[0,"w.yyyy",70,653,37,9,"R"],[0,"w.mm",113,653,17,9,"R"],[0,"w.dd",137,653,21,9,"R"],[0,"sign.ins",272,642,80,9,"C"]],"c":[[0,"kind.disease",127.0,135.7,185.7,1],[0,"kind.injury",166.3,175.0,185.7,1],[0,"cat.입원",87.7,96.3,167.8,1],[0,"cat.수술",125.0,134.0,167.7,1],[0,"cat.실손",163.0,171.7,167.8,1],[0,"cat.진단",222.0,231.0,167.7,1],[0,"cat.후유장해",260.0,268.7,167.8,1],[0,"cat.사망",297.7,306.7,167.7,1]]},{"id":"mirae","names":["미래에셋생명","미래에셋"],"file":"form-mirae.pdf","label":"미래에셋생명 보험금 청구서","bl":0,"f":[[0,"ins.name",70,93,110,9],[0,"ins.rrn",255,93,100,9],[0,"ins.phone",100,111,80,9],[0,"ben.name",70,199,110,9],[0,"ben.rrn",255,199,100,9],[0,"ins.phone",418,199,140,9],[0,"ins.addr",70,218,300,8.5],[0,"bank.name",70,247,110,9],[0,"bank.no",255,247,100,9],[0,"bank.holder",418,247,140,9],[0,"ins.job",70,268,110,9],[0,"ins.job",265,268,90,8],[0,"acc.yyyy",143.5,404.4,30,8.5,"R"],[0,"acc.mm",193.1,401.4,22,8.5,"R"],[0,"acc.dd",231.8,404.4,22,8.5,"R"],[0,"acc.place",440,401,115,8.5],[0,"acc.desc",190,416,365,7.5],[0,"acc.diag",137,470,180,9],[0,"w.yy",82.1,601.4,18,9,"R"],[0,"w.mm",102.8,601.7,28,9,"R"],[0,"w.dd",140.1,601.7,22,9,"R"],[0,"sign.ins",336,598,58,9,"C"],[0,"rel",545,598,26,8.5]],"c":[[0,"cat.입원",97.7,104.7,369.5,1],[0,"cat.수술",181.0,188.0,369.5,1],[0,"cat.실손",219.3,226.3,369.5,1],[0,"cat.골절",282.0,289.0,369.5,1],[0,"cat.진단",365.3,372.3,369.5,1],[0,"cat.후유장해",407.0,414.0,369.5,1],[0,"cat.사망",448.7,455.7,369.5,1],[0,"kind.disease",97.7,104.0,384.8,1],[0,"kind.injury",246.7,253.0,384.8,1],[0,"kind.traffic",395,402,385,1]]},{"id":"samsunglife","names":["삼성생명"],"file":"form-samsunglife.pdf","label":"삼성생명 보험금 청구서","bl":0,"f":[[0,"ins.name",118,148,70,9],[0,"ins.rrn",240,148,90,9],[0,"ins.phone",372,135,90,8.5],[0,"ins.job",376,160,86,8.5],[0,"ben.phone",112,211,86,8.5],[0,"ben.addr",240,211,330,8.5],[0,"acc.yyyy",150.5,388.0,37,9,"R"],[0,"acc.mm",194.8,384.7,34,9,"R"],[0,"acc.dd",237.8,388.0,33,9,"R"],[0,"acc.place",416,389,150,9],[0,"acc.desc",164,401.5,405,8.5],[0,"acc.diag",160,488,125,9],[0,"bank.name",178,551,30,9],[0,"bank.holder",268,551,34,9],[0,"bank.no",366,551,200,9],[0,"w.yy",309.5,747.7,32,9,"R"],[0,"w.mm",344.8,747.7,52,9,"R"],[0,"w.dd",418,748,36,9,"R"],[0,"sign.ins",340,762,85,9,"C"]],"c":[[0,"kind.disease",115.0,122.0,347.5,1],[0,"kind.injury",114.3,122.7,364.0,1],[0,"cat.사망",340.0,347.0,348.2,1],[0,"cat.후유장해",375.7,382.3,348.3,1],[0,"cat.진단",411.3,418.0,348.3,1],[0,"cat.수술",446.7,453.3,348.3,1],[0,"cat.입원",482.3,489.0,348.3,1],[0,"cat.실손",390.7,397.7,363.7,1]]},{"id":"suhyup","names":["수협","수산업협동조합"],"file":"form-suhyup.pdf","label":"수협 공제(보험)금 청구서","bl":0,"f":[[0,"ins.name",82.2,191.9,62.5,9],[0,"ins.rrn",207.8,191.9,173.5,9],[0,"ins.phone",472.7,188.9,85.0,9],[0,"ins.addr",188.8,211.2,192.5,9],[0,"ins.job",82.2,211.2,62.5,9],[0,"acc.date",109.8,332.2,140.8,9],[0,"acc.place",300.5,332.2,256.2,9],[0,"acc.desc",109.8,355.5,446.8,9],[0,"acc.hosp",109.8,410.7,78.7,9],[0,"acc.diag",300.5,410.7,95.2,9],[0,"bank.name",174.5,511.7,47.3,9],[0,"bank.no",387.3,511.7,167.1,9],[0,"bank.holder",278.6,511.7,47.3,9],[0,"w.yy",352.1,812.2,13.2,9,"R"],[0,"w.mm",377.3,812.2,13.2,9,"R"],[0,"w.dd",402.4,812.2,15.8,9,"R"],[0,"sign.ins",344.5,786.5,80,9],[0,"sign.ins",470.3,551.8,57.7,9],[1,"w.yy",422.0,749.9,32.9,9,"R"],[1,"w.mm",466.9,749.9,28.1,9,"R"],[1,"w.dd",506.9,749.9,33.0,9,"R"],[1,"sign.ins",393.6,779.9,80,9],[0,"ins.name",95,473.8,85,9],[0,"ins.rrn1",268,473.8,68,9,"R"],[0,"ins.rrn2",350,473.8,68,8.5],[0,"rel",491.5,473.8,65,9],[0,"ins.addr",92,489.4,215,8],[0,"ins.phone",374,489.4,180,9],[0,"ins.phone",178,676.8,200,9]],"c":[]},{"id":"shinhan","names":["신한생명","신한라이프"],"file":"form-shinhan.pdf","label":"신한라이프(신한생명) 보험금 청구서","bl":0,"f":[[0,"ins.rrn",320.8,324.7,99.2,9],[0,"ins.rrn",320.8,368.7,99.2,9],[0,"ins.rrn",320.8,427.4,99.2,9],[0,"ins.phone",471.8,324.7,100.4,9],[0,"ins.phone",471.8,368.7,100.4,9],[0,"ins.phone",471.8,427.4,100.4,9],[0,"ins.job",170.9,339.2,124.7,9],[0,"acc.mm",196.5,163.3,16.9,9,"R"],[0,"acc.dd",223.3,163.3,15.0,9,"R"],[0,"acc.hosp",416.1,165.1,156.2,9],[0,"acc.diag",332.8,180.4,239.4,9],[0,"bank.name",133.9,242.2,27.1,9],[0,"bank.no",287.9,242.2,93.5,9],[0,"bank.holder",195.6,242.2,49.9,9],[2,"w.yy",250.8,769.5,15.7,9,"R"],[2,"w.mm",278.8,769.5,26.0,9,"R"],[2,"w.dd",317.0,769.5,29.5,9,"R"],[2,"sign.ins",68.4,683.1,52.0,9],[2,"sign.ins",64.7,702.4,55.7,9],[2,"sign.ins",64.7,721.7,55.7,9],[2,"sign.ins",450.8,712.1,80.0,9],[0,"acc.yy",171.5,163.3,15,9,"R"],[0,"acc.desc",162.6,181.5,146,7],[0,"w.yy",140.6,685.2,18,9,"R"],[0,"w.mm",170.4,685.2,22,9,"R"],[0,"w.dd",204.4,685.2,20,9,"R"],[0,"sign.ins",402,685.2,75,9,"C"],[0,"ins.addr",152,382.8,230,8.5]],"c":[[0,"kind.disease",102.3,109.7,80.5,1],[0,"kind.injury",139.0,146.0,80.7,1],[0,"kind.traffic",190.7,198.0,80.5,1],[0,"cat.사망",102.3,109.7,107.2,1],[0,"cat.후유장해",138.7,146.0,107.2,1],[0,"cat.진단",174.7,182.0,107.2,1],[0,"cat.입원",211.0,218.3,107.2,1],[0,"cat.수술",247.3,254.3,107.3,1],[0,"cat.실손",319.3,327.0,107.0,1]]},{"id":"cu","names":["신협","신용협동조합"],"file":"form-cu.pdf","label":"신협 사고공제금 청구서","bl":0,"f":[[0,"ins.rrn1",333.8,118.6,60.6,9,"R"],[0,"ins.rrn2",405.1,118.6,60.9,9],[0,"ins.rrn1",275.2,194.1,60.6,9,"R"],[0,"ins.rrn2",346.5,194.1,61.2,9],[0,"ins.addr",152.6,348.7,426.7,9],[0,"ins.job",104.8,134.5,121.5,9],[0,"acc.mm",275.0,467.1,48.0,9,"R"],[0,"acc.dd",334.6,467.1,48.1,9,"R"],[0,"acc.place",202.2,483.7,369.8,9],[0,"bank.name",152.8,238.8,425.5,9],[0,"bank.no",327.7,227.5,250.6,9],[0,"bank.holder",152.8,216.3,425.5,9],[0,"w.yyyy",120.5,753.9,30.5,9,"R"],[0,"w.mm",165.6,753.9,30.9,9,"R"],[0,"w.dd",211.0,753.9,31.0,9,"R"],[2,"w.yy",247.2,668.6,30.9,9,"R"],[2,"w.mm",290.8,668.6,19.8,9,"R"],[2,"w.dd",323.4,668.6,25.4,9,"R"],[2,"sign.ins",446.4,706.7,80,9],[2,"sign.ins",446.4,744.6,80,9],[2,"sign.ins",247.5,752.8,80.0,9],[0,"ins.name",106,118,80,9],[0,"ins.addr",106,154.3,310,8.5],[0,"ins.phone",450,154.3,125,9],[0,"ins.name",106,195,80,9],[0,"rel",520,195,50,9],[0,"ins.phone",153,319.4,150,9],[0,"acc.yy",241.4,467.1,22,9,"R"],[0,"acc.desc",202.1,499.1,370,8],[0,"acc.diag",190,561,200,9],[0,"sign.ins",458,753.9,85,9,"C"]],"c":[[0,"notify.sms",319.3,327.3,280.5,1],[0,"kind.disease",107.3,114.7,389.2,1],[0,"kind.traffic",256.3,264.3,388.8,1],[0,"cat.진단",107.0,114.3,406.2,1],[0,"cat.입원",142.0,149.3,406.2,1],[0,"cat.실손",177.3,184.0,406.5,1],[0,"cat.수술",212.3,219.7,406.2,1],[0,"cat.후유장해",247.3,254.7,406.2,1],[0,"cat.사망",282.7,289.3,406.5,1]]},{"id":"axa","names":["AXA손해","악사손해","악사","AXA"],"file":"form-axa.pdf","label":"AXA손해보험 보험금 청구서","bl":0,"f":[[0,"acc.mm",207.1,249.1,16.7,9,"R"],[0,"acc.dd",232.9,249.1,16.7,9,"R"],[0,"acc.place",441.2,249.7,131.1,9],[0,"acc.desc",122.8,264.9,449.4,9],[0,"bank.name",122.8,380.7,75.2,9],[0,"w.yy",114.8,745.5,18.8,9,"R"],[0,"w.mm",144.7,745.5,25.7,9,"R"],[0,"w.dd",181.6,745.5,25.7,9,"R"],[0,"sign.ins",439.7,745.5,69.7,9],[2,"w.yyyy",242.7,792.6,30.5,9,"R"],[2,"w.mm",284.3,792.6,22.3,9,"R"],[2,"w.dd",317.6,792.6,22.3,9,"R"],[2,"sign.ins",438.5,792.6,80,9],[0,"ins.name",122,153,105,9],[0,"ins.rrn",294,153,80,8.5],[0,"ins.job",440,153,95,8.5],[0,"ph.name",122,167.5,105,9],[0,"ph.rrn",294,167.5,80,8.5],[0,"ins.phone",294,182,80,8.5],[0,"acc.yy",184.1,249.1,14,9,"R"],[0,"bank.no",247,380.7,100,9],[0,"bank.holder",455,380.7,80,9]],"c":[[0,"rcv.ins",158.3,168.0,175.3,1],[0,"kind.traffic",136.3,146.0,224.7,1],[0,"kind.injury",191.7,201.0,224.7,1],[0,"kind.disease",246.7,256.3,224.7,1]]},{"id":"orange","names":["오렌지라이프","ING생명"],"file":"form-orange.pdf","label":"오렌지라이프 보험금 청구서","bl":0,"f":[[0,"ins.name",139.2,403.9,58.5,9],[0,"ins.rrn1",269.8,394.2,145.6,9,"R"],[0,"ins.rrn2",425.8,394.2,146.4,9],[0,"ins.rrn1",269.8,428.1,145.6,9,"R"],[0,"ins.rrn2",425.8,428.1,146.4,9],[0,"ins.ph1",269.8,411.1,98.4,8.5,"R"],[0,"ins.ph2",375.6,411.1,90.0,8.5,"C"],[0,"ins.ph3",473.0,411.1,56.0,8.5],[0,"ins.ph1",269.8,445.1,98.4,8.5,"R"],[0,"ins.ph2",375.6,445.1,90.0,8.5,"C"],[0,"ins.ph3",473.0,445.1,56.0,8.5],[0,"ins.addr",139.2,480.2,433.1,9],[0,"ins.job",459.5,356.9,112.8,9],[0,"acc.yyyy",155.2,266.1,28,9,"R"],[0,"acc.mm",191.7,266.1,37.7,9,"R"],[0,"acc.dd",238.0,266.1,38.0,9,"R"],[0,"acc.hosp",156.2,281.7,248.5,9],[0,"bank.name",187.5,580.9,67.2,9],[0,"bank.no",309.8,580.9,143.2,9],[0,"bank.holder",508.2,580.9,64.1,9],[0,"w.yyyy",50.1,702.2,30.5,9,"R"],[0,"w.mm",90.7,702.2,38.5,9,"R"],[0,"w.dd",139.3,702.2,38.5,9,"R"],[0,"sign.ins",470.1,702.2,79.1,9],[0,"acc.desc",148.7,295,256,7.5],[0,"acc.diag",150,311.5,130,8.5],[0,"rel",300,702.2,95,9,"C"]],"c":[[0,"kind.disease",93.7,102.0,189.3,1],[0,"kind.injury",254.3,263.0,189.2,1],[0,"cat.사망",93.7,102.0,206.3,1],[0,"cat.후유장해",131.0,139.7,206.2,1],[0,"cat.진단",167.3,175.7,206.3,1],[0,"cat.입원",204.0,212.7,206.2,1],[0,"cat.수술",241.0,249.3,206.3,1],[0,"cat.실손",276.3,285.0,206.2,1],[0,"notify.sms",93.0,101.3,490.3,1]]},{"id":"post","names":["우체국","우정사업본부"],"file":"form-post.pdf","label":"우체국보험 보험금 청구서","bl":0,"f":[[0,"ins.rrn",381.2,100.7,164.5,9],[0,"ins.rrn",381.2,173.7,164.5,9],[0,"ins.phone",381.2,137.4,164.5,9],[0,"ins.phone",381.2,209.0,164.5,9],[0,"ins.job",112.8,119.0,178.5,9],[0,"acc.date",166.8,365.2,97.3,9],[0,"acc.desc",166.8,389.9,254.5,9],[0,"bank.name",331.2,253.4,43.2,9],[0,"bank.no",425.2,253.4,120.5,9],[1,"acc.hosp",301.2,363.7,241.5,9],[1,"w.yyyy",342.5,731.4,30.5,9,"R"],[1,"w.mm",384.2,731.4,31.6,9,"R"],[1,"w.dd",427.0,731.4,31.6,9,"R"],[1,"sign.ins",342.3,747.9,32.9,9],[1,"sign.ins",302.1,766.1,73.1,9],[0,"ins.name",113,99.5,175,9],[0,"ins.name",113,173.5,175,9],[0,"ins.addr",113,208,175,8],[0,"rel",381.2,226.7,160,9],[0,"acc.place",316,365.2,85,8.5],[0,"acc.diag",426,386,115,8.5],[0,"sign.ins",240,667,80,9]],"c":[[0,"cat.실손",171.7,180.0,318.3,1],[0,"kind.injury",377.7,386.0,318.3,1],[0,"kind.disease",449.0,457.3,318.3,1],[0,"cat.입원",116.3,124.7,337.7,1],[0,"cat.수술",156.0,164.3,337.7,1],[0,"cat.진단",195.3,203.7,337.7,1],[0,"cat.후유장해",235.7,244.3,337.7,1],[0,"cat.사망",276.3,284.7,337.7,1],[0,"cat.골절",367.0,375.3,337.7,1]]},{"id":"chubblife","names":["처브라이프","에이스생명"],"file":"form-chubblife.pdf","label":"처브라이프생명 보험금 청구서","bl":0,"f":[[0,"ins.name",153.8,141.0,169.5,9],[0,"ins.name",153.8,212.4,173.2,9],[0,"ins.rrn1",408.8,131.3,66.1,9,"R"],[0,"ins.rrn2",486.0,131.3,64.3,9],[0,"ins.rrn1",408.8,212.1,66.1,9,"R"],[0,"ins.rrn2",486.0,212.1,64.3,9],[0,"ins.addr",153.8,229.4,248.2,9],[0,"acc.yyyy",160.7,181.1,28,9,"R"],[0,"acc.mm",198.3,181.1,36.4,9,"R"],[0,"acc.dd",244.3,181.1,36.4,9,"R"],[0,"bank.name",147.9,252.0,96.2,9],[0,"bank.no",294.8,252.0,146.6,9],[0,"bank.holder",484.5,252.0,65.9,9],[1,"w.yyyy",235.8,645.6,30.5,9,"R"],[1,"w.mm",277.8,645.6,40.0,9,"R"],[1,"w.dd",329.3,645.6,40.0,9,"R"],[1,"sign.ins",174.8,670.9,80,9],[1,"sign.ins",432.9,670.9,80,9],[2,"ins.name",61.7,120.9,59.6,9],[2,"ins.name",61.7,172.2,59.6,9],[2,"ins.rrn",350.2,120.9,29.1,9],[2,"ins.rrn",350.2,172.2,29.1,9],[2,"ins.addr",61.7,189.2,59.6,9],[0,"ins.phone",410,148.5,140,9],[0,"ins.phone",446,229.4,100,9],[0,"acc.desc",152,194.5,400,8],[0,"acc.place",402,181.1,148,9]],"c":[[0,"notify.sms",110.3,117.3,273.7,1],[0,"kind.disease",153.7,160.0,157.3,1],[0,"kind.injury",315.7,321.7,157.3,1]]},{"id":"cardifins","names":["BNP파리바카디프손해","카디프손해","카디프손보"],"file":"form-cardifins.pdf","label":"BNP파리바카디프손해보험 보험금 청구서","bl":0,"f":[[0,"ins.rrn",380.5,145.5,176.8,9],[0,"ins.phone",124.8,181.2,133.2,9],[0,"ins.phone",96.5,448.7,118.5,9],[0,"ins.addr",96.5,484.7,444.2,9],[0,"ins.job",124.8,163.4,133.2,9],[0,"acc.place",124.8,271.4,432.5,9],[0,"acc.desc",124.8,289.2,432.5,9],[0,"bank.name",96.5,411.4,134.8,9],[0,"bank.no",295.2,411.4,134.5,9],[0,"bank.holder",479.5,411.4,77.8,9],[0,"ins.name",124.8,147,133,9],[0,"acc.yyyy",149.3,254.7,46,9,"R"],[0,"acc.mm",231.3,254.7,24,9,"R"],[0,"acc.dd",292,256.5,26,9,"R"],[0,"acc.diag",124.8,308.5,400,9],[0,"acc.hosp",236,342,160,8]],"c":[[0,"kind.injury",149.7,164.3,208.2,1],[0,"kind.disease",198.0,212.7,208.2,1],[0,"kind.traffic",264.7,279.3,208.5,1]]},{"id":"prudential","names":["푸르덴셜"],"file":"form-prudential.pdf","label":"푸르덴셜생명 보험금 청구서","bl":0,"f":[[0,"ins.name",134.2,319.9,74.8,9],[0,"ins.name",134.2,339.2,74.8,9],[0,"ins.rrn1",283.5,318.5,54.7,9,"R"],[0,"ins.rrn2",347.5,318.5,55.5,9],[0,"ins.rrn1",283.5,338.0,54.7,9,"R"],[0,"ins.rrn2",347.5,338.0,55.5,9],[0,"ins.phone",482.2,319.9,90.3,9],[0,"ins.phone",482.2,339.2,90.3,9],[0,"ins.job",283.5,362.2,119.5,9],[0,"acc.yyyy",138.9,221.3,28,9,"R"],[0,"acc.mm",177.0,221.3,30.5,9,"R"],[0,"acc.dd",217.5,221.3,30.5,9,"R"],[0,"acc.place",387.9,222.2,184.6,9],[0,"acc.hosp",403.8,175.2,153.0,9],[0,"bank.name",169.0,453.5,63.5,9],[0,"bank.no",276.3,453.5,146.6,9],[0,"w.yyyy",205.5,660.1,30.5,9,"R"],[0,"w.mm",245.3,660.1,49.6,9,"R"],[0,"w.dd",304.2,660.1,54.1,9,"R"],[0,"sign.ins",133.0,683.1,80,9],[2,"w.yyyy",433.9,730.9,30.5,9,"R"],[2,"w.mm",473.6,730.9,43.2,9,"R"],[2,"w.dd",526.0,730.9,35.8,9,"R"],[0,"ins.addr",218,430.4,350,8.5],[0,"rel",134.2,360.9,75,9]],"c":[[0,"cat.수술",98.7,107.3,147.0,1],[0,"cat.입원",139.7,148.7,146.8,1],[0,"cat.골절",181.3,190.3,146.8,1],[0,"cat.사망",222.0,230.7,147.0,1],[0,"cat.후유장해",262.7,271.7,146.8,1],[0,"cat.진단",360.3,369.3,146.8,1],[0,"kind.traffic",98.7,107.3,189.2,1],[0,"notify.sms",140.7,149.3,484.2,1],[0,"kind.disease",98.3,107.3,166.2,1]]},{"id":"fubon","names":["푸본현대","현대라이프"],"file":"form-fubon.pdf","label":"푸본현대생명 사고보험금 청구서","bl":0,"f":[[0,"ins.name",51.0,145.5,156.8,9],[0,"ins.name",51.0,203.0,156.8,9],[0,"ins.rrn",260.9,145.5,126.4,9],[0,"ins.rrn",260.9,203.0,126.4,9],[0,"ins.phone",425.1,145.5,147.2,9],[0,"ins.phone",436.8,161.2,135.4,9],[0,"ins.phone",425.1,203.0,147.2,9],[0,"ins.phone",78.2,218.7,494.1,9],[0,"ins.addr",95.0,250.4,477.3,9],[0,"ins.job",58.4,161.2,149.3,9],[0,"acc.yyyy",162.1,394.6,28,9,"R"],[0,"acc.mm",200.0,394.6,25.5,9,"R"],[0,"acc.dd",235.5,394.6,25.4,9,"R"],[0,"acc.place",393.4,395.0,178.8,9],[0,"acc.diag",126.3,440.9,446.0,9],[0,"bank.name",133.9,266.0,73.8,9],[0,"bank.no",249.9,266.0,137.4,9],[0,"bank.holder",421.8,266.0,150.5,9],[0,"w.yyyy",118.8,598.4,30.5,9,"R"],[0,"w.mm",159.3,598.4,55.2,9,"R"],[0,"w.dd",224.4,598.4,55.4,9,"R"],[0,"acc.desc",163,410.4,405,8],[0,"sign.ins",380,598.4,120,9,"C"]],"c":[[0,"kind.disease",102.3,111.0,329.2,1],[0,"kind.traffic",200.0,208.7,329.2,1],[0,"kind.injury",151.3,160.0,356.3,1],[0,"cat.후유장해",200.3,208.7,356.5,1],[0,"cat.진단",234.0,242.3,356.5,1],[0,"cat.입원",267.3,276.0,356.3,1],[0,"cat.실손",301.0,309.7,356.3,1],[0,"cat.수술",334.7,343.3,356.3,1],[0,"cat.골절",368.3,377.0,356.3,1],[0,"rel.self",102.3,111.0,227.3,1]]},{"id":"hanalife","names":["하나생명"],"file":"form-hanalife.pdf","label":"하나생명 보험금 청구서","bl":0,"f":[[0,"ins.name",110,197,185,9],[0,"ins.rrn",385,197,175,9],[0,"ins.phone",110,219.5,185,9],[0,"ins.job",385,219.5,175,8.5],[0,"ben.name",110,301,185,9],[0,"ben.rrn",385,301,175,9],[0,"ben.phone",110,326.5,185,9],[0,"ben.addr",110,402,450,8.5],[0,"bank.name",165,619.5,200,9],[0,"bank.holder",165,639.5,200,9],[0,"bank.no",165,658,200,9],[1,"acc.yy",139,272,12,8.5,"R"],[1,"acc.mm",154.5,272.0,26,8.5,"R"],[1,"acc.dd",190.1,272.0,18,8.5,"R"],[1,"acc.place",396,270.5,165,8.5],[1,"acc.desc",137,287.5,425,8],[1,"w.yy",119.1,627.7,32,9,"R"],[1,"w.mm",160.5,627.7,26,9,"R"],[1,"w.dd",194,627.7,26,9,"R"],[1,"sign.ins",420,600,110,9,"C"],[1,"rel",425,646,90,9]],"c":[[1,"cat.사망",114.7,122.3,157.5,1],[1,"cat.후유장해",150.0,157.7,157.5,1],[1,"cat.진단",185.3,193.0,157.5,1],[1,"cat.수술",220.3,228.0,157.5,1],[1,"cat.입원",255.3,263.0,157.5,1],[1,"cat.실손",290.0,297.7,157.5,1],[1,"cat.골절",325.3,333.0,157.5,1],[1,"kind.disease",114.7,122.3,210.2,1],[1,"kind.injury",114.7,122.3,227.2,1]]},{"id":"hanwhalife","names":["한화생명"],"file":"form-hanwhalife.pdf","label":"한화생명 보험금 청구서","bl":0,"f":[[0,"ins.name",82.8,124.9,27.8,9],[0,"ins.name",82.7,199.2,27.9,9],[0,"ins.rrn",301.2,124.9,271.3,9],[0,"ins.rrn",301.2,199.2,271.3,9],[0,"ins.phone",446.2,143.2,126.3,9],[0,"ins.phone",117.2,217.5,117.8,9],[0,"ins.job",117.2,143.2,117.8,9],[0,"acc.yyyy",212.4,381.7,28,9,"R"],[0,"acc.mm",249.7,381.7,40.1,9,"R"],[0,"acc.dd",299.1,381.7,40.1,9,"R"],[0,"acc.place",430.5,381.9,141.9,9],[0,"bank.name",152.1,272.9,83.4,9],[0,"bank.holder",269.2,272.9,75.4,9],[0,"w.yyyy",49.3,708.4,30.5,9,"R"],[0,"w.mm",90.6,708.4,35.2,9,"R"],[0,"w.dd",136.7,708.4,35.2,9,"R"],[0,"sign.ins",320.4,708.4,80,9],[2,"w.yyyy",426.5,762.9,30.5,9,"R"],[2,"w.mm",468.6,762.9,34.4,9,"R"],[2,"w.dd",514.7,762.9,34.4,9,"R"],[2,"sign.ins",186.6,716.0,80,9],[2,"sign.ins",186.6,667.1,80,9],[2,"sign.ins",186.6,692.5,80,9],[2,"sign.ins",457.0,689.4,80,9],[0,"ins.addr",82.7,236,350,8.5],[0,"acc.desc",218,402,370,8],[0,"acc.diag",190,440,120,8.5],[0,"rel",520,218,70,9],[0,"bank.no",388,272.9,180,9]],"c":[[0,"kind.disease",121.7,134.7,335.7,1],[0,"kind.injury",290.3,303.3,335.7,1],[0,"cat.사망",121.0,134.0,353.7,1],[0,"cat.후유장해",167.0,180.0,353.7,1],[0,"cat.진단",205.7,218.7,353.7,1],[0,"cat.수술",244.3,257.3,353.7,1],[0,"cat.입원",290.3,303.3,353.7,1],[0,"cat.실손",375.0,388.0,353.7,1]]},{"id":"hanwhains","names":["한화손해","한화손보"],"file":"form-hanwhains.pdf","label":"한화손해보험 보험금 청구서","bl":0,"f":[[0,"ins.name",97,94,190,9],[0,"ins.rrn",372,94,190,9],[0,"ins.phone",97,111,190,9],[0,"ins.job",372,111,190,9],[0,"ins.addr",97,128.6,470,9],[0,"acc.date",100,391,200,9],[0,"acc.place",373,391,190,9],[0,"acc.diag",392,409,170,9],[0,"acc.hosp",373,446,92,9],[0,"acc.desc",100,465,465,8.5],[0,"bank.name",138,593,150,9],[0,"bank.no",354,593,210,9],[0,"bank.holder",142,610,150,9],[0,"w.yyyy",119.5,672.7,34,9,"R"],[0,"w.mm",159.8,673.0,32,9,"R"],[0,"w.dd",201.8,673.0,26,9,"R"],[0,"sign.ins",440,670,90,9]],"c":[[0,"notify.sms",103.0,112.7,139.0,1],[0,"kind.traffic",128.7,137.7,330.3,1],[0,"kind.injury",191.0,200.7,330.0,1],[0,"kind.disease",261.7,270.7,330.3,1],[0,"cat.입원",114.7,124.0,347.8,1],[0,"cat.실손",180.0,189.7,347.7,1],[0,"cat.수술",246.0,255.0,348.0,1],[0,"cat.진단",311.3,321.0,347.7,1],[0,"cat.사망",377.0,386.3,347.8,1],[0,"cat.후유장해",442.3,452.0,347.7,1]]},{"id":"hyundai","names":["현대해상","현대하이카"],"file":"form-hyundai.pdf","label":"현대해상 보험금청구서","bl":0,"f":[[0,"ins.name",124,109,60,9],[0,"ins.rrn1",243,109,155,9,"S"],[0,"ins.rrn2",407,109,146,9,"S"],[0,"ins.job",122,137,56,7.5],[0,"ph.name",124,158,60,9],[0,"ph.rrn1",243,158,155,9,"S"],[0,"ph.rrn2",407,158,146,9,"S"],[0,"rcv.name",124,189,60,9],[0,"ins.ph1",243,189,68,9,"S"],[0,"ins.ph2",318,189,94,9,"S"],[0,"ins.ph3",420,189,94,9,"S"],[0,"acc.yyyy",93.4,302.1,44,9,"R"],[0,"acc.mm",140.3,301.8,52,9,"R"],[0,"acc.dd",210.0,302.0,36,9,"R"],[0,"dis.desc",105,369,188,7.5],[0,"inj.place",345,372,215,8],[0,"inj.desc",345,382,215,7],[0,"acc.hosp",272,423,230,9],[0,"bank.name",151,576,140,9],[0,"bank.holder",372,576,180,9],[0,"bank.no",165,601,370,9],[0,"w.yy",111.4,688.8,22,9,"R"],[0,"w.mm",141.1,688.8,26,9,"R"],[0,"w.dd",178.3,688.8,26,9,"R"],[0,"sign.ins",380,688,68,9,"C"]],"c":[[0,"rcv.ins",166,185,201,1],[0,"notify.sms",130.7,138.0,233.0,1],[0,"claim.first",141,158.5,264,1],[0,"kind.disease",120,135.6,321,1],[0,"kind.injury",192,210.6,321,1],[0,"kind.traffic",282.5,299.4,321,1],[0,"cat.입원",118,134,412,1],[0,"cat.실손",114,132.5,465,1],[0,"cat.입원",201,219,465,1],[0,"cat.진단",267,285.6,465,1],[0,"cat.수술",335.6,353,465,1],[0,"cat.후유장해",412.5,430.6,465,1],[0,"cat.사망",479,498,465,1]]},{"id":"hklife","names":["흥국생명"],"file":"form-hklife.pdf","label":"흥국생명 보험금 청구서","bl":0,"f":[[0,"ins.name",660,579,370,38],[0,"ins.birth",1400,579,300,36],[0,"ins.phone",2075,579,455,36],[0,"ins.job",660,661,370,34],[0,"ins.addr",1045,748,1480,32],[0,"ben.name",660,996,370,38],[0,"ins.birth",1400,996,300,36],[0,"ben.phone",2075,996,455,36],[0,"ins.job",660,1072,370,34],[0,"ben.addr",1045,1151,1480,32],[0,"bank.name",640,1323,380,36],[0,"bank.no",1300,1323,420,36],[0,"bank.holder",2090,1323,440,36],[0,"acc.yy",450,1734,70,36,"R"],[0,"acc.mm",560,1734,105,36,"R"],[0,"acc.dd",760,1734,100,36,"R"],[0,"acc.place",1500,1734,1000,34],[0,"acc.desc",420,1815,2100,32],[0,"acc.diag",420,1890,1000,36],[0,"w.yy",280,3060,120,40,"R"],[0,"w.mm",430,3060,108,40,"R"],[0,"w.dd",600,3060,108,40,"R"],[0,"sign.ins",1570,3060,280,40,"C"]],"c":[[0,"rel.self",655,690,873,1],[0,"kind.disease",438,472,1531,1],[0,"kind.injury",655,690,1531,1],[0,"kind.traffic",872,907,1531,1],[0,"cat.사망",438,472,1614,1],[0,"cat.후유장해",872,907,1614,1],[0,"cat.진단",1090,1124,1614,1],[0,"cat.입원",1269,1303,1614,1],[0,"cat.실손",1690,1724,1614,1],[0,"cat.수술",1600,1634,1614,1]],"ck":36},{"id":"hkfire","names":["흥국화재"],"file":"form-hkfire.pdf","label":"흥국화재 보험금청구서","bl":0,"f":[[0,"ins.name",171.2,186.5,87.5,9],[0,"ins.name",171.2,258.0,87.5,9],[0,"ins.rrn",342.2,186.5,223.8,9],[0,"ins.phone",465.2,210.4,100.8,9],[0,"ins.phone",465.2,258.0,100.8,9],[0,"ins.addr",171.2,233.9,394.8,9],[0,"ins.job",171.2,210.4,87.5,9],[0,"acc.mm",160.6,462.7,15.9,9,"R"],[0,"acc.dd",187.4,462.7,16.2,9,"R"],[0,"acc.place",360.2,462.9,205.8,9],[0,"acc.diag",360.2,517.9,205.8,9],[0,"bank.name",173.5,627.4,78.8,9],[0,"bank.no",303.8,627.4,148.5,9],[0,"w.yy",129.2,754.2,13.0,9,"R"],[0,"w.mm",154.2,754.2,11.9,9,"R"],[0,"w.dd",178.1,754.2,12.2,9,"R"],[0,"sign.ins",466.5,756.7,80,9],[2,"w.yy",117.0,757.2,15.7,9,"R"],[2,"w.mm",145.7,757.2,17.5,9,"R"],[2,"w.dd",176.2,757.2,20.8,9,"R"],[2,"sign.ins",435.2,777.2,80,9],[2,"sign.ins",435.2,737.2,80,9],[0,"acc.yy",135.1,462.7,14.5,9,"R"],[0,"rel",342,258,76,9],[0,"acc.desc",152,487,410,8],[0,"acc.hosp",150,513,130,9],[0,"bank.holder",530,627.4,38,8.5]],"c":[[0,"kind.disease",107.3,114.3,406.3,1],[0,"kind.injury",247.0,253.7,406.5,1],[0,"kind.traffic",433.0,440.0,406.3,1],[0,"cat.입원",107.3,114.3,431.3,1],[0,"cat.실손",139.7,146.7,431.3,1],[0,"cat.후유장해",232.0,239.0,431.3,1],[0,"cat.사망",417.7,424.7,431.3,1]]}]);
+function _insNorm(s){return String(s||"").toUpperCase().replace(/\(주\)|㈜|주식회사|\(.*?\)|\s/g,"")}
+function claimFormFor(insurer){var n=_insNorm(insurer);if(!n)return null;var best=null,bl=0;
+  CLAIM_FORMS.forEach(function(f){f.names.forEach(function(a){var b=_insNorm(a);if(!b)return;
+    if((n.indexOf(b)>-1||(n.length>=3&&b.indexOf(n)===0))&&b.length>bl){best=f;bl=b.length}})});return best}
+/* 화면에서 고른 값 → 양식 칸 이름별 값 */
+function claimValues(v){
+  var d=function(s){var m=String(s||"").match(/(\d{4})\D*(\d{1,2})\D*(\d{1,2})/);return m?{y:m[1],m:("0"+m[2]).slice(-2),d:("0"+m[3]).slice(-2)}:null};
+  var rrn=String(v.ins.rrn||"").replace(/[^0-9]/g,""),a=d(v.acc.date),w=d(v.today),o={},k={};
+  o["ins.name"]=v.ins.name;o["ins.rrn1"]=rrn.slice(0,6);o["ins.rrn2"]=rrn.slice(6);o["ins.rrn2a"]=rrn.slice(6,7);if(rrn.length>=7){var cc={"1":"19","2":"19","5":"19","6":"19","3":"20","4":"20","7":"20","8":"20","9":"18","0":"18"}[rrn.charAt(6)]||"19";o["ins.birth"]=cc+rrn.slice(0,2)+"."+rrn.slice(2,4)+"."+rrn.slice(4,6)}o["ins.rrn"]=rrn.length>6?rrn.slice(0,6)+"-"+rrn.slice(6):rrn;
+  o["ins.phone"]=v.ins.phone;var php=String(v.ins.phone||"").replace(/[^0-9]/g,"").match(/^(01\d|0\d{1,2})(\d{3,4})(\d{4})$/);if(php){o["ins.ph1"]=php[1];o["ins.ph2"]=php[2];o["ins.ph3"]=php[3]}o["ins.addr"]=v.ins.addr;o["ins.job"]=v.ins.job;
+  if(v.samePh){o["ph.name"]=o["ins.name"];o["ph.rrn1"]=o["ins.rrn1"];o["ph.rrn2"]=o["ins.rrn2"];o["ph.rrn"]=o["ins.rrn"]}
+  o["ben.name"]=v.ins.name;o["ben.rrn"]=o["ins.rrn"];o["ben.phone"]=v.ins.phone;o["ben.addr"]=v.ins.addr;o["rel"]="본인";
+  o["rcv.name"]=v.ins.name;o["rcv.phone"]=v.ins.phone;
+  if(a){o["acc.yyyy"]=a.y;o["acc.yy"]=a.y.slice(2);o["acc.mm"]=a.m;o["acc.dd"]=a.d;o["acc.date"]=a.y+"."+a.m+"."+a.d}
+  o["acc.place"]=v.acc.place;o["acc.desc"]=v.acc.desc;if(v.acc.kind==="질병")o["dis.desc"]=v.acc.desc;o["acc.hosp"]=v.acc.hospital;o["acc.diag"]=v.acc.diagnosis;
+  var inj=v.acc.kind!=="질병";
+  if(inj&&a){o["inj.yyyy"]=a.y;o["inj.mm"]=a.m;o["inj.dd"]=a.d;o["inj.place"]=v.acc.place;o["inj.desc"]=v.acc.desc}
+  o["bank.name"]=v.bank.name;o["bank.no"]=v.bank.no;o["bank.nod"]=String(v.bank.no||"").replace(/[^0-9]/g,"");o["bank.holder"]=v.bank.holder;
+  if(w){o["w.yyyy"]=w.y;o["w.yy"]=w.y.slice(2);o["w.mm"]=w.m;o["w.dd"]=w.d;o["w.date"]=w.y+"."+w.m+"."+w.d}
+  o["sign.ins"]=v.ins.name;o["sign.ben"]=v.ins.name;
+  k["notify.sms"]=1;k["claim.first"]=1;k["rel.self"]=1;k["rcv.ins"]=1;k["all.contracts"]=1;
+  if(v.acc.kind==="질병")k["kind.disease"]=1;else if(v.acc.kind==="교통상해"){k["kind.traffic"]=1;k["kind.accident"]=1;k["inj.traffic"]=1}else{k["kind.injury"]=1;k["kind.accident"]=1}
+  (v.cats||[]).forEach(function(c){k["cat."+c]=1});
+  return {o:o,k:k};
+}
+function _fitSize(font,text,size,maxW){var s=size;while(s>5.5&&font.widthOfTextAtSize(text,s)>maxW)s-=.5;return s}
+function _wrap(font,text,size,maxW){var out=[],line="";String(text).split("").forEach(function(ch){if(font.widthOfTextAtSize(line+ch,size)>maxW&&line){out.push(line);line=ch}else line+=ch});if(line)out.push(line);return out}
+/* 보험사 양식 PDF 위에 채우기 */
+async function claimFillForm(PDFLib,fontkit,fontBytes,formBytes,form,v){
+  var doc=await PDFLib.PDFDocument.load(formBytes,{ignoreEncryption:true});doc.registerFontkit(fontkit);
+  var font=await doc.embedFont(fontBytes,{subset:false}),pages=doc.getPages(),val=claimValues(v),ink=PDFLib.rgb(.05,.15,.55),bl=form.bl!=null?form.bl:7.6;
+  form.f.forEach(function(f){var t=val.o[f[1]];if(t==null||String(t).trim()==="")return;t=String(t).replace(/\s+/g," ").trim();
+    var pg=pages[f[0]],H=pg.getHeight(),size=f[5]||9,maxW=f[4];
+    if(f[8]){var m=f[8];pg.drawRectangle({x:m[0],y:H-m[1]-m[3],width:m[2],height:m[3],color:PDFLib.rgb(m[4]!=null?m[4]:1,m[5]!=null?m[5]:1,m[6]!=null?m[6]:1)})}
+    if(/\.desc$/.test(f[1])){var s=size;var lines=_wrap(font,t,s,maxW);while(lines.length>2&&s>6.5){s-=.5;lines=_wrap(font,t,s,maxW)}
+      lines.slice(0,2).forEach(function(l,i){pg.drawText(l,{x:f[2],y:H-f[3]-bl-(i*(s+1.5))+(lines.length>1&&!f[7]?3:0),size:s,font:font,color:ink})});return}
+    if(f[6]==="S"){var sl=f[7]||maxW/t.length;t.split("").forEach(function(ch,i){var cw=font.widthOfTextAtSize(ch,size);pg.drawText(ch,{x:f[2]+sl*(i+.5)-cw/2,y:H-f[3]-bl,size:size,font:font,color:ink})});return}
+    var sz=_fitSize(font,t,size,maxW),x=f[6]==="R"?f[2]+maxW-font.widthOfTextAtSize(t,sz):f[6]==="C"?f[2]+(maxW-font.widthOfTextAtSize(t,sz))/2:f[2];pg.drawText(t,{x:x,y:H-f[3]-bl,size:sz,font:font,color:ink})});
+  var ck=form.ck||9;form.c.forEach(function(c){if(!val.k[c[1]])return;var pg=pages[c[0]],H=pg.getHeight(),cx=(c[2]+c[3])/2,w=font.widthOfTextAtSize("V",ck);
+    var y=c[5]?(H-c[4]-(c[3]-c[2])/2-ck*.36):(H-c[4]-bl);pg.drawText("V",{x:cx-w/2,y:y,size:ck,font:font,color:PDFLib.rgb(.8,.05,.05)})});
+  return await doc.save();
+}
+/* 등록된 양식이 없는 보험사: 표준 항목 청구서 새로 만들기 */
+async function claimStdPdf(PDFLib,fontkit,fontBytes,v,items){
+  var doc=await PDFLib.PDFDocument.create();doc.registerFontkit(fontkit);
+  var font=await doc.embedFont(fontBytes,{subset:false}),pg=doc.addPage([595.28,841.89]),W=595.28,H=841.89,L=40,R=W-40,val=claimValues(v),o=val.o;
+  var ink=PDFLib.rgb(.1,.1,.12),mute=PDFLib.rgb(.42,.45,.5),line=PDFLib.rgb(.75,.78,.82),fill=PDFLib.rgb(.95,.96,.97),blue=PDFLib.rgb(.05,.15,.55);
+  var y=H-56;
+  pg.drawText("보험금 청구서",{x:L,y:y,size:22,font:font,color:ink});
+  pg.drawText((v.insurer||"")+" 제출용",{x:R-font.widthOfTextAtSize((v.insurer||"")+" 제출용",11),y:y+4,size:11,font:font,color:mute});
+  y-=18;pg.drawText("이 보험사 전용 양식이 앱에 등록되지 않아 표준 항목으로 작성했어요. 보험사 양식이 따로 필요하면 같은 내용으로 옮겨 적어 주세요.",{x:L,y:y,size:7.5,font:font,color:mute});
+  function sec(t){y-=26;pg.drawText(t,{x:L,y:y,size:11.5,font:font,color:ink});y-=8}
+  function row(cells){var h=24,x=L,tw=R-L;y-=h;cells.forEach(function(c){var w=tw*c[2];pg.drawRectangle({x:x,y:y,width:w*.3,height:h,color:fill,borderColor:line,borderWidth:.6});
+      pg.drawRectangle({x:x+w*.3,y:y,width:w*.7,height:h,borderColor:line,borderWidth:.6});
+      pg.drawText(c[0],{x:x+5,y:y+8.5,size:8.5,font:font,color:mute});var t=String(c[1]||"");
+      if(t){var s=_fitSize(font,t,9.5,w*.7-10);pg.drawText(t,{x:x+w*.3+5,y:y+8.5,size:s,font:font,color:blue})}x+=w})}
+  sec("1. 피보험자 (청구인)");
+  row([["성명",o["ins.name"],.5],["주민등록번호",o["ins.rrn"],.5]]);
+  row([["연락처",o["ins.phone"],.5],["직업",o["ins.job"],.5]]);
+  row([["주소",o["ins.addr"],1]]);
+  sec("2. 사고(발병) 내용");
+  row([["사고 유형",v.acc.kind,.5],["사고(발병)일",v.acc.date,.5]]);
+  row([["병원(진료과)",o["acc.hosp"],.5],["진단명",o["acc.diag"],.5]]);
+  row([["사고 장소",o["acc.place"],1]]);
+  var desc=_wrap(font,String(o["acc.desc"]||""),9.5,R-L-(R-L)*.3-10).slice(0,3);
+  y-=40;pg.drawRectangle({x:L,y:y,width:(R-L)*.3,height:40,color:fill,borderColor:line,borderWidth:.6});pg.drawRectangle({x:L+(R-L)*.3,y:y,width:(R-L)*.7,height:40,borderColor:line,borderWidth:.6});
+  pg.drawText("사고 경위",{x:L+5,y:y+24,size:8.5,font:font,color:mute});desc.forEach(function(l,i){pg.drawText(l,{x:L+(R-L)*.3+5,y:y+27-i*12,size:9.5,font:font,color:blue})});
+  sec("3. 청구 담보");
+  (items||[]).slice(0,10).forEach(function(it){row([["담보",[it.coverage,it.product].filter(Boolean).join(" · "),.7],["예상금액",it.estimate?Number(it.estimate).toLocaleString("ko-KR")+"원":"심사 후 결정",.3]])});
+  if(!(items||[]).length)row([["담보","보험사 심사로 지급 가능한 모든 담보",1]]);
+  sec("4. 보험금 수령 계좌");
+  row([["은행",o["bank.name"],.3],["계좌번호",o["bank.no"],.4],["예금주",o["bank.holder"],.3]]);
+  sec("5. 확인");
+  y-=14;["본인은 보험금 청구를 위한 개인(신용)정보의 수집·이용·조회·제공 및 민감정보·고유식별정보 처리에 관한","보험사 동의서 내용을 확인하였습니다. (보험사 동의서는 별도로 작성해 주세요)"].forEach(function(t){pg.drawText(t,{x:L,y:y,size:8.5,font:font,color:ink});y-=13});
+  y-=18;var wd=o["w.yyyy"]?o["w.yyyy"]+"년 "+o["w.mm"]+"월 "+o["w.dd"]+"일":"";pg.drawText("작성일  "+wd,{x:L,y:y,size:10,font:font,color:ink});
+  pg.drawText("피보험자(청구인)  "+(o["ins.name"]||"")+"                (서명)",{x:R-260,y:y,size:10,font:font,color:ink});
+  y-=30;pg.drawText("※ 보험사기(고의사고, 허위사고, 피해과장, 허위입원·진단 등)는 범죄이며 보험사기방지특별법에 의해 처벌될 수 있습니다.",{x:L,y:y,size:7.5,font:font,color:mute});
+  return await doc.save();
+}
+/* ===== 보험금 청구 도우미: 홈에서 오른쪽으로 밀면 열림 ===== */
+var PDFLIB_JS="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js",FONTKIT_JS="https://cdn.jsdelivr.net/npm/@pdf-lib/fontkit@1.1.1/dist/fontkit.umd.min.js",
+    KFONT_URL="https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/nanumgothic/NanumGothic-Regular.ttf";
+var _pdfLibP=null,_kfontP=null;
+function ensurePdfLib(){if(window.PDFLib&&window.fontkit)return Promise.resolve();
+  if(!_pdfLibP)_pdfLibP=Promise.all([loadScript(PDFLIB_JS),loadScript(FONTKIT_JS)]).catch(function(e){_pdfLibP=null;throw e});return _pdfLibP}
+function koreanFont(){if(!_kfontP)_kfontP=fetch(KFONT_URL).then(function(r){if(!r.ok)throw new Error("font");return r.arrayBuffer()}).catch(function(e){_kfontP=null;throw e});return _kfontP}
+var CL=null;
+function clReset(){CL={cust:null,batches:[],seq:0,judge:null,picked:{},busy:false}}
+clReset();
+function openClaim(){go("claim");renderClaim()}
+function closeClaim(){go("today")}
+/* 스와이프: 홈에서 오른쪽으로 → 청구, 청구 화면에서 왼쪽으로 → 홈 */
+(function(){var sx=0,sy=0,st=0,on=false;
+  document.addEventListener("touchstart",function(e){if(e.touches.length!==1||overlaysOpen()){on=false;return}var a=$("#v-today").classList.contains("active"),b=$("#v-claim").classList.contains("active");
+    if(!a&&!b){on=false;return}var tg=e.target;if(tg.closest&&tg.closest("input,textarea,select,.leaflet-container"))return on=false;
+    sx=e.touches[0].clientX;sy=e.touches[0].clientY;st=Date.now();on=true},{passive:true});
+  document.addEventListener("touchend",function(e){if(!on)return;on=false;var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+    if(Date.now()-st>700||Math.abs(dy)>60||Math.abs(dx)<80||Math.abs(dx)<Math.abs(dy)*1.6)return;
+    if(dx>0&&$("#v-today").classList.contains("active"))openClaim();
+    else if(dx<0&&$("#v-claim").classList.contains("active"))closeClaim()},{passive:true})})();
+
+function clCount(kind,st){return CL.batches.filter(function(b){return b.kind===kind&&(!st||b.st===st)}).length}
+function renderClaim(){
+  var c=CL.cust,box=$("#cl-body");if(!box)return;
+  var html='<div class="cl-card"><div class="cl-step"><span class="cl-no">1</span><b>고객 고르기</b><span class="cl-opt">선택</span></div>'+
+    '<input class="search cl-in" id="cl-cust" list="cl-names" placeholder="고객 이름으로 찾기" autocomplete="off" value="'+esc(c?c.name:"")+'"><datalist id="cl-names">'+
+    customers.map(function(g){return '<option value="'+esc(g.name)+'">'}).join("")+'</datalist>'+
+    (c?'<div class="cl-cust">'+esc(c.name)+(c.birth?' · '+esc(c.birth):'')+(c.phone?' · '+esc(c.phone):'')+'</div>':'<div class="cl-hint">고르면 청구서에 이름·주민번호·연락처·주소가 채워져요</div>')+'</div>';
+  html+=clDropHTML("coverage","2","보장분석 올리기","보장분석 PDF나 사진");
+  html+=clDropHTML("docs","3","청구서류 올리기","진단서·영수증·세부내역서·입퇴원확인서 등 PDF나 사진");
+  var pend=CL.batches.some(function(b){return b.st==="wait"||b.st==="run"}),dn=clCount("docs","ok"),cv=clCount("coverage","ok");
+  html+='<div class="cl-card"><div class="cl-step"><span class="cl-no">4</span><b>청구할 수 있는 내용 찾기</b></div>'+
+    '<textarea class="cl-in cl-memo" id="cl-memo" rows="2" placeholder="참고할 내용 (선택) · 예: 계단에서 넘어져 다침, 실손은 2세대">'+esc(CL.memo||"")+'</textarea>'+
+    '<button type="button" class="cl-go" id="cl-go" onclick="clJudge()"'+((pend||!dn||!cv||CL.busy)?' disabled':'')+'>'+
+    (CL.busy?'<span class="spin-s"></span>찾는 중이에요 · 30초쯤 걸려요':pend?'서류를 읽는 중이에요…':(!cv?'보장분석을 먼저 올려 주세요':(!dn?'청구서류를 올려 주세요':'청구할 수 있는 내용 찾기')))+'</button>'+
+    '<div class="cl-note">올린 서류는 분석에만 쓰고 저장하지 않아요. 분석을 위해 Anthropic(Claude)으로 전송돼요.</div></div>';
+  html+='<div id="cl-result">'+(CL.judge?clResultHTML():'')+'</div>';
+  box.innerHTML=html;
+  $("#cl-cust").addEventListener("change",clPickCust);$("#cl-memo").addEventListener("input",function(){CL.memo=this.value});
+  ["coverage","docs"].forEach(function(k){var f=$("#cl-file-"+k);if(f)f.addEventListener("change",function(){clAddFiles(k,this.files);this.value=""})});
+  if(CL.judge)clBindResult();
+}
+function clDropHTML(kind,no,title,sub){
+  var bs=CL.batches.filter(function(b){return b.kind===kind});
+  return '<div class="cl-card"><div class="cl-step"><span class="cl-no">'+no+'</span><b>'+title+'</b></div>'+
+    '<label class="cl-drop" for="cl-file-'+kind+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>'+
+    '<span><b>파일 고르기</b><br>'+sub+' · 사진은 10장씩 나눠서 올려요</span></label>'+
+    '<input type="file" id="cl-file-'+kind+'" accept="application/pdf,image/*" multiple hidden>'+
+    (bs.length?'<ul class="cl-list">'+bs.map(function(b){
+      var s=b.st==="ok"?'<span class="cl-ok">읽음</span>':b.st==="err"?'<button type="button" class="cl-retry" onclick="clRetry('+b.id+')">다시 시도</button>':'<span class="cl-run"><span class="spin-s"></span>'+(b.st==="run"?"읽는 중":"대기")+'</span>';
+      return '<li><span class="cl-lab">'+esc(b.label)+(b.err?'<em>'+esc(b.err)+'</em>':'')+'</span>'+s+'<button type="button" class="cl-del" onclick="clDel('+b.id+')" aria-label="'+esc(b.label)+' 빼기">'+CLOSE_SVG+'</button></li>'}).join("")+'</ul>':'')+'</div>';
+}
+function clPickCust(){var v=this.value.trim(),g=customers.filter(function(x){return x.name===v})[0]||null;CL.cust=g;
+  if(CL.fv)["clf-name","clf-rrn","clf-phone","clf-job","clf-addr","clf-holder"].forEach(function(k){delete CL.fv[k]});renderClaim()}
+function fileB64(file){return new Promise(function(ok,no){var r=new FileReader();r.onload=function(){ok(String(r.result).split(",")[1])};r.onerror=function(){no(new Error("read"))};r.readAsDataURL(file)})}
+function clAddFiles(kind,list){
+  var files=[].slice.call(list||[]);if(!files.length)return;
+  var imgs=files.filter(function(f){return /^image\//.test(f.type)||/\.(jpe?g|png|heic|heif|webp)$/i.test(f.name)}),pdfs=files.filter(function(f){return f.type==="application/pdf"||/\.pdf$/i.test(f.name)});
+  var other=files.length-imgs.length-pdfs.length;if(other)toast(other+"개는 PDF나 사진이 아니라서 뺐어요");
+  var jobs=[];
+  pdfs.forEach(function(f){jobs.push(clSplitPdf(kind,f))});
+  for(var i=0;i<imgs.length;i+=10){(function(group,from){jobs.push(Promise.resolve().then(function(){
+    var b={id:++CL.seq,kind:kind,label:"사진 "+(from+1)+"~"+(from+group.length)+"장",st:"wait",parts:null,files:group};CL.batches.push(b);renderClaim();
+    return Promise.all(group.map(function(f){return prepImage(f).then(function(d){return {mime:"image/jpeg",b64:d}})})).then(function(p){b.parts=p}).catch(function(){b.st="err";b.err="사진을 열지 못했어요"})}))})(imgs.slice(i,i+10),i)}
+  Promise.all(jobs).then(function(){renderClaim();clPump()});
+}
+/* PDF는 10쪽씩 잘라서 보냄 */
+function clSplitPdf(kind,file){
+  var b0={id:++CL.seq,kind:kind,label:file.name,st:"wait",parts:null};CL.batches.push(b0);renderClaim();
+  return ensurePdfLib().then(function(){return file.arrayBuffer()}).then(function(buf){return PDFLib.PDFDocument.load(buf,{ignoreEncryption:true}).then(function(src){
+    var n=src.getPageCount();if(n<=10)return fileB64(file).then(function(d){b0.parts=[{mime:"application/pdf",b64:d}];b0.label=file.name+" ("+n+"쪽)"});
+    CL.batches.splice(CL.batches.indexOf(b0),1);var tasks=[];
+    for(var s=0;s<n;s+=10){(function(s){var b={id:++CL.seq,kind:kind,label:file.name+" "+(s+1)+"~"+Math.min(n,s+10)+"쪽",st:"wait",parts:null};CL.batches.push(b);
+      tasks.push(PDFLib.PDFDocument.create().then(function(out){var idx=[];for(var i=s;i<Math.min(n,s+10);i++)idx.push(i);
+        return out.copyPages(src,idx).then(function(pp){pp.forEach(function(p){out.addPage(p)});return out.saveAsBase64()})}).then(function(d){b.parts=[{mime:"application/pdf",b64:d}]}).catch(function(){b.st="err";b.err="PDF를 나누지 못했어요"}))})(s)}
+    return Promise.all(tasks)})}).catch(function(){
+      return fileB64(file).then(function(d){b0.parts=[{mime:"application/pdf",b64:d}]}).catch(function(){b0.st="err";b0.err="PDF를 열지 못했어요"})});
+}
+function clPump(){
+  var run=CL.batches.filter(function(b){return b.st==="run"}).length;
+  CL.batches.forEach(function(b){if(run>=2||b.st!=="wait"||!b.parts)return;run++;b.st="run";b.err="";
+    var size=b.parts.reduce(function(s,p){return s+p.b64.length},0);
+    if(size>36e6){b.st="err";b.err="파일이 너무 커요 · 사진으로 찍어 올려 주세요";return}
+    server("apiClaimRead",getToken(),b.kind,b.parts).then(function(res){
+      if(res&&res.ok){b.st="ok";b.data=res.data;b.parts=null}else{b.st="err";b.err=(res&&res.msg)||"읽지 못했어요";if(/알 수 없는 요청/.test(b.err))b.err="서버를 새 버전으로 배포해야 해요"}
+    }).catch(function(e){b.st="err";b.err="연결이 끊겼어요 · "+netErr(e)}).then(function(){renderClaim();clPump()})});
+  renderClaim();
+}
+function clRetry(id){var b=CL.batches.filter(function(x){return x.id===id})[0];if(!b)return;if(!b.parts){toast("파일을 다시 골라 주세요");clDel(id);return}b.st="wait";clPump()}
+function clDel(id){CL.batches=CL.batches.filter(function(x){return x.id!==id});renderClaim()}
+function clJudge(){
+  var cov=[],docs=[];CL.batches.forEach(function(b){if(b.st!=="ok"||!b.data)return;if(b.kind==="coverage")cov=cov.concat(b.data.contracts||[]);else docs.push(b.data)});
+  var c=CL.cust;CL.busy=true;renderClaim();
+  server("apiClaimJudge",getToken(),{customer:c?{name:c.name,birth:c.birth||""}:{},coverage:cov,docs:docs,memo:CL.memo||""}).then(function(res){
+    CL.busy=false;if(!res||!res.ok){toast((res&&res.msg)||"찾지 못했어요");renderClaim();return}
+    CL.judge=res.data||{};CL.picked={};CL.fv={};(CL.judge.insurers||[]).forEach(function(ins,i){(ins.items||[]).forEach(function(it,j){CL.picked[i+"-"+j]=it.confidence!=="낮음"})});
+    var a=CL.judge.accident||{};CL.acc={kind:/교통/.test(a.kind)?"교통상해":/상해|재해/.test(a.kind)?"상해":"질병",date:a.date||"",place:a.place||"",desc:a.desc||"",hospital:a.hospital||"",diagnosis:a.diagnosis||""};
+    renderClaim();setTimeout(function(){var r=$("#cl-result");if(r)r.scrollIntoView({behavior:"smooth",block:"start"})},60);
+  }).catch(function(e){CL.busy=false;toast("찾지 못했어요 · "+netErr(e));renderClaim()});
+}
+function clV(id,v){return (CL.fv&&CL.fv[id]!=null)?CL.fv[id]:(v||"")}
+function clFv(id,v){return '<input class="cl-in" id="'+id+'" value="'+esc(clV(id,v))+'">'}
+function clResultHTML(){
+  var j=CL.judge,a=CL.acc||{},c=CL.cust||{},ins=j.insurers||[];
+  var h='<div class="cl-card"><div class="cl-step"><span class="cl-no">5</span><b>찾은 청구 내용</b></div>';
+  if(!ins.length)h+='<div class="cl-empty">보장분석에 있는 담보 중 이번 서류로 청구할 만한 것을 찾지 못했어요.</div>';
+  ins.forEach(function(s,i){
+    h+='<div class="cl-ins"><div class="cl-ins-h"><b>'+esc(s.insurer||"보험사 미확인")+'</b>'+(claimFormFor(s.insurer)?'<span class="cl-tag">전용 양식</span>':'<span class="cl-tag gray">표준 양식</span>')+'</div>';
+    (s.items||[]).forEach(function(it,j2){var k=i+"-"+j2;
+      h+='<label class="cl-item"><input type="checkbox" data-k="'+k+'"'+(CL.picked[k]?' checked':'')+'><span><b>'+esc(it.coverage||"")+'</b>'+
+        '<span class="cl-amt">'+(it.estimate?won(it.estimate):'금액은 심사 후 결정')+' · 가능성 '+esc(it.confidence||"보통")+'</span>'+
+        '<span class="cl-basis">'+esc(it.basis||"")+(it.product?' · '+esc(it.product):'')+'</span></span></label>'});
+    if((s.needDocs||[]).length)h+='<div class="cl-need"><b>더 필요한 서류</b>'+s.needDocs.map(esc).join(", ")+'</div>';
+    h+='<button type="button" class="cl-make" onclick="clMake('+i+')">'+esc(s.insurer||"")+' 청구서 만들기</button></div>'});
+  if((j.notes||[]).length)h+='<div class="cl-need warn"><b>확인할 점</b>'+j.notes.map(esc).join("<br>")+'</div>';
+  h+='</div>';
+  h+='<div class="cl-card"><div class="cl-step"><span class="cl-no">6</span><b>청구서에 들어갈 내용</b></div><div class="cl-grid">'+
+    '<label>사고 유형<select class="cl-in" id="clf-kind">'+["질병","상해","교통상해"].map(function(k){return '<option'+(clV("clf-kind",a.kind)===k?' selected':'')+'>'+k+'</option>'}).join("")+'</select></label>'+
+    '<label>사고(발병)일<input class="cl-in" id="clf-date" type="date" value="'+esc(clV("clf-date",a.date))+'"></label>'+
+    '<label class="w2">병원(진료과)'+clFv("clf-hosp",a.hospital)+'</label><label class="w2">진단명'+clFv("clf-diag",a.diagnosis)+'</label>'+
+    '<label class="w2">사고 장소'+clFv("clf-place",a.place)+'</label>'+
+    '<label class="w2">사고 경위<textarea class="cl-in" id="clf-desc" rows="2">'+esc(clV("clf-desc",a.desc))+'</textarea></label>'+
+    '<label>피보험자'+clFv("clf-name",c.name)+'</label><label>주민번호'+clFv("clf-rrn",c.jumin?fmtJumin(c.jumin):"")+'</label>'+
+    '<label>연락처'+clFv("clf-phone",c.phone)+'</label><label>직업'+clFv("clf-job",[c.company,c.position].filter(Boolean).join(" "))+'</label>'+
+    '<label class="w2">주소'+clFv("clf-addr",c.addr)+'</label>'+
+    '<label>은행'+clFv("clf-bank","")+'</label><label>계좌번호<input class="cl-in" id="clf-acct" inputmode="numeric" autocomplete="off" value="'+esc(clV("clf-acct",""))+'"></label>'+
+    '<label>예금주'+clFv("clf-holder",c.name)+'</label>'+
+    '<label class="cl-chk"><input type="checkbox" id="clf-same" checked>계약자도 같은 분이에요</label></div>'+
+    '<div class="cl-note">계좌번호는 청구서를 만들 때만 쓰고 저장하지 않아요. 서명은 고객이 직접 해야 해요.</div></div>';
+  return h;
+}
+function clBindResult(){document.querySelectorAll("#cl-result .cl-item input").forEach(function(ck){ck.addEventListener("change",function(){CL.picked[ck.dataset.k]=ck.checked})});
+  CL.fv=CL.fv||{};document.querySelectorAll("#cl-result .cl-in").forEach(function(el){el.addEventListener("input",function(){CL.fv[el.id]=el.value});el.addEventListener("change",function(){CL.fv[el.id]=el.value})});
+  /* 주민번호는 화면에서 뒷자리를 가리고, 누르면 고칠 수 있게 보여 줌 */
+  var rr=$("#clf-rrn");if(rr){var mk=function(s){var d=String(s).replace(/[^0-9]/g,"");return d.length>7?d.slice(0,6)+"-"+d.charAt(6)+"******":s};
+    rr.dataset.real=rr.value;rr.value=mk(rr.value);rr.setAttribute("inputmode","numeric");
+    rr.addEventListener("focus",function(){rr.value=rr.dataset.real});rr.addEventListener("input",function(){rr.dataset.real=rr.value});
+    rr.addEventListener("blur",function(){rr.dataset.real=rr.value;rr.value=mk(rr.value)})}}
+var CAT_MAP={"실손":"실손","통원":"실손","입원일당":"입원","입원":"입원","진단":"진단","수술":"수술","후유장해":"후유장해","장해":"후유장해","사망":"사망","골절":"골절"};
+function clMake(i){
+  var s=(CL.judge.insurers||[])[i];if(!s)return;
+  var items=(s.items||[]).filter(function(it,j){return CL.picked[i+"-"+j]});
+  var g=function(id){var e=$("#"+id);return e?e.value.trim():""};
+  var v={insurer:s.insurer,ins:{name:g("clf-name"),rrn:($("#clf-rrn").dataset.real!=null?$("#clf-rrn").dataset.real:g("clf-rrn")),phone:g("clf-phone"),addr:g("clf-addr"),job:g("clf-job")},samePh:$("#clf-same").checked,
+    acc:{kind:g("clf-kind"),date:g("clf-date"),place:g("clf-place"),desc:g("clf-desc"),hospital:g("clf-hosp"),diagnosis:g("clf-diag")},
+    cats:items.map(function(it){return CAT_MAP[it.category]||""}).filter(Boolean),bank:{name:g("clf-bank"),no:g("clf-acct"),holder:g("clf-holder")},today:todayStr()};
+  var form=claimFormFor(s.insurer);showLoader(true);$("#loader-text").textContent="청구서를 만드는 중이에요…";
+  ensurePdfLib().then(function(){return Promise.all([koreanFont(),form?fetch(form.file).then(function(r){if(!r.ok)throw new Error("form");return r.arrayBuffer()}).catch(function(){return null}):null])}).then(function(r){
+    if(form&&!r[1]){form=null;toast("보험사 양식을 불러오지 못해 표준 양식으로 만들어요")}
+    return form?claimFillForm(PDFLib,fontkit,r[0],r[1],form,v):claimStdPdf(PDFLib,fontkit,r[0],v,items)}).then(function(bytes){
+    showLoader(false);clShowPdf(bytes,(s.insurer||"보험사")+"_보험금청구서_"+(v.ins.name||"고객")+".pdf",form?form.label:(s.insurer||"")+" 표준 항목 청구서")}).catch(function(e){showLoader(false);toast("청구서를 만들지 못했어요 · "+netErr(e))});
+}
+var _clUrl=null;
+function clShowPdf(bytes,name,title){
+  if(_clUrl)URL.revokeObjectURL(_clUrl);var blob=new Blob([bytes],{type:"application/pdf"});_clUrl=URL.createObjectURL(blob);CL.lastPdf={blob:blob,name:name};
+  var canShare=!!(navigator.canShare&&navigator.canShare({files:[new File([blob],name,{type:"application/pdf"})]}));
+  $("#detail-sheet").innerHTML='<div class="sheet-head"><div class="grab"></div><div class="sh-row"><div class="sh-t"><h2 id="dt-title">청구서가 준비됐어요</h2><div class="mg-sub">'+esc(title)+' · 내용을 확인하고 고객 서명을 받아 제출해 주세요</div></div>'+CLOSE_BTN+'</div></div>'+
+    '<div class="cl-pdf"><a class="cl-btn pri" href="'+_clUrl+'" download="'+esc(name)+'">PDF 내려받기</a>'+
+    '<button type="button" class="cl-btn" onclick="clPrint()">인쇄하기</button>'+(canShare?'<button type="button" class="cl-btn" onclick="clShare()">카톡 등으로 보내기</button>':'')+
+    '<iframe class="cl-frame" src="'+_clUrl+'" title="청구서 미리보기"></iframe><div class="cl-note">미리보기가 안 보이면 ‘PDF 내려받기’로 열어 보세요.</div></div>';
+  $("#detail-sheet").setAttribute("aria-labelledby","dt-title");openSheet("#detail-scrim");
+}
+function clPrint(){var f=document.querySelector(".cl-frame");try{if(f&&f.contentWindow){f.contentWindow.focus();f.contentWindow.print();return}}catch(e){}window.open(_clUrl,"_blank")}
+function clShare(){if(!CL.lastPdf)return;var f=new File([CL.lastPdf.blob],CL.lastPdf.name,{type:"application/pdf"});navigator.share({files:[f],title:CL.lastPdf.name}).catch(function(){})}
+
 (function(){var t=getToken();if(!t){return}var u0=peekUser();if(u0){enterApp(u0);return}   /* 저장된 목록이 있으면 바로 열고, 세션 확인은 목록을 새로 받을 때 함께 됨 */
   heritageLoader(true);server("apiMe",t).then(function(res){if(res.ok)enterApp(res.user);else heritageLoader(false)}).catch(function(){var u=peekUser();if(u)enterApp(u);else heritageLoader(false)})})();
 </script>
