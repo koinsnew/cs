@@ -759,7 +759,7 @@
     <div id="grp-person">
       <div class="scan"><button type="button" class="scan-btn" id="scan-btn" onclick="scanPick()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2.5h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg>명함 사진으로 채우기</button><input type="file" id="scan-file" accept="image/*" hidden><div class="scan-msg" id="scan-msg" role="status" aria-live="polite"></div></div>
       <div class="field"><label for="f-name">이름 *</label><input id="f-name" placeholder="홍길동"></div>
-      <div class="field"><label for="f-jumin">주민번호 <span class="hint">· 입력하면 생년월일 자동</span></label><input id="f-jumin" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="900101-1234567" data-lpignore="true" data-1p-ignore="true"></div>
+      <div class="field"><label for="f-jumin">주민번호 <span class="hint">· 앞 7자리만 적어도 돼요 · 생년월일 자동</span></label><input id="f-jumin" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="900101-1234567" data-lpignore="true" data-1p-ignore="true"></div>
       <div class="field"><label for="f-phone">연락처 *</label><input id="f-phone" placeholder="010-0000-0000" inputmode="tel"></div>
       <div class="field"><label for="f-birth">생년월일</label><input id="f-birth" type="date"></div>
       <div class="field"><label for="f-renew">상령일 <span class="hint">· 생일 +6개월 자동 계산, 수정 불가</span></label><input id="f-renew" class="locked" readonly placeholder="생년월일 입력 시 자동"></div>
@@ -1793,7 +1793,7 @@ function openContractForm(person,contract){formDirty=false;resetFormNotes();
 function payTxt(v){v=String(v||"").trim();return /^\d+$/.test(v)?v+"년납":(/년$/.test(v)?v+"납":v)}
 function fmtJumin(v){var d=String(v||"").replace(/[^0-9]/g,"").slice(0,13);return d.length>6?d.slice(0,6)+"-"+d.slice(6):d}
 function maskJumin(v){var d=String(v||"").replace(/[^0-9]/g,"");return d.length>=7?d.slice(0,6)+"-"+d.charAt(6)+"******":fmtJumin(d)}
-function juminOk(){var d=$("#f-jumin").value.replace(/[^0-9]/g,"");return !d||d.length===13}
+function juminOk(){var d=$("#f-jumin").value.replace(/[^0-9]/g,"");return !d||d.length===7||d.length===13}   // 앞 6자리+뒤 첫자리만 적어도 저장
 function juminBirth(v){var d=String(v||"").replace(/[^0-9]/g,"");if(d.length<7)return "";var g=+d.charAt(6),yy=+d.slice(0,2),mo=+d.slice(2,4),dd=+d.slice(4,6);if(mo<1||mo>12||dd<1||dd>31)return "";
   var c=(g===3||g===4||g===7||g===8)?2000:(g===1||g===2||g===5||g===6)?1900:(g===9||g===0)?1800:null;if(c==null)return "";return (c+yy)+"-"+d.slice(2,4)+"-"+d.slice(4,6)}
 function kvJumin(g){if(!g.jumin)return "";return '<div class="kv"><span class="k">주민번호</span><span class="v"><span class="num" id="jm-v" data-full="0">'+esc(maskJumin(g.jumin))+'</span><button type="button" class="jm-show" onclick="toggleJumin('+g.id+',this)" aria-pressed="false">보기</button></span></div>'}
@@ -1881,7 +1881,7 @@ function editPerson(id){var g=findPerson(id);if(!g)return;closeDetail();openPers
 function saveForm(){
   if(formMode==="person"){
     var pn=$("#f-name").value.trim();if(!pn){fieldErr("f-name","이름을 적어 주세요");return}
-    if(!juminOk()){fieldErr("f-jumin","주민번호 13자리를 모두 적어 주세요");return}
+    if(!juminOk()){fieldErr("f-jumin","주민번호는 앞 6자리와 뒤 첫자리(7자리) 또는 13자리 전부를 적어 주세요");return}
     var paddr=$("#f-addr").value.trim();
     var pwork=$("#f-workaddr").value.trim();
     var p={"이름":pn,"연락처":$("#f-phone").value.trim(),"생년월일":$("#f-birth").value.trim(),"주소":paddr,"가족관계":getFamily(),"상령일":$("#f-renew").value,"최근접촉일":$("#f-lastcontact").value,
@@ -1897,7 +1897,7 @@ function saveForm(){
   if(formMode==="new"){
     var name=$("#f-name").value.trim(),phone=$("#f-phone").value.trim();
     if(!name){fieldErr("f-name","이름을 적어 주세요");return}
-    if(!juminOk()){fieldErr("f-jumin","주민번호 13자리를 모두 적어 주세요");return}
+    if(!juminOk()){fieldErr("f-jumin","주민번호는 앞 6자리와 뒤 첫자리(7자리) 또는 13자리 전부를 적어 주세요");return}
     if(String(phone).replace(/[^0-9]/g,"").length<9){fieldErr("f-phone","연락처를 끝까지 적어 주세요 (예: 010-1234-5678)");return}
     var addr=$("#f-addr").value.trim();
     var nwork=$("#f-workaddr").value.trim();
@@ -2253,12 +2253,13 @@ function ptGo(fromV,toV,dir,done){if(_noMotion||!$("#v-"+fromV).classList.contai
 function clCount(kind,st){return CL.batches.filter(function(b){return b.kind===kind&&(!st||b.st===st)}).length}
 function renderClaim(){
   var c=CL.cust,box=$("#cl-body");if(!box)return;
-  var html=clKeyHTML()+'<div class="cl-card"><div class="cl-step"><span class="cl-no">1</span><b>고객 선택</b><span class="cl-opt">생략 가능</span></div>'+
+  var keyH=clKeyHTML(),html='<div class="cl-card"><div class="cl-step"><span class="cl-no">1</span><b>고객 선택</b><span class="cl-opt">생략 가능</span></div>'+
     (c?'<div class="cl-picked" role="status"><span class="cl-pk-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>'+
       '<span class="cl-pk-tx"><b>'+esc(c.name)+'</b><span>'+esc([c.birth,c.phone].filter(Boolean).join(' · ')||'선택됨')+'</span></span>'+
       '<button type="button" class="cl-pk-x" onclick="clUnpick()">바꾸기</button></div><div class="cl-hint">청구서에 이름·주민번호·연락처·주소가 채워져요</div>':
      '<div class="cl-ac"><input class="search cl-in" id="cl-cust" type="search" lang="ko" inputmode="text" enterkeyhint="search" placeholder="이름 또는 초성 (예: ㅎㄱㄷ)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="cl-sug" aria-autocomplete="list">'+
      '<ul class="cl-sug" id="cl-sug" role="listbox" hidden></ul></div><div class="cl-hint">선택하면 청구서에 이름·주민번호·연락처·주소가 채워져요</div>')+'</div>';
+  var custH=html;html='';
   html+=clDropHTML("coverage","2","보장분석 올리기","보장분석 PDF나 사진");
   html+=clDropHTML("docs","3","청구서류 올리기","진단서·영수증·세부내역서·입퇴원확인서 등 PDF나 사진");
   var pend=CL.batches.some(function(b){return b.st==="wait"||b.st==="run"}),dn=clCount("docs","ok"),cv=clCount("coverage","ok");
@@ -2268,8 +2269,15 @@ function renderClaim(){
     (CL.busy?'<span class="spin-s"></span>찾는 중이에요 · 30초쯤 걸려요':pend?'서류를 읽는 중이에요…':(!cv?'보장분석을 먼저 올려 주세요':(!dn?'청구서류를 올려 주세요':'청구할 수 있는 내용 찾기')))+'</button>'+
     '<div class="cl-note">올린 서류는 분석에만 쓰고 저장하지 않아요. 분석을 위해 Anthropic(Claude)으로 전송돼요.</div></div>';
   html+='<div id="cl-result">'+(CL.judge?clResultHTML():'')+'</div>';
-  box.innerHTML=html;
-  clBindCust();$("#cl-memo").addEventListener("input",function(){CL.memo=this.value});
+  /* 화면을 새로 그려도 고객 검색칸은 건드리지 않음 (누르자마자 서버 응답으로 다시 그려져 키보드가 닫히던 문제) */
+  if(!$("#cl-custbox")){box.innerHTML='<div id="cl-keybox"></div><div id="cl-custbox"></div><div id="cl-restbox"></div>';CL._custKey=null}
+  var ae=document.activeElement,keepCust=ae&&ae.id==="cl-cust"&&CL._custKey===(c?"p":"s"),
+      memoF=ae&&ae.id==="cl-memo"?{s:ae.selectionStart,e:ae.selectionEnd}:null;
+  $("#cl-keybox").innerHTML=keyH;
+  if(!keepCust){var q=$("#cl-cust")?$("#cl-cust").value:"";$("#cl-custbox").innerHTML=custH;CL._custKey=c?"p":"s";var ni=$("#cl-cust");if(ni&&q)ni.value=q;clBindCust()}
+  $("#cl-restbox").innerHTML=html;
+  $("#cl-memo").addEventListener("input",function(){CL.memo=this.value});
+  if(memoF){var m=$("#cl-memo");try{m.focus({preventScroll:true});m.setSelectionRange(memoF.s,memoF.e)}catch(e){}}
   ["coverage","docs"].forEach(function(k){var f=$("#cl-file-"+k);if(f)f.addEventListener("change",function(){clAddFiles(k,this.files);this.value=""})});
   if(CL.judge)clBindResult();
   clFitAll();
