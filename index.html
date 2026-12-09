@@ -492,6 +492,21 @@
   .im-foot{position:sticky;bottom:0;z-index:3;background:#fff;margin:12px -18px -28px;padding:10px 18px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
   .im-foot button{width:100%;min-height:52px;border:none;border-radius:var(--r-btn);background:var(--brand);color:#fff;font:inherit;font-size:17px;font-weight:700;cursor:pointer}
   .im-foot button:disabled{opacity:.45;cursor:default}
+  /* ===== 고객 등급 A·B·C ===== */
+  .gr-seg{display:flex;gap:4px;padding:4px;border-radius:12px;background:var(--surface-2)}
+  .gr-seg button{flex:1;min-height:42px;border:none;border-radius:9px;background:transparent;font:inherit;font-size:16px;font-weight:700;color:var(--ink-2);cursor:pointer;transition:background-color .25s var(--ios),color .25s,box-shadow .25s,transform .2s var(--ios)}
+  .gr-seg button:active{transform:scale(.95)}
+  .gr-seg button.on{background:#fff;box-shadow:0 1px 4px rgba(15,23,42,.14)}
+  .gr-seg button.on[data-g="A"]{color:#c2410c}.gr-seg button.on[data-g="B"]{color:#1f64e6}.gr-seg button.on[data-g="C"]{color:#15803d}.gr-seg button.on[data-g=""]{color:var(--ink)}
+  .badge.g-A{background:#ffedd5;color:#c2410c}.badge.g-B{background:#dbeafe;color:#1d4ed8}.badge.g-C{background:#dcfce7;color:#15803d}
+  .gchips{display:flex;gap:8px;margin:-2px -16px 10px;padding:0 16px;overflow-x:auto;scrollbar-width:none}
+  .gchips::-webkit-scrollbar{display:none}
+  .gchip{flex:0 0 auto;min-height:38px;padding:0 14px;border:none;border-radius:999px;background:#fff;color:var(--ink-2);font:inherit;font-size:14.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px;transition:transform .2s var(--ios),background-color .2s}
+  .gchip:active{transform:scale(.95)}
+  .gchip .dot{width:10px;height:10px;border-radius:50%}
+  .gchip .cnt{font-weight:600;opacity:.7}
+  .gchip.on{background:var(--ink);color:#fff}
+  .gchip.on[data-g="A"]{background:#ea580c}.gchip.on[data-g="B"]{background:#1f64e6}.gchip.on[data-g="C"]{background:#16a34a}
   /* ===== 내 자료 (구글드라이브) ===== */
   .drive-edge{position:fixed;right:0;top:46%;z-index:45;display:flex;flex-direction:column;align-items:center;gap:2px;width:34px;padding:12px 0 10px;border:none;border-radius:14px 0 0 14px;background:rgba(16,150,110,.45);color:#fff;text-shadow:0 1px 2px rgba(5,50,35,.45);font:inherit;font-size:13px;font-weight:700;line-height:1.15;cursor:pointer;box-shadow:0 2px 8px rgba(16,24,40,.12)}
   .drive-edge span{display:block;width:14px;text-align:center;word-break:break-all}
@@ -764,6 +779,7 @@
       <button type="button" class="chip" data-f="관리중" aria-pressed="false">관리중</button>
       <button type="button" class="chip" data-f="미입력" aria-pressed="false">미입력</button>
     </div>
+    <div class="gchips" id="gchips" role="group" aria-label="등급으로 거르기"></div>
     <div class="sortrow"><label for="sort">정렬</label>
       <select id="sort">
         <option value="urgent">급한 순</option>
@@ -814,6 +830,8 @@
     <div id="grp-person">
       <div class="scan"><button type="button" class="scan-btn" id="scan-btn" onclick="scanPick()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2.5h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg>명함 사진으로 채우기</button><input type="file" id="scan-file" accept="image/*" hidden><div class="scan-msg" id="scan-msg" role="status" aria-live="polite"></div></div>
       <div class="field"><label for="f-name">이름 *</label><input id="f-name" placeholder="홍길동"></div>
+      <div class="field" role="group" aria-labelledby="f-grade-l"><label id="f-grade-l">고객 등급</label><input type="hidden" id="f-grade">
+        <div class="gr-seg" id="gr-seg"><button type="button" data-g="A" aria-pressed="false">A</button><button type="button" data-g="B" aria-pressed="false">B</button><button type="button" data-g="C" aria-pressed="false">C</button><button type="button" data-g="" aria-pressed="true" class="on">없음</button></div></div>
       <div class="field"><label for="f-jumin">주민번호 <span class="hint">· 앞 7자리만 적어도 돼요 · 생년월일 자동</span></label><input id="f-jumin" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="900101-1234567" data-lpignore="true" data-1p-ignore="true"></div>
       <div class="field"><label for="f-phone">연락처 *</label><input id="f-phone" placeholder="010-0000-0000" inputmode="tel"></div>
       <div class="field"><label for="f-birth">생년월일</label><input id="f-birth" type="date"></div>
@@ -971,7 +989,7 @@ function mapRow(raw){
     fee:val(raw,["월보험료","보험료"]),renew:val(raw,["상령일","갱신일","만기"]),status:normStatus(val(raw,["상태"])),
     family:val(raw,["가족관계","가족"]),last:val(raw,["최근접촉","최근"]),memo:ex("메모")||val(raw,["비고"]),
     workAddr:ex("직장주소"),company:ex("상호명")||val(raw,["상호","회사"]),position:ex("직급"),
-    rawPhone:String(ex("원본연락처")||""),entry:String(ex("정보입력")||""),jumin:String(ex("주민번호")||""),bank:String(ex("은행")||""),acct:String(ex("계좌번호")||"").replace(/^'/,""),sig:String(ex("서명")||""),sigOk:String(ex("서명동의일")||"").slice(0,10),cdate:String(ex("계약일자")||"").slice(0,10),insurer:String(ex("보험사")||""),policyNo:String(ex("증권번호")||""),pkey:String(ex("상품키")||""),needName:ex("상품명확인")==="Y",payYears:String(ex("납입기간")||""),category:String(ex("생손보구분")||""),ctype:String(ex("계약자구분")||""),alias:String(ex("연결이름")||""),rawBirth:String(ex("원본생년월일")||""),
+    rawPhone:String(ex("원본연락처")||""),entry:String(ex("정보입력")||""),jumin:String(ex("주민번호")||""),grade:String(ex("등급")||"").trim().toUpperCase().slice(0,1),bank:String(ex("은행")||""),acct:String(ex("계좌번호")||"").replace(/^'/,""),sig:String(ex("서명")||""),sigOk:String(ex("서명동의일")||"").slice(0,10),cdate:String(ex("계약일자")||"").slice(0,10),insurer:String(ex("보험사")||""),policyNo:String(ex("증권번호")||""),pkey:String(ex("상품키")||""),needName:ex("상품명확인")==="Y",payYears:String(ex("납입기간")||""),category:String(ex("생손보구분")||""),ctype:String(ex("계약자구분")||""),alias:String(ex("연결이름")||""),rawBirth:String(ex("원본생년월일")||""),
     lat:parseFloat(ex("위도"))||null,lng:parseFloat(ex("경도"))||null,
     workLat:parseFloat(ex("직장위도"))||null,workLng:parseFloat(ex("직장경도"))||null};
 }
@@ -1001,7 +1019,7 @@ function buildCustomers(rows){
     var _p=String(c.rawPhone).replace(/[^0-9]/g,""),_b=String(c.rawBirth).slice(0,10).replace(/[^0-9]/g,"");
     if(_p.length>=9)g._rp[_p]=1;if(_b.length>=6)g._rb[_b]=1;
     if(!g.phone&&c.phone)g.phone=c.phone;if(!g.addr&&c.addr)g.addr=c.addr;if(!g.birth&&c.birth)g.birth=c.birth;
-    if(!g.family&&c.family)g.family=c.family;if(!g.jumin&&c.jumin)g.jumin=c.jumin;if(!g.bank&&c.bank)g.bank=c.bank;if(!g.acct&&c.acct)g.acct=c.acct;if(!g.sig&&c.sig){g.sig=c.sig;g.sigOk=c.sigOk}if(!g.renew&&c.renew)g.renew=c.renew;
+    if(!g.family&&c.family)g.family=c.family;if(!g.jumin&&c.jumin)g.jumin=c.jumin;if(!g.grade&&c.grade)g.grade=c.grade;if(!g.bank&&c.bank)g.bank=c.bank;if(!g.acct&&c.acct)g.acct=c.acct;if(!g.sig&&c.sig){g.sig=c.sig;g.sigOk=c.sigOk}if(!g.renew&&c.renew)g.renew=c.renew;
     if(!g.memo&&c.memo)g.memo=c.memo;
     if(!g.workAddr&&c.workAddr)g.workAddr=c.workAddr;if(!g.company&&c.company)g.company=c.company;if(!g.position&&c.position)g.position=c.position;
     if(c.last){var _cl=new Date(c.last);if(!g.last||(!isNaN(_cl)&&_cl>new Date(g.last)))g.last=c.last;}
@@ -1146,7 +1164,7 @@ function badgesHTML(g,withCc){
   var stB=g.status==="신규가망"?'<span class="badge b-outline">신규가망</span>':'';
   var dupB=(g.dup?'<span class="badge b-amber">동명이인 확인</span>':'')+((odFlag(g)&&bdayToday(g))?'<span class="badge b-bday">오늘 생일</span>':'');
   var cc=(withCc&&!g.dup&&g.contracts.length>1)?'<span class="cc">계약 '+g.contracts.length+'</span>':'';
-  return fillMark(g)+tail+flagBadge(g)+stB+dupB+cc;
+  return gradeBadge(g)+fillMark(g)+tail+flagBadge(g)+stB+dupB+cc;
 }
 function cardHTML(g,compact){
   var st=stLine(g),done=compact&&isToday(g);
@@ -1180,7 +1198,7 @@ function rowHTML(g){
 function bindCards(scope){scope.querySelectorAll(".card").forEach(function(el){el.addEventListener("click",function(){openDetail(+el.dataset.id)});
   el.addEventListener("keydown",function(e){if(e.target!==el)return;if(e.key==="Enter"||e.key===" "){e.preventDefault();openDetail(+el.dataset.id)}})})}
 
-var filter="전체",query="",sortKey="urgent";
+var filter="전체",query="",sortKey="urgent",gradeF="";
 var HINTS={
   "전체":"이름 옆 파란 체크는 정보를 입력한 고객, ‘미입력’은 헤리티지 프로에서 넘어온 뒤 아직 아무것도 입력하지 않은 고객이에요.",
   "상령임박":"상령일(생일 +6개월)이 앞으로 30일 안인 고객이에요.",
@@ -1197,6 +1215,15 @@ function sortCustomers(arr){var a=arr.slice();
   else if(sortKey==="dist")a.sort(function(x,y){var dx=x._dist==null?1e9:x._dist,dy=y._dist==null?1e9:y._dist;return dx-dy});
   else a.sort(cmpUrgent);
   return a}
+/* 고객 등급 A·B·C */
+var GRADE_C={A:"#ea580c",B:"#1f64e6",C:"#16a34a"};
+function gradeBadge(g){return g&&g.grade?'<span class="badge g-'+g.grade+'" title="고객 등급">'+g.grade+'등급</span>':''}
+function renderGradeChips(){var box=$("#gchips");if(!box)return;var cnt={A:0,B:0,C:0,"-":0};customers.forEach(function(c){cnt[c.grade&&cnt[c.grade]!=null?c.grade:"-"]++});
+  var items=[["","등급 전체",customers.length],["A","A등급",cnt.A],["B","B등급",cnt.B],["C","C등급",cnt.C],["-","등급 없음",cnt["-"]]];
+  box.innerHTML=items.map(function(it){var on=gradeF===it[0];return '<button type="button" class="gchip'+(on?' on':'')+'" data-g="'+it[0]+'" aria-pressed="'+on+'">'+(GRADE_C[it[0]]?'<span class="dot" style="background:'+(on?'#fff':GRADE_C[it[0]])+'"></span>':'')+it[1]+'<span class="cnt">'+it[2]+'</span></button>'}).join("")}
+function setGradeFilter(gf){gradeF=gf;renderList()}
+function setGradeSeg(v){v=String(v||"").toUpperCase().slice(0,1);if("ABC".indexOf(v)<0||!v)v="";$("#f-grade").value=v;
+  document.querySelectorAll("#gr-seg button").forEach(function(b){var on=b.dataset.g===v;b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on))})}
 function renderList(){
   var q=query.trim().toLowerCase();
   var hasDist=customers.some(function(c){return c._dist!=null});
@@ -1204,8 +1231,9 @@ function renderList(){
   var sel=$("#sort");sel.querySelector('option[value="dist"]').disabled=!hasDist;sel.value=sortKey;
   $("#hint").textContent=HINTS[filter]||"";
   document.querySelectorAll("#chips .chip").forEach(function(x){var f=x.dataset.f,n=f==="전체"?customers.length:countBy(f);x.innerHTML=f+'<span class="cnt">'+n+'</span>'});
+  renderGradeChips();
   var arr=customers.filter(function(c){
-    var okF=filter==="전체"||(filter==="미입력"?!c.filled:c.status===filter);
+    var okF=(filter==="전체"||(filter==="미입력"?!c.filled:c.status===filter))&&(!gradeF||(gradeF==="-"?!c.grade:c.grade===gradeF));
     var hay=[c.name,c.addr,c.workAddr,c.company,c.memo,c.phone,String(c.phone||"").replace(/-/g,"")].concat(c.contracts.map(function(x){return x.product+" "+(x.rawProduct||"")+" "+(x.insurer||"")})).join(" ").toLowerCase();
     return okF&&(!q||hay.indexOf(q)>-1)});
   var box=$("#list");
@@ -1366,7 +1394,7 @@ function openDetail(id){
   var memo=g.memo?'<div class="memo-box">'+esc(g.memo)+'</div>':'<div class="memo-box none">적어 둔 메모가 없어요 · 아래 ‘고객 정보 수정’에서 남길 수 있어요</div>';
   $("#detail-sheet").innerHTML=
     '<div class="sheet-head"><div class="grab"></div><div class="sh-row"><div class="sh-t"><h2 id="dt-title">'+esc(g.name)+'</h2>'+
-    '<div class="sh-badges">'+fillMark(g)+flagBadge(g)+'<span class="badge '+sBadge(g.status)+'">'+esc(g.status)+'</span>'+(g.contracts.length>1?'<span class="cc">계약 '+g.contracts.length+'건</span>':'')+'</div>'+
+    '<div class="sh-badges">'+gradeBadge(g)+fillMark(g)+flagBadge(g)+'<span class="badge '+sBadge(g.status)+'">'+esc(g.status)+'</span>'+(g.contracts.length>1?'<span class="cc">계약 '+g.contracts.length+'건</span>':'')+'</div>'+
     '<div class="dstat '+st.c+'">'+esc(st.t)+'</div></div>'+CLOSE_BTN+'</div>'+
     '<div class="actions">'+
     '<a class="act call" href="tel:'+esc(g.phone)+'" onclick="armContact('+g.id+',\'전화\')">'+SVG_CALL+'전화</a>'+
@@ -1807,7 +1835,7 @@ var formMode="new",formPerson=null;
 function showGroups(person,contract){$("#grp-person").style.display=person?"block":"none";$("#grp-contract").style.display=contract?"block":"none"}
 function setContractEditOnly(editOnly){var s=$("#fld-status");if(s)s.style.display=editOnly?"none":"block"}
 function resetFormNotes(){_scanSeq++;var _sm=$("#scan-msg");if(_sm){_sm.innerHTML="";_sm.className="scan-msg"}var _sb=$("#scan-btn");if(_sb)_sb.disabled=false;document.querySelectorAll("#form-scrim .field.scanned").forEach(function(f){f.classList.remove("scanned")});document.querySelectorAll("#form-scrim .dup-hint,#form-scrim .err").forEach(function(e){e.remove()});document.querySelectorAll("#form-scrim .field.invalid").forEach(function(f){clearFieldErr(f)})}
-function clearPersonFields(){$("#f-workaddr").value="";$("#f-company").value="";$("#f-position").value="";$("#f-memo").value="";bankSet("");bankToggle(false);$("#f-acct").value="";sigSet("",false)}
+function clearPersonFields(){setGradeSeg("");$("#f-workaddr").value="";$("#f-company").value="";$("#f-position").value="";$("#f-memo").value="";bankSet("");bankToggle(false);$("#f-acct").value="";sigSet("",false)}
 function openNewForm(){formDirty=false;resetFormNotes();
   formMode="new";formPerson=null;
   $("#form-title").textContent="신규 고객 추가";$("#f-row").value="";
@@ -1826,7 +1854,7 @@ function openPersonForm(person){formDirty=false;resetFormNotes();
   $("#f-addr").value=person.addr||"";
   $("#f-workaddr").value=person.workAddr||"";
   $("#f-company").value=person.company||"";$("#f-position").value=person.position||"";
-  $("#f-memo").value=person.memo||"";bankSet(person.bank||"");bankToggle(false);$("#f-acct").value=person.acct||"";sigSet(person.sig||"",!!person.sigOk,person.sigOk||"");
+  $("#f-memo").value=person.memo||"";setGradeSeg(person.grade||"");bankSet(person.bank||"");bankToggle(false);$("#f-acct").value=person.acct||"";sigSet(person.sig||"",!!person.sigOk,person.sigOk||"");
   setFamily(person.family||"");
   showGroups(true,false);$("#del-btn").style.display="none";ensurePostcode().catch(function(){});openSheet("#form-scrim");
 }
@@ -1940,7 +1968,7 @@ function saveForm(){
     var paddr=$("#f-addr").value.trim();
     var pwork=$("#f-workaddr").value.trim();
     var p={"이름":pn,"연락처":$("#f-phone").value.trim(),"생년월일":$("#f-birth").value.trim(),"주소":paddr,"가족관계":getFamily(),"상령일":$("#f-renew").value,"최근접촉일":$("#f-lastcontact").value,
-      "주민번호":$("#f-jumin").value.trim(),"직장주소":pwork,"상호명":$("#f-company").value.trim(),"직급":$("#f-position").value.trim(),"메모":$("#f-memo").value};
+      "주민번호":$("#f-jumin").value.trim(),"직장주소":pwork,"상호명":$("#f-company").value.trim(),"직급":$("#f-position").value.trim(),"메모":$("#f-memo").value,"등급":$("#f-grade").value};
     if(!sigFields(p))return;
     showLoader(true);
     server("apiUpdatePerson",getToken(),formPerson.name,p).then(function(res){
@@ -1957,7 +1985,7 @@ function saveForm(){
     var addr=$("#f-addr").value.trim();
     var nwork=$("#f-workaddr").value.trim();
     obj={"이름":name,"연락처":phone,"생년월일":$("#f-birth").value.trim(),"주소":addr,"가족관계":getFamily(),"상령일":$("#f-renew").value,
-      "주민번호":$("#f-jumin").value.trim(),"직장주소":nwork,"상호명":$("#f-company").value.trim(),"직급":$("#f-position").value.trim(),"메모":$("#f-memo").value};
+      "주민번호":$("#f-jumin").value.trim(),"직장주소":nwork,"상호명":$("#f-company").value.trim(),"직급":$("#f-position").value.trim(),"메모":$("#f-memo").value,"등급":$("#f-grade").value};
     if(!sigFields(obj))return;
   }else{
     var g=formPerson;
@@ -2061,6 +2089,8 @@ $("#logout-btn").addEventListener("click",function(){showConfirm("로그아웃�
 document.querySelectorAll(".nav button").forEach(function(b){b.addEventListener("click",function(){go(b.dataset.v)})});
 $("#search").addEventListener("input",function(e){query=e.target.value;renderList()});
 $("#chips").addEventListener("click",function(e){var c=e.target.closest(".chip");if(!c)return;setFilter(c.dataset.f)});
+$("#gchips").addEventListener("click",function(e){var c=e.target.closest(".gchip");if(!c)return;setGradeFilter(c.dataset.g)});
+$("#gr-seg").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;setGradeSeg(b.dataset.g);formDirty=true;try{if(navigator.vibrate)navigator.vibrate(8)}catch(x){}});
 $("#to-list").addEventListener("click",showAll);
 $("#sort").addEventListener("change",function(){sortKey=this.value;renderList()});
 $("#pull-btn").addEventListener("click",openImport);
