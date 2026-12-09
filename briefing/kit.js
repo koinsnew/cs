@@ -21,19 +21,19 @@ var NL_MKT=[["코스피","chart"],["나스닥","chip"],["환율","swap"],["국�
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function nlIc(n,c){return '<svg viewBox="0 0 24 24" fill="none" stroke="'+(c||'currentColor')+'" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+(NL_IC[n]||NL_IC.doc)+'</svg>'}
 function dlabel(key){var p=String(key||'').split('-'),d=new Date(+p[0],+p[1]-1,+p[2]);return isNaN(d)?'':p[0]+'.'+p[1]+'.'+p[2]+'('+'일월화수목금토'[d.getDay()]+')'}
-/* d = {date:'YYYY-MM-DD', dateNote:'기준'(선택), name:'옥영훈 지사장', title2:'이번 주 금융 브리핑', snapLabel:'전주 대비', summary, keywords:[4], market:[{k,v,chg,dir:'up'|'down'|''}], items:[{tag,title,body}] (4개)} */
-function html(d){var items=(d.items||[]).slice(0,4),mk=(d.market||[]).filter(function(m){return m&&m.v}),kw=(d.keywords||[]).slice(0,4),nm=d.name||'옥영훈 지사장';
+/* d = {date:'YYYY-MM-DD', dateNote:'기준'(선택), org:'헤리티지 금융지사'(하단 이름, 선택), snapLabel:'전주 대비', summary, keywords:[4], market:[{k,v,chg,dir:'up'|'down'|''}], items:[{tag,title,body}] (4개)} */
+function html(d){var items=(d.items||[]).slice(0,4),mk=(d.market||[]).filter(function(m){return m&&m.v}),kw=(d.keywords||[]).slice(0,4);
   var mkH=mk.length?'<div class="mk"><div class="mh">'+nlIc('chart','#fff')+'<b>MARKET SNAPSHOT</b><span>'+esc(d.snapLabel||'전주 대비')+'</span></div><div class="mr">'+mk.slice(0,5).map(function(m){var f=NL_MKT.filter(function(x){return String(m.k).indexOf(x[0])===0})[0]||['','chart'],up=m.dir==='up',dn=m.dir==='down';
     return '<div class="mc">'+nlIc(f[1],'#dfe8f4')+'<div class="mn">'+esc(m.k)+'</div><div class="mv">'+esc(m.v)+'</div><div class="md '+(up?'up':dn?'dn':'')+'">'+(up?'▲ ':dn?'▼ ':'')+esc(String(m.chg||'-').replace(/^[+-]/,''))+'</div></div>'}).join('')+'</div></div>':'';
   return '<div class="nl2"><div class="bar"></div>'+
     '<div class="hd"><span class="ib">'+nlIc('doc')+'</span><b>HERITAGE WEEKLY MARKET</b><span class="dt">'+esc(dlabel(d.date))+(d.dateNote?' '+esc(d.dateNote):'')+'</span></div>'+
-    '<div class="tt"><div class="tl"><h1>'+esc(nm)+'의<br>'+esc(d.title2||'이번 주 금융 브리핑')+'</h1><p>중요한 숫자와 뉴스의 의미를 한눈에 전합니다.</p></div>'+
-      '<div class="ph"><div class="pf"><img src="'+LOGO+'" alt=""></div><div class="ya">YOUR ADVISOR</div></div></div>'+mkH+
+    '<div class="tt"><div class="tl"><h1>'+esc(d.title1||'이번 주')+'<br>'+esc(d.title2b||'금융 브리핑')+'</h1><p>중요한 숫자와 뉴스의 의미를 한눈에 전합니다.</p></div>'+
+      '<div class="ph"><div class="pf"><img src="'+LOGO+'" alt=""></div></div></div>'+mkH+
     '<div class="st"><span class="sb">'+nlIc('bulb')+'</span><div><div class="sl">이번 주 핵심 이야기</div><p>'+esc(d.summary)+'</p></div></div>'+
     (kw.length?'<div class="kw">'+nlIc('tag')+'<b>핵심 키워드</b><span>'+kw.map(function(k){return '#'+esc(String(k).replace(/^#/,''))}).join('<i>·</i>')+'</span></div>':'')+
     '<div class="nh"><span class="ib">'+nlIc('doc')+'</span><b>이번 주 주요 뉴스</b><span>'+items.length+' NEWS</span></div>'+
     '<div class="nw">'+items.map(function(it,i){return '<div class="ni"><span class="no">0'+(i+1)+'</span><div class="nc"><span class="ib">'+nlIc(NL_TICON[it.tag]||'bank')+'</span><em>'+esc(it.tag)+'</em></div><div class="nt"><h2>'+esc(it.title)+'</h2><p>'+esc(it.body)+'</p></div></div>'}).join('')+'</div>'+
-    '<div class="ft"><div class="fr"><b>'+esc(nm)+'</b><span>'+nlIc('chat')+'궁금하신 내용이 있으시다면 편하게 연락주세요. 감사합니다.</span></div>'+
+    '<div class="ft"><div class="fr"><b>'+esc(d.org||'헤리티지 금융지사')+'</b><span>'+nlIc('chat')+'궁금하신 내용이 있으시다면 편하게 연락주세요. 감사합니다.</span></div>'+
     '<div class="fn"><span>정보 제공용 자료이며 투자 권유가 아닙니다. 작성 시점 기준입니다.</span><b>HERITAGE FINANCIAL NOTE</b></div></div></div>'}
 function sleep(ms){return new Promise(function(ok){setTimeout(ok,ms)})}
 var _code=null;
@@ -57,5 +57,5 @@ async function render(d){var f=await frame(),doc=f.contentDocument;doc.body.inne
 /* 카카오 파트너센터(그림자 DOM) 안의 파일 입력칸에 파일을 넣는다. idx: 여러 개면 몇 번째 */
 function inputs(){var out=[];(function w(r){r.querySelectorAll('*').forEach(function(e){if(e.tagName==='INPUT'&&e.type==='file')out.push(e);if(e.shadowRoot)w(e.shadowRoot)})})(document);return out}
 function attach(file,idx){var ins=inputs();if(!ins.length)return 'no file input';var inp=ins[idx||0];var dt=new DataTransfer();dt.items.add(file);inp.files=dt.files;inp.dispatchEvent(new Event('change',{bubbles:true}));return 'attached '+file.name+' '+file.size+' to input#'+(idx||0)+' of '+ins.length+' ('+inp.accept+')'}
-window.HBrief={version:1,html:html,render:render,attach:attach,inputs:inputs,css:CSS};
+window.HBrief={version:2,html:html,render:render,attach:attach,inputs:inputs,css:CSS};
 })();
