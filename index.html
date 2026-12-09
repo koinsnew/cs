@@ -492,6 +492,51 @@
   .im-foot{position:sticky;bottom:0;z-index:3;background:#fff;margin:12px -18px -28px;padding:10px 18px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
   .im-foot button{width:100%;min-height:52px;border:none;border-radius:var(--r-btn);background:var(--brand);color:#fff;font:inherit;font-size:17px;font-weight:700;cursor:pointer}
   .im-foot button:disabled{opacity:.45;cursor:default}
+  /* ===== 주간 금융 소식지 ===== */
+  .nl-card{display:flex;align-items:center;gap:14px;width:100%;margin:0 0 12px;padding:16px;border:none;border-radius:var(--r-card);background:linear-gradient(135deg,#0b1f44,#1a3a78);color:#fff;font:inherit;text-align:left;cursor:pointer;box-shadow:var(--shadow-sm);transition:transform .22s var(--ios)}
+  .nl-card:active{transform:scale(.98)}
+  .nl-card .ic{flex:0 0 46px;height:46px;border-radius:14px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center}
+  .nl-card .ic svg{width:24px;height:24px}
+  .nl-card .t1{display:block;font-size:16.5px;font-weight:800;letter-spacing:-.02em}
+  .nl-card .t2{display:block;font-size:13.5px;color:#c7d5f2;margin-top:2px}
+  .nl-card .go{margin-left:auto;flex:0 0 auto;font-size:13px;font-weight:800;background:#fff;color:#0b1f44;border-radius:999px;padding:7px 12px}
+  .nl-prev{display:block;width:100%;border-radius:14px;border:1px solid var(--line);background:var(--surface-2);min-height:200px}
+  .nl-wait{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:320px;border-radius:14px;background:var(--surface-2);color:var(--muted);font-size:14px}
+  .nl-sec{margin-top:18px;font-size:15px;font-weight:800;color:var(--ink);display:flex;align-items:center;justify-content:space-between}
+  .nl-sec span{font-size:13px;font-weight:600;color:var(--muted)}
+  .nl-cl{margin-top:8px;border-radius:14px;background:var(--surface-2);max-height:320px;overflow-y:auto}
+  .nl-cl label{display:flex;align-items:center;gap:12px;min-height:50px;padding:6px 14px;border-bottom:1px solid var(--line);font-size:15px;cursor:pointer}
+  .nl-cl label:last-child{border-bottom:none}
+  .nl-cl input{width:22px;height:22px;accent-color:var(--brand);flex:0 0 auto}
+  .nl-cl .ph{margin-left:auto;font-size:12.5px;color:var(--muted)}
+  .nl-cl .done{margin-left:auto;font-size:12.5px;font-weight:700;color:#16a34a}
+  .nl-ed textarea,.nl-ed input{width:100%;border:1.5px solid var(--line-2);border-radius:10px;padding:10px 12px;font:inherit;font-size:15px;background:#fff;margin-top:6px}
+  .nl-ed .row{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+  /* 소식지 그림 (1080px 폭, 화면 밖에서 그린 뒤 이미지로) */
+  #nl-stage{position:fixed;left:-12000px;top:0;width:1080px;pointer-events:none}
+  .nl{width:1080px;padding:0 0 56px;background:#eef2f7;color:#0f1b2d;font-family:"Pretendard Variable","Pretendard","Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;letter-spacing:-.02em}
+  .nl .top{position:relative;background:#0b1f44;color:#fff;padding:72px 72px 150px;overflow:hidden}
+  .nl .glow{position:absolute;right:-160px;top:-160px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(31,100,230,.85) 0,rgba(31,100,230,0) 70%)}
+  .nl .brand{position:relative;display:flex;align-items:center;gap:16px;font-size:26px;font-weight:700;color:#cfdcf5}
+  .nl .mark{width:52px;height:52px;border-radius:14px;background:#1f64e6;color:#fff;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900}
+  .nl .week{position:relative;margin-top:54px;display:inline-block;font-size:24px;font-weight:700;color:#0b1f44;background:#9cc0ff;border-radius:999px;padding:8px 22px}
+  .nl h1{position:relative;margin-top:22px;font-size:76px;line-height:1.14;font-weight:900;letter-spacing:-.04em}
+  .nl .from{position:relative;margin-top:20px;font-size:28px;color:#b9c8e6;font-weight:500}.nl .from b{color:#fff;font-weight:800}
+  .nl .wrap{position:relative;padding:0 56px;margin-top:-104px}
+  .nl .sum{background:#fff;border-radius:28px;padding:40px 44px}
+  .nl .sum .k{display:flex;align-items:center;gap:12px;font-size:24px;font-weight:800;color:#1f64e6}
+  .nl .sum .bar{width:10px;height:28px;border-radius:5px;background:#1f64e6}
+  .nl .sum p{margin-top:16px;font-size:31px;line-height:1.6;font-weight:600;color:#13233d}
+  .nl .it{display:flex;gap:26px;background:#fff;border-radius:24px;padding:34px 40px 34px 34px;margin-top:20px}
+  .nl .no{flex:0 0 64px;height:64px;border-radius:18px;background:#eaf1ff;color:#1f64e6;font-size:32px;font-weight:900;display:flex;align-items:center;justify-content:center}
+  .nl .tag{display:inline-block;font-size:20px;font-weight:700;padding:3px 12px;border-radius:8px;margin-bottom:10px}
+  .nl h2{font-size:33px;line-height:1.38;font-weight:800;letter-spacing:-.035em;color:#0b1f44}
+  .nl .it p{margin-top:12px;font-size:25px;line-height:1.62;color:#4a5872}
+  .nl .fc{margin-top:30px;display:flex;align-items:center;gap:26px;background:#0b1f44;color:#fff;border-radius:28px;padding:36px 42px}
+  .nl .av{flex:0 0 92px;height:92px;border-radius:50%;background:#1f64e6;color:#fff;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:900}
+  .nl .nm{font-size:36px;font-weight:900}.nl .nm span{font-size:26px;font-weight:600;color:#b9c8e6;margin-left:10px}
+  .nl .ms{margin-top:8px;font-size:25px;color:#cfdcf5;line-height:1.5}
+  .nl .note{margin-top:22px;padding:0 8px;font-size:19px;line-height:1.6;color:#7a8699;text-align:center}
   /* ===== 고객 등급 A·B·C ===== */
   .gr-seg{display:flex;gap:4px;padding:4px;border-radius:12px;background:var(--surface-2)}
   .gr-seg button{flex:1;min-height:42px;border:none;border-radius:9px;background:transparent;font:inherit;font-size:16px;font-weight:700;color:var(--ink-2);cursor:pointer;transition:background-color .25s var(--ios),color .25s,box-shadow .25s,transform .2s var(--ios)}
@@ -747,6 +792,7 @@
     <div class="hello"><div class="h1" id="hi-name">안녕하세요</div><div class="h2"><span id="hi-date"></span><span id="sync" role="status" aria-live="polite"></span></div></div>
     <div class="netbar" id="netbar" role="status"><span class="nb-t" id="nb-text"></span><button type="button" id="nb-retry" onclick="retryAll()">다시 시도</button></div>
     <div id="od-wrap"></div>
+    <div id="nl-wrap"></div>
     <div class="sum-card" id="today-sum"></div>
     <h2 class="section-title"><span id="today-title">오늘 챙길 고객</span><button type="button" class="more" id="to-list">전체 고객 <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></h2>
     <div id="today-list"></div>
@@ -1215,6 +1261,59 @@ function sortCustomers(arr){var a=arr.slice();
   else if(sortKey==="dist")a.sort(function(x,y){var dx=x._dist==null?1e9:x._dist,dy=y._dist==null?1e9:y._dist;return dx-dy});
   else a.sort(cmpUrgent);
   return a}
+/* ===== 주간 금융 소식지: 이름이 들어간 한 장짜리 그림 → 카톡으로 공유 ===== */
+var NL={data:null,img:{},sel:{}},NL_H2C="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js",_h2cP=null;
+var NL_TAG={"증시":["#fde8e8","#c62828"],"환율":["#e7f6ee","#16794a"],"금리":["#fff1dc","#b45309"],"부동산":["#efe9ff","#6d28d9"],"경제":["#eef0f4","#475569"],"보험":["#e6f0ff","#1d4ed8"],"연금":["#e6f7f7","#0f766e"],"세금":["#fdf2e9","#9a3412"],"수급":["#eef0f4","#475569"],"물가":["#fff7d6","#a16207"],"정책":["#f1ecff","#5b21b6"]};
+function josaIGa(w){var c=String(w||"").slice(-1),k=c.charCodeAt(0)-0xAC00;return k>=0&&k<11172?(k%28?"이":"가"):"가"}
+function nlLoad(){return server("apiNewsGet",getToken()).then(function(r){if(r&&r.ok){NL.data=r;renderNlCard()}}).catch(function(){})}
+function renderNlCard(){var box=$("#nl-wrap");if(!box)return;var d=NL.data;if(!d||!d.issue){box.innerHTML=d&&d.admin?'<button type="button" class="nl-card" onclick="openNews()"><span class="ic">'+NL_ICO+'</span><span><span class="t1">주간 금융 소식지</span><span class="t2">이번 주 소식지가 아직 없어요 · 눌러서 만들기</span></span></button>':"";return}
+  var n=(d.sent||[]).length;box.innerHTML='<button type="button" class="nl-card" onclick="openNews()"><span class="ic">'+NL_ICO+'</span><span><span class="t1">'+esc(d.issue.label)+' 금융 소식지</span><span class="t2">'+(n?'보낸 고객 '+n+'명':'내 이름이 들어간 소식지를 고객 카톡으로 보내 보세요')+'</span></span><span class="go">보내기</span></button>'}
+var NL_ICO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13a3 3 0 0 1 3 3v11H7a3 3 0 0 1-3-3z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>';
+function nlHTML(iss,me){var role=me.role||"FC",nm=me.name||"";
+  return '<div class="nl"><div class="top"><div class="glow"></div><div class="brand"><span class="mark">H</span>헤리티지 금융 소식지</div><div class="week">'+esc(iss.label)+'</div><h1>이번 주<br>금융 시장 리포트</h1><div class="from"><b>'+esc(nm)+'</b> '+esc(role)+josaIGa(role)+' 전해드려요</div></div>'+
+    '<div class="wrap"><div class="sum"><div class="k"><span class="bar"></span>한눈에 보기</div><p>'+esc(iss.summary)+'</p></div>'+
+    (iss.items||[]).map(function(it,i){var c=NL_TAG[it.tag]||NL_TAG["경제"];return '<div class="it"><div class="no">'+(i+1)+'</div><div><span class="tag" style="background:'+c[0]+';color:'+c[1]+'">'+esc(it.tag)+'</span><h2>'+esc(it.title)+'</h2><p>'+esc(it.body)+'</p></div></div>'}).join("")+
+    '<div class="fc"><div class="av">'+esc(nm.slice(0,1))+'</div><div><div class="nm">'+esc(nm)+'<span>'+esc(role)+' · 헤리티지</span></div><div class="ms">매주 월요일, 꼭 알아야 할 금융 소식을 전해드려요.<br>보험·자산관리 궁금한 점은 언제든 편하게 연락 주세요.</div></div></div>'+
+    '<div class="note">본 자료는 정보 제공을 위한 것으로 투자 권유가 아니며, 내용은 작성 시점 기준입니다.</div></div></div>'}
+function nlRender(){var d=NL.data,k=d.issue.key+"|"+d.issue.at+"|"+d.me.name;if(NL.img[k])return Promise.resolve(NL.img[k]);
+  if(!_h2cP)_h2cP=loadScript(NL_H2C).catch(function(e){_h2cP=null;throw e});
+  return _h2cP.then(function(){var st=$("#nl-stage");if(!st){st=document.createElement("div");st.id="nl-stage";st.setAttribute("aria-hidden","true");document.body.appendChild(st)}st.innerHTML=nlHTML(d.issue,d.me);
+    return (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){return new Promise(function(ok){setTimeout(ok,120)})}).then(function(){
+      return html2canvas(st.firstChild,{scale:1,backgroundColor:"#eef2f7",useCORS:true,logging:false})})}).then(function(cv){
+      return new Promise(function(ok,no){cv.toBlob(function(b){if(!b)return no(new Error("img"));var st=$("#nl-stage");if(st)st.innerHTML="";var o={blob:b,url:URL.createObjectURL(b),name:"금융소식지_"+d.issue.label.replace(/\s/g,"")+"_"+d.me.name+".png"};NL.img[k]=o;ok(o)},"image/png")})})}
+function openNews(){var d=NL.data;if(!d){toast("소식지를 불러오는 중이에요");nlLoad().then(function(){if(NL.data)openNews()});return}
+  if(!d.issue){if(d.admin)return nlRegen();toast("이번 주 소식지가 아직 없어요");return}
+  NL.sel={};
+  $("#detail-sheet").innerHTML='<div class="sheet-head"><div class="grab"></div><div class="sh-row"><div class="sh-t"><h2 id="dt-title">'+esc(d.issue.label)+' 금융 소식지</h2><div class="mg-sub">내 이름이 들어간 소식지예요 · 카톡으로 고객에게 보내 주세요</div></div>'+CLOSE_BTN+'</div></div>'+
+    '<div class="dv-view"><div class="dv-acts"><button type="button" class="cl-btn pri" id="nl-share" onclick="nlShare()">카톡으로 보내기</button><button type="button" class="cl-btn" onclick="nlSave()">이미지 저장</button></div>'+
+    '<div id="nl-prev"><div class="nl-wait"><div class="spin"></div>소식지 그림을 만드는 중이에요…</div></div>'+
+    '<div class="nl-sec">보낸 고객 기록<span>카톡으로 보낸 뒤 체크해 두세요</span></div><input class="search" id="nl-q" type="search" placeholder="고객 이름 찾기" style="margin-top:8px"><div class="nl-cl" id="nl-cl"></div>'+
+    '<button type="button" class="btn-sec" id="nl-rec" onclick="nlRecord()" disabled>선택한 고객을 보낸 것으로 기록</button>'+
+    (d.admin?'<div class="nl-sec" style="margin-top:26px">지사장 메뉴<span>'+esc(d.issue.by==="AI"?"AI가 작성":"직접 수정")+' · '+esc(String(d.issue.at||"").slice(0,16))+'</span></div><div class="dv-acts" style="margin-top:8px"><button type="button" class="btn-sec" style="margin:0" onclick="nlEdit()">내용 고치기</button><button type="button" class="btn-sec" style="margin:0" onclick="nlRegen()">AI로 다시 만들기</button></div>':'')+'</div>';
+  $("#detail-sheet").setAttribute("aria-labelledby","dt-title");openSheet("#detail-scrim");nlList();
+  $("#nl-q").addEventListener("input",nlList);
+  nlRender().then(function(o){var p=$("#nl-prev");if(p)p.innerHTML='<img class="nl-prev" src="'+o.url+'" alt="'+esc(d.issue.label)+' 금융 소식지">'}).catch(function(){var p=$("#nl-prev");if(p)p.innerHTML='<div class="nl-wait">그림을 만들지 못했어요 · 인터넷 연결을 확인해 주세요</div>'})}
+function nlList(){var box=$("#nl-cl");if(!box)return;var q=($("#nl-q")&&$("#nl-q").value||"").trim(),sent={};(NL.data.sent||[]).forEach(function(n){sent[nkeyC(n)]=1});
+  var arr=customers.filter(function(g){return !q||clCustMatch(q,g.name)>-1}).sort(function(a,b){var x=sent[nkeyC(a.name)]?1:0,y=sent[nkeyC(b.name)]?1:0;return x-y||a.name.localeCompare(b.name,"ko")}).slice(0,300);
+  box.innerHTML=arr.length?arr.map(function(g){var done=sent[nkeyC(g.name)];return '<label><input type="checkbox" data-n="'+esc(g.name)+'"'+(NL.sel[g.name]?' checked':'')+(done?' disabled checked':'')+'>'+esc(g.name)+(done?'<span class="done">보냄</span>':'<span class="ph">'+esc(phoneTail(g))+'</span>')+'</label>'}).join(""):'<div class="dv-empty">고객이 없어요</div>';
+  box.querySelectorAll("input[data-n]").forEach(function(c){c.addEventListener("change",function(){if(c.checked)NL.sel[c.dataset.n]=1;else delete NL.sel[c.dataset.n];var b=$("#nl-rec");if(b){var n=Object.keys(NL.sel).length;b.disabled=!n;b.textContent=n?'선택한 '+n+'명을 보낸 것으로 기록':'선택한 고객을 보낸 것으로 기록'}})})}
+function nlShare(){var btn=$("#nl-share");if(btn){btn.disabled=true;btn.textContent="준비 중…"}
+  nlRender().then(function(o){if(btn){btn.disabled=false;btn.textContent="카톡으로 보내기"}var f=new File([o.blob],o.name,{type:"image/png"});
+    if(navigator.canShare&&navigator.canShare({files:[f]}))return navigator.share({files:[f]}).then(function(){toast("보낸 고객을 아래에서 체크해 두세요")}).catch(function(){});
+    nlSave();toast("이 기기에서는 바로 공유가 안 돼요 · 저장된 그림을 카톡에서 보내 주세요")}).catch(function(){if(btn){btn.disabled=false;btn.textContent="카톡으로 보내기"}toast("그림을 만들지 못했어요")})}
+function nlSave(){nlRender().then(function(o){var a=document.createElement("a");a.href=o.url;a.download=o.name;document.body.appendChild(a);a.click();a.remove()}).catch(function(){toast("그림을 만들지 못했어요")})}
+function nlRecord(){var names=Object.keys(NL.sel);if(!names.length)return;var b=$("#nl-rec");if(b)b.disabled=true;
+  server("apiNewsSent",getToken(),NL.data.issue.key,names).then(function(r){if(r&&r.ok){NL.data.sent=(NL.data.sent||[]).concat(names);NL.sel={};nlList();renderNlCard();toast(names.length+"명을 보낸 것으로 기록했어요");if(b)b.textContent="선택한 고객을 보낸 것으로 기록"}else{toast("기록하지 못했어요");if(b)b.disabled=false}}).catch(function(e){toast("기록하지 못했어요 · "+netErr(e));if(b)b.disabled=false})}
+function nlRegen(){showConfirm("AI로 소식지를 다시 만들까요?","지난 한 주 금융 소식을 다시 찾아 이번 주 소식지를 새로 써요.<br>1~2분 걸리고, 지금 내용은 바뀌어요.",function(){closeConfirm();closeDetail();showLoader(true);$("#loader-text").textContent="AI가 이번 주 소식을 찾고 있어요… (1~2분)";
+  server("apiNewsRegen",getToken()).then(function(r){showLoader(false);if(r&&r.ok){NL.data.issue=r.issue;NL.data.sent=[];NL.img={};renderNlCard();toast("새 소식지를 만들었어요");openNews()}else toast((r&&r.msg)||"만들지 못했어요")}).catch(function(e){showLoader(false);toast("만들지 못했어요 · "+netErr(e))})},"다시 만들기","brand")}
+function nlEdit(){var iss=NL.data.issue;
+  $("#detail-sheet").innerHTML='<div class="sheet-head"><div class="grab"></div><div class="sh-row"><div class="sh-t"><h2 id="dt-title">소식지 내용 고치기</h2><div class="mg-sub">'+esc(iss.label)+' · 모든 사용자 소식지에 바로 반영돼요</div></div>'+CLOSE_BTN+'</div></div>'+
+    '<div class="nl-ed" style="padding:12px 0"><label class="nl-sec" style="margin:0">주차 이름</label><input id="ne-label" value="'+esc(iss.label)+'"><label class="nl-sec">한눈에 보기</label><textarea id="ne-sum" rows="4">'+esc(iss.summary)+'</textarea>'+
+    (iss.items||[]).map(function(it,i){return '<div class="row"><div class="nl-sec" style="margin:0">'+(i+1)+'번 소식</div><select id="ne-tag'+i+'" style="margin-top:6px;min-height:40px;border-radius:10px;border:1.5px solid var(--line-2);padding:0 8px;font:inherit">'+Object.keys(NL_TAG).map(function(t){return '<option'+(t===it.tag?' selected':'')+'>'+t+'</option>'}).join("")+'</select><input id="ne-t'+i+'" value="'+esc(it.title)+'"><textarea id="ne-b'+i+'" rows="3">'+esc(it.body)+'</textarea>'+(it.url?'<a href="'+esc(it.url)+'" target="_blank" rel="noopener" style="font-size:13px;color:var(--brand)">출처: '+esc(it.source||"기사")+'</a>':'')+'</div>'}).join("")+
+    '<button type="button" class="cl-btn pri" style="width:100%;margin-top:16px" onclick="nlSaveEdit()">저장</button></div>';
+  $("#detail-sheet").scrollTop=0}
+function nlSaveEdit(){var iss=NL.data.issue,items=(iss.items||[]).map(function(it,i){return {tag:$("#ne-tag"+i).value,title:$("#ne-t"+i).value.trim(),body:$("#ne-b"+i).value.trim(),source:it.source||"",url:it.url||""}}).filter(function(it){return it.title&&it.body});
+  showLoader(true);server("apiNewsSave",getToken(),{key:iss.key,label:$("#ne-label").value.trim()||iss.label,summary:$("#ne-sum").value.trim(),items:items}).then(function(r){showLoader(false);if(r&&r.ok){NL.data.issue=r.issue;NL.img={};renderNlCard();toast("저장했어요");openNews()}else toast((r&&r.msg)||"저장하지 못했어요")}).catch(function(e){showLoader(false);toast("저장하지 못했어요 · "+netErr(e))})}
 /* 고객 등급 A·B·C */
 var GRADE_C={A:"#ea580c",B:"#1f64e6",C:"#16a34a"};
 function gradeBadge(g){return g&&g.grade?'<span class="badge g-'+g.grade+'" title="고객 등급">'+g.grade+'등급</span>':''}
@@ -2081,7 +2180,7 @@ function enterApp(user){ME=user;heritageLoader(true);$("#login").classList.add("
   var c=readCache(),warm=false,oc=readOdCache();
   if(oc){try{net.odAt=oc.t;applyOverdue(oc.items,oc.logs)}catch(e){}}
   if(c){try{net.custAt=c.t;customers=buildCustomers(c.rows);warm=true;renderAll();setTimeout(function(){heritageLoader(false)},250)}catch(e){warm=false}}
-  loadCustomers(warm).then(function(){loadOverdue();if(!warm)setTimeout(function(){heritageLoader(false)},250)}).catch(function(){heritageLoader(false)});}
+  loadCustomers(warm).then(function(){loadOverdue();nlLoad();if(!warm)setTimeout(function(){heritageLoader(false)},250)}).catch(function(){heritageLoader(false)});}
 function doLogout(){server("apiLogout",getToken()).catch(function(){});clearToken();clearCache();resetSeen();customers=[];overdue=null;odMap={};odInfo={};odDraft={};histCache={};net={custFail:false,odFail:false,custAt:0,odAt:0};renderNet();renderOverdueCard();renderAll();$("#detail-sheet").innerHTML="";$("#app").classList.remove("on");$("#nav").style.display="none";$("#login").classList.remove("hide");$("#in-jumin").value=""}
 
 $("#in-jumin").addEventListener("input",function(){this.value=this.value.replace(/[^0-9]/g,"").slice(0,7)});
