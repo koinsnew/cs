@@ -43,7 +43,7 @@ async function frame(){var f=document.createElement('iframe');f.setAttribute('ar
   for(var i=0;i<40&&!doc.styleSheets.length;i++)await sleep(50);return f}
 function fit(el,mx){for(var k=1;k>=.72;k-=.04){el.style.setProperty('--k',k.toFixed(2));if(el.scrollHeight<=mx)return k}return k}
 /* 카카오 소식 전체화면: 위(상태바·뒤로가기)와 아래(채널명·제목·좋아요) 겹침을 피해 카드를 안전영역에 넣는다 */
-var SAFE={top:262,bottom:1404,left:78,right:1002,maxH:1330,bg:'#1b3354'};
+var SAFE={top:262,bottom:1404,left:132,right:948,maxH:1500,bg:'#1b3354'};
 function rr(x,l,t,w,h,r){x.beginPath();x.moveTo(l+r,t);x.arcTo(l+w,t,l+w,t+h,r);x.arcTo(l+w,t+h,l,t+h,r);x.arcTo(l,t+h,l,t,r);x.arcTo(l,t,l+w,t,r);x.closePath()}
 function safe(cv,h){var o=document.createElement('canvas');o.width=1080;o.height=1920;var x=o.getContext('2d');x.fillStyle=SAFE.bg;x.fillRect(0,0,1080,1920);
   var bw=SAFE.right-SAFE.left,bh=SAFE.bottom-SAFE.top,s=Math.min(bw/1080,bh/h),w=1080*s,hh=h*s,l=Math.round(SAFE.left+(bw-w)/2),t=Math.round(SAFE.top+(bh-hh)/2);
